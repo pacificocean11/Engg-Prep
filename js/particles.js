@@ -88,6 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
         },
 
         setTheme(type) {
+            if (!this.canvas) return;
             if (this.currentType === type) return;
             this.currentType = type;
             
