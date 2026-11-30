@@ -1,0 +1,819 @@
+/**
+ * FE Mechanical Video Courses Page
+ * Uses the exact folder hierarchy from `Long Videos/` via `window.LONG_VIDEOS_COURSES`.
+ */
+(function() {
+    'use strict';
+
+    const WATCHED_STORAGE_KEY = 'enggtv_courses_watched_v1';
+    const LAST_PLAYED_KEY = 'enggtv_courses_last_v1';
+
+    const SUBJECT_META = {
+        1:  { icon: 'functions',          accent: 'from-rose-500/20 to-pink-500/10 text-[#be0055] dark:text-pink-400',     tile: 'bg-rose-100 dark:bg-rose-950/60',       group: 'math-science',  desc: 'Foundational engineering mathematics: complex numbers, logarithms, analytic geometry, calculus, differential equations, linear algebra, and numerical methods.' },
+        2:  { icon: 'query_stats',        accent: 'from-amber-500/20 to-orange-500/10 text-amber-600 dark:text-amber-400', tile: 'bg-amber-100 dark:bg-amber-950/60',     group: 'math-science',  desc: 'Probability distributions, central tendency, dispersion, expected value, regression, and goodness-of-fit analysis for FE exam problems.' },
+        3:  { icon: 'gavel',              accent: 'from-emerald-500/20 to-teal-500/10 text-emerald-600 dark:text-emerald-400', tile: 'bg-emerald-100 dark:bg-emerald-950/60', group: 'math-science',  desc: 'Codes of ethics, public health and safety, intellectual property, and societal responsibilities of professional engineers.' },
+        4:  { icon: 'payments',           accent: 'from-blue-500/20 to-indigo-500/10 text-blue-600 dark:text-blue-400',   tile: 'bg-blue-100 dark:bg-blue-950/60',       group: 'math-science',  desc: 'Time value of money, cash flow types, cost breakdowns, depreciation, and economic project evaluation.' },
+        5:  { icon: 'bolt',               accent: 'from-yellow-500/20 to-amber-500/10 text-yellow-600 dark:text-yellow-400', tile: 'bg-yellow-100 dark:bg-yellow-950/60', group: 'math-science',  desc: 'Electrical fundamentals, DC & AC circuit analysis, impedance, transformers, motors, and generators.' },
+        6:  { icon: 'architecture',       accent: 'from-purple-500/20 to-fuchsia-500/10 text-purple-600 dark:text-purple-400', tile: 'bg-purple-100 dark:bg-purple-950/60', group: 'mechanics',     desc: 'Resultants of force systems, equilibrium of rigid bodies, frames and trusses, centroids, moments of inertia, and static friction.' },
+        7:  { icon: 'motion_photos_on',   accent: 'from-pink-500/20 to-rose-500/10 text-[#be0055] dark:text-pink-400',     tile: 'bg-pink-100 dark:bg-pink-950/60',       group: 'mechanics',     desc: 'Particle & rigid body kinematics, Newton’s second law, work-energy, impulse-momentum, mechanisms, and vibrations.' },
+        8:  { icon: 'compress',           accent: 'from-orange-500/20 to-red-500/10 text-orange-600 dark:text-orange-400', tile: 'bg-orange-100 dark:bg-orange-950/60',   group: 'mechanics',     desc: 'Shear & moment diagrams, Mohr’s circle, axial/bending/torsional/shear stress, combined loading, deflection, and column buckling.' },
+        9:  { icon: 'layers',             accent: 'from-teal-500/20 to-cyan-500/10 text-teal-600 dark:text-teal-400',     tile: 'bg-teal-100 dark:bg-teal-950/60',       group: 'mechanics',     desc: 'Material properties, stress-strain behavior, ferrous & non-ferrous metals, phase diagrams, heat treating, and failure mechanisms.' },
+        10: { icon: 'water_drop',         accent: 'from-cyan-500/20 to-sky-500/10 text-cyan-600 dark:text-cyan-400',       tile: 'bg-cyan-100 dark:bg-cyan-950/60',       group: 'thermo-fluids', desc: 'Fluid properties, fluid statics, energy & momentum, internal & external flow, compressible flow, and turbomachinery.' },
+        11: { icon: 'local_fire_department', accent: 'from-red-500/20 to-orange-500/10 text-red-600 dark:text-red-400', tile: 'bg-red-100 dark:bg-red-950/60',         group: 'thermo-fluids', desc: 'Ideal gases, pure substances, laws of thermodynamics, thermodynamic processes, power & refrigeration cycles, and psychrometrics.' },
+        12: { icon: 'thermostat',         accent: 'from-amber-500/20 to-rose-500/10 text-amber-600 dark:text-amber-400',  tile: 'bg-amber-100 dark:bg-amber-950/60',     group: 'thermo-fluids', desc: 'Conduction, convection, radiation heat transfer, transient processes, and heat exchanger analysis.' },
+        13: { icon: 'tune',               accent: 'from-indigo-500/20 to-violet-500/10 text-indigo-600 dark:text-indigo-400', tile: 'bg-indigo-100 dark:bg-indigo-950/60', group: 'design-controls', desc: 'Sensors and transducers, control systems, dynamic system response, and measurement uncertainty.' },
+        14: { icon: 'precision_manufacturing', accent: 'from-slate-500/20 to-zinc-500/10 text-slate-700 dark:text-slate-300', tile: 'bg-slate-200 dark:bg-slate-800',  group: 'design-controls', desc: 'Stress analysis of machine elements, failure theories, springs, pressure vessels, bearings, power transmission, and GD&T.' }
+    };
+
+    const LECTURE_TILE_COLORS = [
+        'bg-rose-500/90 text-white',
+        'bg-amber-500/90 text-white',
+        'bg-indigo-500/90 text-white',
+        'bg-emerald-500/90 text-white',
+        'bg-cyan-500/90 text-white',
+        'bg-purple-500/90 text-white'
+    ];
+
+    const CATEGORY_CHIPS = [
+        { id: 'all',             label: 'All Subjects',     icon: 'apps' },
+        { id: 'with-videos',     label: 'Available Now',    icon: 'play_circle' },
+        { id: 'math-science',    label: 'Math & Core',      icon: 'functions' },
+        { id: 'mechanics',       label: 'Mechanics',        icon: 'architecture' },
+        { id: 'thermo-fluids',   label: 'Thermo & Fluids',  icon: 'local_fire_department' },
+        { id: 'design-controls', label: 'Design & Controls',icon: 'precision_manufacturing' }
+    ];
+
+    let state = {
+        statusFilter: 'all',     // 'all' | 'active' | 'completed'
+        categoryFilter: 'all',
+        searchQuery: '',
+        searchOpen: false,
+        selectedCourseId: null,
+        selectedVideoId: null,
+        expandedChapters: new Set(),
+        watchedMap: {},
+        initialized: false
+    };
+
+    function loadWatchedMap() {
+        try {
+            const raw = localStorage.getItem(WATCHED_STORAGE_KEY);
+            state.watchedMap = raw ? JSON.parse(raw) : {};
+        } catch (e) {
+            state.watchedMap = {};
+        }
+    }
+
+    function saveWatchedMap() {
+        try {
+            localStorage.setItem(WATCHED_STORAGE_KEY, JSON.stringify(state.watchedMap));
+        } catch (e) {}
+    }
+
+    function loadLastPlayed() {
+        try {
+            const raw = localStorage.getItem(LAST_PLAYED_KEY);
+            return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function saveLastPlayed(courseId, videoId) {
+        try {
+            localStorage.setItem(LAST_PLAYED_KEY, JSON.stringify({ courseId, videoId }));
+        } catch (e) {}
+    }
+
+    function getActiveDiscipline() {
+        const raw = localStorage.getItem('enggtv_discipline') ||
+                    (window.state && window.state.user && window.state.user.discipline) ||
+                    'Mechanical';
+        const d = String(raw).trim().toLowerCase();
+        if (d.includes('mech')) return 'Mechanical';
+        return raw;
+    }
+
+    function isCoursesEnabledForDiscipline(disc) {
+        const normalized = disc || getActiveDiscipline();
+        return String(normalized).trim().toLowerCase().includes('mech');
+    }
+
+    window.updateCoursesNavVisibility = function(disc) {
+        const navItem = document.getElementById('bottom-nav-courses');
+        const enabled = isCoursesEnabledForDiscipline(disc);
+        if (navItem) {
+            if (enabled) {
+                navItem.classList.remove('hidden');
+            } else {
+                navItem.classList.add('hidden');
+            }
+        }
+        if (!enabled && window.state && window.state.currentPage === 'courses') {
+            window.pauseCourseVideo();
+            if (typeof window.navigateTo === 'function') {
+                window.navigateTo('dashboard');
+            }
+        }
+    };
+
+    function extractYouTubeId(video) {
+        if (!video) return '';
+        if (video.videoId) return video.videoId;
+        const src = String(video.src || '');
+        const match = src.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
+        return match ? match[1] : '';
+    }
+
+    function isYouTubeVideo(video) {
+        return Boolean(video && (video.type === 'youtube' || extractYouTubeId(video)));
+    }
+
+    function getYouTubeEmbedUrl(video, autoPlay) {
+        const ytId = extractYouTubeId(video);
+        if (!ytId) return '';
+        return `https://www.youtube.com/embed/${ytId}?rel=0&modestbranding=1&enablejsapi=1${autoPlay ? '&autoplay=1' : ''}`;
+    }
+
+    window.pauseCourseVideo = function() {
+        const videoEl = document.getElementById('course-video-player');
+        if (videoEl && !videoEl.paused) {
+            videoEl.pause();
+        }
+        const ytEl = document.getElementById('course-youtube-player');
+        if (ytEl && ytEl.src && ytEl.contentWindow) {
+            ytEl.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+        }
+    };
+
+    function getAllCourses() {
+        const disc = getActiveDiscipline();
+        const pool = (window.LONG_VIDEOS_COURSES && window.LONG_VIDEOS_COURSES[disc]) || [];
+        return pool;
+    }
+
+    function getCourseProgress(course) {
+        let watched = 0;
+        const total = course.videoCount || 0;
+        course.chapters.forEach(ch => {
+            ch.videos.forEach(v => {
+                if (state.watchedMap[v.id]) watched++;
+            });
+        });
+        const pct = total > 0 ? Math.round((watched / total) * 100) : 0;
+        const isCompleted = total > 0 && watched === total;
+        const isActive = total > 0 && !isCompleted;
+        return { watched, total, pct, isCompleted, isActive };
+    }
+
+    function getFilteredCourses() {
+        const all = getAllCourses();
+        const q = state.searchQuery.trim().toLowerCase();
+
+        return all.filter(course => {
+            const prog = getCourseProgress(course);
+            const meta = SUBJECT_META[course.number] || {};
+
+            if (state.statusFilter === 'active' && !prog.isActive) return false;
+            if (state.statusFilter === 'completed' && !prog.isCompleted) return false;
+
+            if (state.categoryFilter === 'with-videos' && course.videoCount === 0) return false;
+            if (state.categoryFilter !== 'all' && state.categoryFilter !== 'with-videos') {
+                if (meta.group !== state.categoryFilter) return false;
+            }
+
+            if (q) {
+                const matchCourse = course.title.toLowerCase().includes(q);
+                const matchChapter = course.chapters.some(ch =>
+                    ch.title.toLowerCase().includes(q) ||
+                    ch.videos.some(v => v.title.toLowerCase().includes(q))
+                );
+                if (!matchCourse && !matchChapter) return false;
+            }
+
+            return true;
+        });
+    }
+
+    function findVideoById(course, videoId) {
+        if (!course || !videoId) return null;
+        for (const ch of course.chapters) {
+            for (const v of ch.videos) {
+                if (v.id === videoId) return { chapter: ch, video: v };
+            }
+        }
+        return null;
+    }
+
+    function getFirstVideoOfCourse(course) {
+        if (!course) return null;
+        for (const ch of course.chapters) {
+            if (ch.videos.length > 0) {
+                return { chapter: ch, video: ch.videos[0] };
+            }
+        }
+        return null;
+    }
+
+    function getFlatCourseVideos(course) {
+        const list = [];
+        if (!course) return list;
+        course.chapters.forEach(ch => {
+            ch.videos.forEach(v => list.push({ chapter: ch, video: v }));
+        });
+        return list;
+    }
+
+    function expandRelevantChapters(course) {
+        state.expandedChapters.clear();
+        if (!course) return;
+        course.chapters.forEach(ch => {
+            if (ch.videos.length > 0) {
+                state.expandedChapters.add(ch.id);
+            }
+        });
+        // If no chapter has videos, expand the first 2 so structure is visible
+        if (state.expandedChapters.size === 0) {
+            course.chapters.slice(0, 2).forEach(ch => state.expandedChapters.add(ch.id));
+        }
+    }
+
+    function escapeHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function renderCategoryChips() {
+        const container = document.getElementById('courses-category-chips');
+        if (!container) return;
+        container.innerHTML = CATEGORY_CHIPS.map(chip => {
+            const active = state.categoryFilter === chip.id;
+            return `
+                <button type="button" data-chip="${chip.id}"
+                    class="courses-chip-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap border ${
+                        active
+                            ? 'bg-primary text-white border-primary shadow-sm'
+                            : 'bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-primary/40 hover:text-primary'
+                    }">
+                    <span class="material-symbols-outlined text-[15px]">${chip.icon}</span>
+                    <span>${chip.label}</span>
+                </button>
+            `;
+        }).join('');
+
+        container.querySelectorAll('.courses-chip-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.categoryFilter = btn.getAttribute('data-chip');
+                renderCategoryChips();
+                renderCourseList();
+            });
+        });
+    }
+
+    function renderStatusTabs() {
+        document.querySelectorAll('.courses-status-tab').forEach(tab => {
+            const val = tab.getAttribute('data-status');
+            const active = state.statusFilter === val;
+            if (active) {
+                tab.classList.add('text-slate-900', 'dark:text-white', 'border-primary');
+                tab.classList.remove('text-slate-400', 'dark:text-slate-500', 'border-transparent');
+            } else {
+                tab.classList.remove('text-slate-900', 'dark:text-white', 'border-primary');
+                tab.classList.add('text-slate-400', 'dark:text-slate-500', 'border-transparent');
+            }
+        });
+    }
+
+    function renderCourseList() {
+        const listEl = document.getElementById('courses-list-container');
+        if (!listEl) return;
+
+        const courses = getFilteredCourses();
+
+        if (courses.length === 0) {
+            listEl.innerHTML = `
+                <div class="p-8 text-center rounded-2xl border border-dashed border-slate-200 dark:border-slate-700 bg-white/50 dark:bg-slate-900/40">
+                    <span class="material-symbols-outlined text-4xl text-slate-400 mb-2">video_library</span>
+                    <p class="text-sm font-bold text-slate-700 dark:text-slate-200">No matching courses</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-3">Try clearing your search or status filter.</p>
+                    <button type="button" id="courses-reset-filters-btn" class="px-4 py-1.5 rounded-xl bg-primary text-white text-xs font-bold cursor-pointer hover:opacity-90">
+                        Reset Filters
+                    </button>
+                </div>
+            `;
+            const resetBtn = document.getElementById('courses-reset-filters-btn');
+            if (resetBtn) {
+                resetBtn.addEventListener('click', () => {
+                    state.statusFilter = 'all';
+                    state.categoryFilter = 'all';
+                    state.searchQuery = '';
+                    const searchInput = document.getElementById('courses-search-input');
+                    if (searchInput) searchInput.value = '';
+                    renderStatusTabs();
+                    renderCategoryChips();
+                    renderCourseList();
+                });
+            }
+            return;
+        }
+
+        listEl.innerHTML = courses.map(course => {
+            const isSelected = course.id === state.selectedCourseId;
+            const prog = getCourseProgress(course);
+            const meta = SUBJECT_META[course.number] || {
+                icon: 'menu_book',
+                accent: 'from-rose-500/20 to-pink-500/10 text-[#be0055]',
+                tile: 'bg-rose-100 dark:bg-rose-950/60',
+                desc: 'FE Mechanical video course module.'
+            };
+
+            const chapterPreview = course.chapters
+                .slice(0, 3)
+                .map(c => c.title.replace(/^[0-9A-Z]+\.\s*/i, ''))
+                .join(', ');
+
+            const statusBadge = prog.total === 0
+                ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-[11px] font-semibold">Coming Soon</span>`
+                : prog.isCompleted
+                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[11px] font-semibold"><span class="material-symbols-outlined text-[13px]">check_circle</span>Completed</span>`
+                    : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-semibold">${course.chapterCount} chapters</span>`;
+
+            return `
+                <div data-course-id="${course.id}"
+                    class="course-card-item group flex items-center gap-3.5 p-3 rounded-2xl border transition-all cursor-pointer ${
+                        isSelected
+                            ? 'bg-white dark:bg-slate-800/95 border-primary shadow-md ring-2 ring-primary/15'
+                            : 'bg-white/85 dark:bg-slate-900/60 border-slate-200/80 dark:border-slate-800 hover:border-primary/40 hover:bg-white dark:hover:bg-slate-800/80 shadow-sm'
+                    }">
+                    <!-- Left Illustration / Subject Tile -->
+                    <div class="w-20 h-20 sm:w-24 sm:h-20 rounded-xl ${meta.tile} bg-gradient-to-br ${meta.accent} flex flex-col items-center justify-center shrink-0 relative overflow-hidden">
+                        <span class="material-symbols-outlined text-3xl transition-transform group-hover:scale-110">${meta.icon}</span>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider mt-0.5 opacity-80">Ch. ${course.number}</span>
+                    </div>
+
+                    <!-- Right Info -->
+                    <div class="min-w-0 flex-1 flex flex-col justify-between gap-1.5">
+                        <div>
+                            <h3 class="text-sm font-bold text-slate-900 dark:text-white truncate group-hover:text-primary transition-colors">
+                                ${escapeHtml(course.title)}
+                            </h3>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 leading-snug mt-0.5">
+                                ${escapeHtml(chapterPreview || meta.desc)}
+                            </p>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-2 pt-0.5">
+                            <div class="flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                                <span class="material-symbols-outlined text-[14px] text-amber-500" style="font-variation-settings:'FILL' 1;">play_circle</span>
+                                <span>${prog.total > 0 ? `${prog.watched}/${prog.total} videos` : '0 videos'}</span>
+                            </div>
+                            ${statusBadge}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        listEl.querySelectorAll('.course-card-item').forEach(card => {
+            card.addEventListener('click', () => {
+                const cid = card.getAttribute('data-course-id');
+                selectCourse(cid);
+            });
+        });
+    }
+
+    function selectCourse(courseId, preferredVideoId) {
+        const courses = getAllCourses();
+        const course = courses.find(c => c.id === courseId) || courses[0];
+        if (!course) return;
+
+        state.selectedCourseId = course.id;
+        expandRelevantChapters(course);
+
+        let targetVideo = preferredVideoId ? findVideoById(course, preferredVideoId) : null;
+        if (!targetVideo) {
+            targetVideo = getFirstVideoOfCourse(course);
+        }
+        state.selectedVideoId = targetVideo ? targetVideo.video.id : null;
+
+        if (state.selectedVideoId) {
+            saveLastPlayed(course.id, state.selectedVideoId);
+        }
+
+        renderCourseList();
+        renderCourseDetail(false);
+    }
+
+    function selectVideo(videoId, autoPlay = true) {
+        const courses = getAllCourses();
+        const course = courses.find(c => c.id === state.selectedCourseId);
+        if (!course) return;
+
+        const found = findVideoById(course, videoId);
+        if (!found) return;
+
+        state.selectedVideoId = found.video.id;
+        state.expandedChapters.add(found.chapter.id);
+        saveLastPlayed(course.id, found.video.id);
+
+        renderCourseDetail(autoPlay);
+    }
+
+    function renderCourseDetail(autoPlay = false) {
+        const courses = getAllCourses();
+        const course = courses.find(c => c.id === state.selectedCourseId);
+        if (!course) return;
+
+        const meta = SUBJECT_META[course.number] || {
+            icon: 'menu_book',
+            desc: 'FE Mechanical video course module.'
+        };
+        const prog = getCourseProgress(course);
+        const found = findVideoById(course, state.selectedVideoId);
+        const activeVideo = found ? found.video : null;
+        const activeChapter = found ? found.chapter : null;
+
+        // 1. Video Player Area
+        const playerEl = document.getElementById('course-video-player');
+        const ytEl = document.getElementById('course-youtube-player');
+        const emptyPlayerEl = document.getElementById('course-player-empty');
+        if (playerEl && emptyPlayerEl) {
+            if (activeVideo && isYouTubeVideo(activeVideo) && ytEl) {
+                emptyPlayerEl.classList.add('hidden');
+                playerEl.pause();
+                playerEl.removeAttribute('src');
+                playerEl.removeAttribute('data-video-id');
+                playerEl.classList.add('hidden');
+                ytEl.classList.remove('hidden');
+                if (ytEl.getAttribute('data-video-id') !== activeVideo.id) {
+                    ytEl.setAttribute('data-video-id', activeVideo.id);
+                    ytEl.src = getYouTubeEmbedUrl(activeVideo, autoPlay);
+                }
+            } else if (activeVideo) {
+                emptyPlayerEl.classList.add('hidden');
+                if (ytEl) {
+                    ytEl.removeAttribute('src');
+                    ytEl.removeAttribute('data-video-id');
+                    ytEl.classList.add('hidden');
+                }
+                playerEl.classList.remove('hidden');
+                if (playerEl.getAttribute('data-video-id') !== activeVideo.id) {
+                    playerEl.setAttribute('data-video-id', activeVideo.id);
+                    playerEl.src = activeVideo.src;
+                    playerEl.load();
+                }
+                if (autoPlay) {
+                    const playPromise = playerEl.play();
+                    if (playPromise && typeof playPromise.catch === 'function') {
+                        playPromise.catch(() => {});
+                    }
+                }
+            } else {
+                playerEl.pause();
+                playerEl.removeAttribute('src');
+                playerEl.removeAttribute('data-video-id');
+                playerEl.classList.add('hidden');
+                if (ytEl) {
+                    ytEl.removeAttribute('src');
+                    ytEl.removeAttribute('data-video-id');
+                    ytEl.classList.add('hidden');
+                }
+                emptyPlayerEl.classList.remove('hidden');
+            }
+        }
+
+        // 2. Details Header & Meta
+        const breadcrumbEl = document.getElementById('course-detail-breadcrumb');
+        const titleEl = document.getElementById('course-detail-title');
+        const descEl = document.getElementById('course-detail-desc');
+        const statsEl = document.getElementById('course-detail-stats');
+        const watchBtn = document.getElementById('course-mark-watched-btn');
+        const nextBtn = document.getElementById('course-next-video-btn');
+        const contentSummaryEl = document.getElementById('course-content-summary');
+
+        if (breadcrumbEl) {
+            breadcrumbEl.textContent = activeChapter
+                ? `${course.title}  ›  ${activeChapter.title}`
+                : course.title;
+        }
+        if (titleEl) {
+            titleEl.textContent = activeVideo ? activeVideo.title : course.title;
+        }
+        if (descEl) {
+            descEl.textContent = meta.desc;
+        }
+        if (statsEl) {
+            statsEl.innerHTML = `
+                <span class="inline-flex items-center gap-1 text-amber-500 font-bold text-xs">
+                    <span class="material-symbols-outlined text-[15px]" style="font-variation-settings:'FILL' 1;">star</span>
+                    <span>${prog.watched}/${prog.total} Watched</span>
+                </span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold">
+                    <span class="material-symbols-outlined text-[14px]">folder_open</span>
+                    ${course.chapterCount} Chapters
+                </span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary/10 text-primary text-xs font-bold">
+                    Mechanical
+                </span>
+            `;
+        }
+
+        if (watchBtn) {
+            if (activeVideo) {
+                watchBtn.classList.remove('hidden');
+                const isWatched = !!state.watchedMap[activeVideo.id];
+                watchBtn.innerHTML = isWatched
+                    ? `<span class="material-symbols-outlined text-[16px]">check_circle</span><span>Watched</span>`
+                    : `<span class="material-symbols-outlined text-[16px]">radio_button_unchecked</span><span>Mark Watched</span>`;
+                watchBtn.className = isWatched
+                    ? 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 cursor-pointer transition-all active:scale-95'
+                    : 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-primary/40 cursor-pointer transition-all active:scale-95';
+            } else {
+                watchBtn.classList.add('hidden');
+            }
+        }
+
+        const flatVideos = getFlatCourseVideos(course);
+        const currentIdx = activeVideo ? flatVideos.findIndex(item => item.video.id === activeVideo.id) : -1;
+        if (nextBtn) {
+            if (currentIdx >= 0 && currentIdx < flatVideos.length - 1) {
+                nextBtn.classList.remove('hidden');
+                nextBtn.disabled = false;
+            } else {
+                nextBtn.classList.add('hidden');
+            }
+        }
+
+        if (contentSummaryEl) {
+            contentSummaryEl.textContent = `${course.chapterCount} chapters • ${course.videoCount} lectures`;
+        }
+
+        // 3. Course Content (Folder Structure Preserved)
+        renderCourseContent(course);
+    }
+
+    function renderCourseContent(course) {
+        const container = document.getElementById('course-content-chapters');
+        if (!container) return;
+
+        const q = state.searchQuery.trim().toLowerCase();
+
+        container.innerHTML = course.chapters.map((chapter, chIdx) => {
+            const isExpanded = state.expandedChapters.has(chapter.id) || (q && chapter.videos.some(v => v.title.toLowerCase().includes(q)));
+            const hasVideos = chapter.videos.length > 0;
+            const watchedInChapter = chapter.videos.filter(v => state.watchedMap[v.id]).length;
+
+            const videosHtml = hasVideos
+                ? chapter.videos.map((video, vIdx) => {
+                    const isPlaying = video.id === state.selectedVideoId;
+                    const isWatched = !!state.watchedMap[video.id];
+                    const tileColor = LECTURE_TILE_COLORS[(chIdx + vIdx) % LECTURE_TILE_COLORS.length];
+
+                    return `
+                        <div data-video-id="${video.id}"
+                            class="course-lecture-item flex items-center gap-3.5 p-2.5 sm:p-3 rounded-2xl border transition-all cursor-pointer ${
+                                isPlaying
+                                    ? 'bg-primary/5 dark:bg-primary/15 border-primary shadow-sm'
+                                    : 'bg-white dark:bg-slate-900/70 border-slate-200/80 dark:border-slate-800 hover:border-primary/40 hover:bg-slate-50/80 dark:hover:bg-slate-800/70'
+                            }">
+                            <!-- Left Colored Thumbnail Block -->
+                            <div class="w-16 h-12 sm:w-20 sm:h-14 rounded-xl ${tileColor} flex items-center justify-center shrink-0 shadow-sm relative">
+                                <span class="material-symbols-outlined text-2xl">${isPlaying ? 'equalizer' : 'smart_display'}</span>
+                                ${isWatched ? `<span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow"><span class="material-symbols-outlined text-[11px]">check</span></span>` : ''}
+                            </div>
+
+                            <!-- Middle Title & Chapter -->
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center gap-2 text-[10px] sm:text-[11px] font-semibold text-slate-400 dark:text-slate-500">
+                                    <span>Lecture ${vIdx + 1}</span>
+                                    ${isWatched ? '<span class="text-emerald-600 dark:text-emerald-400 font-bold">• Watched</span>' : ''}
+                                    ${isPlaying ? '<span class="text-primary font-bold">• Playing</span>' : ''}
+                                </div>
+                                <h4 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate mt-0.5">
+                                    ${escapeHtml(video.title)}
+                                </h4>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                                    ${escapeHtml(chapter.title)}
+                                </p>
+                            </div>
+
+                            <!-- Right Circular Play Button -->
+                            <button type="button" aria-label="Play ${escapeHtml(video.title)}"
+                                class="w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shrink-0 transition-all shadow-sm ${
+                                    isPlaying
+                                        ? 'bg-primary text-white scale-105'
+                                        : 'bg-slate-900 dark:bg-slate-700 text-white hover:bg-primary'
+                                }">
+                                <span class="material-symbols-outlined text-[20px]" style="font-variation-settings:'FILL' 1;">
+                                    ${isPlaying ? 'pause' : 'play_arrow'}
+                                </span>
+                            </button>
+                        </div>
+                    `;
+                }).join('')
+                : `
+                    <div class="px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-dashed border-slate-200 dark:border-slate-700/70 text-xs text-slate-500 dark:text-slate-400 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-[16px]">hourglass_empty</span>
+                        <span>No videos added to this folder yet.</span>
+                    </div>
+                `;
+
+            return `
+                <div class="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white/70 dark:bg-slate-900/40 overflow-hidden">
+                    <button type="button" data-chapter-id="${chapter.id}"
+                        class="course-chapter-toggle w-full flex items-center justify-between gap-3 px-4 py-3 text-left hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors cursor-pointer">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="material-symbols-outlined text-[18px] ${hasVideos ? 'text-primary' : 'text-slate-400'}">
+                                ${isExpanded ? 'folder_open' : 'folder'}
+                            </span>
+                            <span class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 truncate">
+                                ${escapeHtml(chapter.title)}
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${
+                                hasVideos
+                                    ? 'bg-primary/10 text-primary'
+                                    : 'bg-slate-100 dark:bg-slate-800 text-slate-400'
+                            }">
+                                ${hasVideos ? `${watchedInChapter}/${chapter.videos.length} videos` : '0 videos'}
+                            </span>
+                            <span class="material-symbols-outlined text-[18px] text-slate-400 transition-transform ${isExpanded ? 'rotate-180' : ''}">
+                                expand_more
+                            </span>
+                        </div>
+                    </button>
+                    <div class="${isExpanded ? 'flex' : 'hidden'} flex-col gap-2 px-3 pb-3 pt-1">
+                        ${videosHtml}
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        container.querySelectorAll('.course-chapter-toggle').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const chId = btn.getAttribute('data-chapter-id');
+                if (state.expandedChapters.has(chId)) {
+                    state.expandedChapters.delete(chId);
+                } else {
+                    state.expandedChapters.add(chId);
+                }
+                renderCourseContent(course);
+            });
+        });
+
+        container.querySelectorAll('.course-lecture-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const vidId = item.getAttribute('data-video-id');
+                if (vidId === state.selectedVideoId) {
+                    const playerEl = document.getElementById('course-video-player');
+                    if (playerEl && !playerEl.classList.contains('hidden')) {
+                        if (playerEl.paused) playerEl.play().catch(() => {});
+                        else playerEl.pause();
+                    }
+                } else {
+                    selectVideo(vidId, true);
+                }
+            });
+        });
+    }
+
+    function wireControls() {
+        // Status tabs
+        document.querySelectorAll('.courses-status-tab').forEach(tab => {
+            if (tab.dataset.wired) return;
+            tab.dataset.wired = 'true';
+            tab.addEventListener('click', () => {
+                state.statusFilter = tab.getAttribute('data-status');
+                renderStatusTabs();
+                renderCourseList();
+            });
+        });
+
+        // Search toggle & input
+        const searchToggle = document.getElementById('courses-search-toggle');
+        const searchBar = document.getElementById('courses-search-bar');
+        const searchInput = document.getElementById('courses-search-input');
+        const searchClear = document.getElementById('courses-search-clear');
+
+        if (searchToggle && !searchToggle.dataset.wired) {
+            searchToggle.dataset.wired = 'true';
+            searchToggle.addEventListener('click', () => {
+                state.searchOpen = !state.searchOpen;
+                if (searchBar) {
+                    searchBar.classList.toggle('hidden', !state.searchOpen);
+                    if (state.searchOpen && searchInput) searchInput.focus();
+                }
+            });
+        }
+
+        if (searchInput && !searchInput.dataset.wired) {
+            searchInput.dataset.wired = 'true';
+            searchInput.addEventListener('input', (e) => {
+                state.searchQuery = e.target.value || '';
+                renderCourseList();
+            });
+        }
+
+        if (searchClear && !searchClear.dataset.wired) {
+            searchClear.dataset.wired = 'true';
+            searchClear.addEventListener('click', () => {
+                state.searchQuery = '';
+                if (searchInput) searchInput.value = '';
+                renderCourseList();
+            });
+        }
+
+        // Video player events
+        const playerEl = document.getElementById('course-video-player');
+        if (playerEl && !playerEl.dataset.wired) {
+            playerEl.dataset.wired = 'true';
+            playerEl.addEventListener('timeupdate', () => {
+                if (!playerEl.duration || !state.selectedVideoId) return;
+                if ((playerEl.currentTime / playerEl.duration) >= 0.85 && !state.watchedMap[state.selectedVideoId]) {
+                    state.watchedMap[state.selectedVideoId] = true;
+                    saveWatchedMap();
+                    renderCourseList();
+                    renderCourseDetail(false);
+                }
+            });
+            playerEl.addEventListener('ended', () => {
+                if (state.selectedVideoId && !state.watchedMap[state.selectedVideoId]) {
+                    state.watchedMap[state.selectedVideoId] = true;
+                    saveWatchedMap();
+                    renderCourseList();
+                    renderCourseDetail(false);
+                }
+            });
+        }
+
+        // Mark watched button
+        const watchBtn = document.getElementById('course-mark-watched-btn');
+        if (watchBtn && !watchBtn.dataset.wired) {
+            watchBtn.dataset.wired = 'true';
+            watchBtn.addEventListener('click', () => {
+                if (!state.selectedVideoId) return;
+                if (state.watchedMap[state.selectedVideoId]) {
+                    delete state.watchedMap[state.selectedVideoId];
+                } else {
+                    state.watchedMap[state.selectedVideoId] = true;
+                }
+                saveWatchedMap();
+                renderCourseList();
+                renderCourseDetail(false);
+            });
+        }
+
+        // Next video button
+        const nextBtn = document.getElementById('course-next-video-btn');
+        if (nextBtn && !nextBtn.dataset.wired) {
+            nextBtn.dataset.wired = 'true';
+            nextBtn.addEventListener('click', () => {
+                const course = getAllCourses().find(c => c.id === state.selectedCourseId);
+                const flat = getFlatCourseVideos(course);
+                const idx = flat.findIndex(item => item.video.id === state.selectedVideoId);
+                if (idx >= 0 && idx < flat.length - 1) {
+                    selectVideo(flat[idx + 1].video.id, true);
+                }
+            });
+        }
+    }
+
+    window.initCoursesPage = function() {
+        if (!isCoursesEnabledForDiscipline()) {
+            window.updateCoursesNavVisibility();
+            return;
+        }
+
+        loadWatchedMap();
+        wireControls();
+
+        const courses = getAllCourses();
+        if (!state.selectedCourseId || !courses.some(c => c.id === state.selectedCourseId)) {
+            const last = loadLastPlayed();
+            const lastCourse = last && courses.find(c => c.id === last.courseId);
+            const firstWithVideo = courses.find(c => c.videoCount > 0) || courses[0];
+            const initialCourse = lastCourse || firstWithVideo;
+            if (initialCourse) {
+                state.selectedCourseId = initialCourse.id;
+                expandRelevantChapters(initialCourse);
+                const validLastVid = last && findVideoById(initialCourse, last.videoId);
+                const firstVid = getFirstVideoOfCourse(initialCourse);
+                state.selectedVideoId = validLastVid ? validLastVid.video.id : (firstVid ? firstVid.video.id : null);
+            }
+        }
+
+        renderStatusTabs();
+        renderCategoryChips();
+        renderCourseList();
+        renderCourseDetail(false);
+        state.initialized = true;
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+        window.updateCoursesNavVisibility();
+    });
+})();
