@@ -1200,7 +1200,8 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
             'achievements-view': 'Achievements',
             'leaderboard': 'Leaderboard',
             'feedback': 'Feedback & Diagnostics',
-            'tv': 'ENGG.tv Rapid Flashcards'
+            'tv': 'ENGG.tv Rapid Flashcards',
+            'courses': 'Video Courses'
         };
 
 
@@ -1257,6 +1258,21 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
                     window.initTvHub();
                 } else if (typeof window.showTvGrid === 'function') {
                     window.showTvGrid();
+                }
+            }
+            if (pageId === 'courses') {
+                const activeDisc = localStorage.getItem('enggtv_discipline') || (state.user && state.user.discipline) || 'Mechanical';
+                if (!String(activeDisc).toLowerCase().includes('mech')) {
+                    navigateTo('dashboard');
+                    return;
+                }
+                if (typeof window.initCoursesPage === 'function') {
+                    window.initCoursesPage();
+                }
+            }
+            if (pageId !== 'courses') {
+                if (typeof window.pauseCourseVideo === 'function') {
+                    window.pauseCourseVideo();
                 }
             }
             if (pageId === 'notes') {
@@ -4450,7 +4466,7 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
                         <span>Video Demonstration & Walkthrough</span>
                     </div>
                     <div class="video-native-wrapper rounded-xl overflow-hidden bg-black aspect-video relative shadow-inner border border-slate-700/60">
-                        <video controls playsinline preload="metadata" class="w-full h-full object-cover">
+                        <video controls controlsList="nodownload" disablePictureInPicture oncontextmenu="return false;" playsinline preload="metadata" class="w-full h-full object-cover">
                             <source src="${vStr}" type="${vStr.endsWith('.webm') ? 'video/webm' : 'video/mp4'}">
                             Your browser does not support HTML5 video.
                         </video>
@@ -5863,6 +5879,9 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
         if (notesMegamenuBadge) notesMegamenuBadge.textContent = newDiscipline;
         if (typeof window.updateSidebarProfile === 'function') {
             window.updateSidebarProfile();
+        }
+        if (typeof window.updateCoursesNavVisibility === 'function') {
+            window.updateCoursesNavVisibility(newDiscipline);
         }
 
         // Invalidate cached hierarchy for notes/flashcards

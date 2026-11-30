@@ -1422,7 +1422,7 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
 
                                         <!-- Video Container -->
                                         <div id="fc-back-video-container" class="w-full rounded-2xl overflow-hidden border border-[#FF006E]/35 bg-black aspect-video relative shadow-lg shadow-pink-950/30 group/video">
-                                            <video id="fc-back-video" playsinline controls preload="auto" class="w-full h-full object-contain bg-black"></video>
+                                            <video id="fc-back-video" playsinline controls controlsList="nodownload" disablePictureInPicture oncontextmenu="return false;" preload="auto" class="w-full h-full object-contain bg-black"></video>
                                             <iframe id="fc-back-drive-frame" class="hidden w-full h-full border-0 bg-black" allow="autoplay; fullscreen" allowfullscreen></iframe>
 
                                             <!-- Solved Example Trigger Button (Positioned on top of video, desktop/laptop priority) -->
@@ -1569,6 +1569,118 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
 
         </div>
     </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- COURSES: FE MECHANICAL VIDEO COURSES       -->
+        <!-- ========================================== -->
+        <section id="courses" class="page">
+            <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start pb-24">
+                <!-- Left Column: Courses Master List (approx 38% on desktop) -->
+                <div class="lg:col-span-5 xl:col-span-4 glass-card rounded-3xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex flex-col gap-4 lg:sticky lg:top-20 lg:max-h-[calc(100vh-7.5rem)]">
+                    <!-- Header + Search Toggle -->
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <h1 class="font-display-lg text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Courses</h1>
+                            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">FE Mechanical Video Library</p>
+                        </div>
+                        <button id="courses-search-toggle" type="button" aria-label="Search courses" class="w-10 h-10 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-primary/10 hover:text-primary text-slate-600 dark:text-slate-300 flex items-center justify-center transition-all cursor-pointer active:scale-95">
+                            <span class="material-symbols-outlined text-[20px]">search</span>
+                        </button>
+                    </div>
+
+                    <!-- Expandable Search Input -->
+                    <div id="courses-search-bar" class="hidden relative">
+                        <span class="material-symbols-outlined text-[18px] text-slate-400 absolute left-3 top-1/2 -translate-y-1/2">search</span>
+                        <input id="courses-search-input" type="text" placeholder="Search subjects, chapters, or videos..." class="w-full pl-9 pr-9 py-2.5 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all">
+                        <button id="courses-search-clear" type="button" aria-label="Clear search" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer">
+                            <span class="material-symbols-outlined text-[16px]">close</span>
+                        </button>
+                    </div>
+
+                    <!-- Status Tabs: All / Active / Completed -->
+                    <div class="flex items-center gap-5 border-b border-slate-200/80 dark:border-slate-800">
+                        <button type="button" data-status="all" class="courses-status-tab pb-2.5 text-xs sm:text-sm font-bold border-b-2 border-primary text-slate-900 dark:text-white transition-colors cursor-pointer">All</button>
+                        <button type="button" data-status="active" class="courses-status-tab pb-2.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition-colors cursor-pointer">Active</button>
+                        <button type="button" data-status="completed" class="courses-status-tab pb-2.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition-colors cursor-pointer">Completed</button>
+                    </div>
+
+                    <!-- Category Filter Pills -->
+                    <div class="w-full overflow-x-auto no-scrollbar">
+                        <div id="courses-category-chips" class="flex items-center gap-2 min-w-max pb-1">
+                            <!-- Populated by js/courses.js -->
+                        </div>
+                    </div>
+
+                    <!-- Scrollable Courses Cards List -->
+                    <div id="courses-list-container" class="flex flex-col gap-3 overflow-y-auto pr-1 lg:max-h-[calc(100vh-21rem)]">
+                        <!-- Populated by js/courses.js -->
+                    </div>
+                </div>
+
+                <!-- Right Column: Video Player + Details + Course Content -->
+                <div class="lg:col-span-7 xl:col-span-8 flex flex-col gap-5">
+                    <!-- Video Player Card -->
+                    <div class="glass-card rounded-3xl p-4 sm:p-6 border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex flex-col gap-5">
+                        <div class="w-full aspect-video rounded-2xl overflow-hidden bg-slate-950 relative shadow-lg border border-slate-200/20 dark:border-slate-800">
+                            <video id="course-video-player" controls controlsList="nodownload" disablePictureInPicture oncontextmenu="return false;" playsinline preload="metadata" class="w-full h-full object-contain bg-black">
+                                Your browser does not support HTML5 video.
+                            </video>
+                            <iframe id="course-youtube-player" title="Course Video Player" class="hidden w-full h-full border-0 bg-black" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            <div id="course-player-empty" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-slate-900 text-slate-300">
+                                <div class="w-16 h-16 rounded-2xl bg-primary/15 text-primary flex items-center justify-center mb-3">
+                                    <span class="material-symbols-outlined text-4xl">video_library</span>
+                                </div>
+                                <h3 class="text-base font-bold text-white">Videos Coming Soon</h3>
+                                <p class="text-xs text-slate-400 max-w-md mt-1">This subject folder structure is ready. Add MP4 lectures to the corresponding chapter folder inside <code class="text-pink-300">Long Videos/</code> to stream them here.</p>
+                            </div>
+                        </div>
+
+                        <!-- Metadata & Action Row -->
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div id="course-detail-stats" class="flex flex-wrap items-center gap-2.5">
+                                <!-- Populated by js/courses.js -->
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button id="course-mark-watched-btn" type="button" class="hidden"></button>
+                                <button id="course-next-video-btn" type="button" class="hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-primary text-white hover:opacity-90 shadow-sm cursor-pointer transition-all active:scale-95">
+                                    <span>Next Lecture</span>
+                                    <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Title, Breadcrumb & Description -->
+                        <div>
+                            <p id="course-detail-breadcrumb" class="text-xs font-bold text-primary uppercase tracking-wider mb-1">Course</p>
+                            <h2 id="course-detail-title" class="font-display-lg text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-tight">Select a Video</h2>
+                            <p id="course-detail-desc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed"></p>
+                        </div>
+
+                        <!-- Instructor / Course Source Row -->
+                        <div class="flex items-center gap-3 pt-3 border-t border-slate-200/70 dark:border-slate-800/80">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-primary to-amber-500 p-0.5 shrink-0">
+                                <img src="engg_tv_logo.png" alt="ENGG.tv" class="w-full h-full rounded-full object-cover bg-white">
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">ENGG.tv Faculty</p>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">FE Mechanical Video Course Series</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Course Content (Folder Structure Preserved) -->
+                    <div class="glass-card rounded-3xl p-4 sm:p-6 border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex flex-col gap-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Course's content</h3>
+                            <span id="course-content-summary" class="text-xs font-semibold text-slate-500 dark:text-slate-400"></span>
+                        </div>
+                        <div id="course-content-chapters" class="flex flex-col gap-3">
+                            <!-- Populated by js/courses.js -->
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
         <!-- Notes Content View -->
@@ -2560,6 +2672,10 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
         <span class="material-symbols-outlined text-2xl" data-icon="live_tv">live_tv</span>
         <span class="text-[10px] font-bold uppercase tracking-widest">TV</span>
     </li>
+    <li id="bottom-nav-courses" data-page="courses" class="flex flex-col items-center gap-1 cursor-pointer transition-all list-none group hidden" title="FE Mechanical Video Courses">
+        <span class="material-symbols-outlined text-2xl" data-icon="play_lesson">play_lesson</span>
+        <span class="text-[10px] font-bold uppercase tracking-widest">Courses</span>
+    </li>
     <li data-page="dashboard" class="flex flex-col items-center gap-1 cursor-pointer transition-all list-none group" title="Account Settings & Learning Cockpit">
         <span class="material-symbols-outlined text-2xl" data-icon="settings">settings</span>
         <span class="text-[10px] font-bold uppercase tracking-widest">Settings</span>
@@ -2602,6 +2718,8 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
     </script>
     <script src="js/particles.js"></script>
     <script src="js/fe-theorems-data.js?v=6"></script>
+    <script src="js/courses-data.js?v=1"></script>
+    <script src="js/courses.js?v=1"></script>
     <script src="app.js?v=179"></script>
     <script src="js/global-search.js"></script>
     <script src="js/onboarding.js"></script>
@@ -3329,7 +3447,7 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
         <div class="p-5 overflow-y-auto flex-1 flex flex-col gap-4">
             <!-- 16:9 Video Player (Edge-to-Edge) -->
             <div class="rounded-2xl overflow-hidden bg-black aspect-video relative shadow-2xl border border-slate-800 w-full shrink-0">
-                <video id="notes-video-player" controls playsinline preload="metadata" class="w-full h-full object-contain">
+                <video id="notes-video-player" controls controlsList="nodownload" disablePictureInPicture oncontextmenu="return false;" playsinline preload="metadata" class="w-full h-full object-contain">
                     Your browser does not support HTML5 video.
                 </video>
                 <iframe id="notes-drive-player" class="hidden w-full h-full border-0" allow="autoplay; fullscreen" allowfullscreen></iframe>
