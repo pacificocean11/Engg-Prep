@@ -129,6 +129,10 @@
         return Boolean(video && (video.type === 'youtube' || extractYouTubeId(video)));
     }
 
+    function isInstructorVideo(video) {
+        return Boolean(video && (video.source === 'instructor' || isYouTubeVideo(video)));
+    }
+
     function getYouTubeEmbedUrl(video, autoPlay) {
         const ytId = extractYouTubeId(video);
         if (!ytId) return '';
@@ -570,15 +574,21 @@
                 ? chapter.videos.map((video, vIdx) => {
                     const isPlaying = video.id === state.selectedVideoId;
                     const isWatched = !!state.watchedMap[video.id];
+                    const isInstructor = isInstructorVideo(video);
                     const tileColor = LECTURE_TILE_COLORS[(chIdx + vIdx) % LECTURE_TILE_COLORS.length];
+                    const cardClasses = isPlaying
+                        ? `bg-primary/5 dark:bg-primary/15 border-primary shadow-sm${isInstructor ? ' border-l-4 border-l-amber-500' : ''}`
+                        : isInstructor
+                            ? 'bg-amber-50/75 dark:bg-amber-950/25 border-amber-200/80 dark:border-amber-800/50 border-l-4 border-l-amber-500 hover:border-amber-400/70 hover:bg-amber-50 dark:hover:bg-amber-950/40'
+                            : 'bg-white dark:bg-slate-900/70 border-slate-200/80 dark:border-slate-800 hover:border-primary/40 hover:bg-slate-50/80 dark:hover:bg-slate-800/70';
+
+                    const instructorPill = isInstructor
+                        ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-[10px] font-bold leading-none shrink-0"><span class="material-symbols-outlined text-[12px]" style="font-variation-settings:'FILL' 1;">person</span>Instructor</span>`
+                        : '';
 
                     return `
                         <div data-video-id="${video.id}"
-                            class="course-lecture-item flex items-center gap-3.5 p-2.5 sm:p-3 rounded-2xl border transition-all cursor-pointer ${
-                                isPlaying
-                                    ? 'bg-primary/5 dark:bg-primary/15 border-primary shadow-sm'
-                                    : 'bg-white dark:bg-slate-900/70 border-slate-200/80 dark:border-slate-800 hover:border-primary/40 hover:bg-slate-50/80 dark:hover:bg-slate-800/70'
-                            }">
+                            class="course-lecture-item flex items-center gap-3.5 p-2.5 sm:p-3 rounded-2xl border transition-all cursor-pointer ${cardClasses}">
                             <!-- Left Colored Thumbnail Block -->
                             <div class="w-16 h-12 sm:w-20 sm:h-14 rounded-xl ${tileColor} flex items-center justify-center shrink-0 shadow-sm relative">
                                 <span class="material-symbols-outlined text-2xl">${isPlaying ? 'equalizer' : 'smart_display'}</span>
@@ -592,8 +602,8 @@
                                     ${isWatched ? '<span class="text-emerald-600 dark:text-emerald-400 font-bold">• Watched</span>' : ''}
                                     ${isPlaying ? '<span class="text-primary font-bold">• Playing</span>' : ''}
                                 </div>
-                                <h4 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate mt-0.5">
-                                    ${escapeHtml(video.title)}
+                                <h4 class="flex items-center gap-1.5 min-w-0 text-xs sm:text-sm font-bold text-slate-900 dark:text-white mt-0.5">
+                                    ${instructorPill}<span class="truncate">${escapeHtml(video.title)}</span>
                                 </h4>
                                 <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">
                                     ${escapeHtml(chapter.title)}
