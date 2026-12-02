@@ -8,22 +8,41 @@
     const WATCHED_STORAGE_KEY = 'enggtv_courses_watched_v1';
     const LAST_PLAYED_KEY = 'enggtv_courses_last_v1';
 
-    const SUBJECT_META = {
-        1:  { icon: 'functions',          accent: 'from-rose-500/20 to-pink-500/10 text-[#be0055] dark:text-pink-400',     tile: 'bg-rose-100 dark:bg-rose-950/60',       group: 'math-science',  desc: 'Foundational engineering mathematics: complex numbers, logarithms, analytic geometry, calculus, differential equations, linear algebra, and numerical methods.' },
-        2:  { icon: 'query_stats',        accent: 'from-amber-500/20 to-orange-500/10 text-amber-600 dark:text-amber-400', tile: 'bg-amber-100 dark:bg-amber-950/60',     group: 'math-science',  desc: 'Probability distributions, central tendency, dispersion, expected value, regression, and goodness-of-fit analysis for FE exam problems.' },
-        3:  { icon: 'gavel',              accent: 'from-emerald-500/20 to-teal-500/10 text-emerald-600 dark:text-emerald-400', tile: 'bg-emerald-100 dark:bg-emerald-950/60', group: 'math-science',  desc: 'Codes of ethics, public health and safety, intellectual property, and societal responsibilities of professional engineers.' },
-        4:  { icon: 'payments',           accent: 'from-blue-500/20 to-indigo-500/10 text-blue-600 dark:text-blue-400',   tile: 'bg-blue-100 dark:bg-blue-950/60',       group: 'math-science',  desc: 'Time value of money, cash flow types, cost breakdowns, depreciation, and economic project evaluation.' },
-        5:  { icon: 'bolt',               accent: 'from-yellow-500/20 to-amber-500/10 text-yellow-600 dark:text-yellow-400', tile: 'bg-yellow-100 dark:bg-yellow-950/60', group: 'math-science',  desc: 'Electrical fundamentals, DC & AC circuit analysis, impedance, transformers, motors, and generators.' },
-        6:  { icon: 'architecture',       accent: 'from-purple-500/20 to-fuchsia-500/10 text-purple-600 dark:text-purple-400', tile: 'bg-purple-100 dark:bg-purple-950/60', group: 'mechanics',     desc: 'Resultants of force systems, equilibrium of rigid bodies, frames and trusses, centroids, moments of inertia, and static friction.' },
-        7:  { icon: 'motion_photos_on',   accent: 'from-pink-500/20 to-rose-500/10 text-[#be0055] dark:text-pink-400',     tile: 'bg-pink-100 dark:bg-pink-950/60',       group: 'mechanics',     desc: 'Particle & rigid body kinematics, Newton’s second law, work-energy, impulse-momentum, mechanisms, and vibrations.' },
-        8:  { icon: 'compress',           accent: 'from-orange-500/20 to-red-500/10 text-orange-600 dark:text-orange-400', tile: 'bg-orange-100 dark:bg-orange-950/60',   group: 'mechanics',     desc: 'Shear & moment diagrams, Mohr’s circle, axial/bending/torsional/shear stress, combined loading, deflection, and column buckling.' },
-        9:  { icon: 'layers',             accent: 'from-teal-500/20 to-cyan-500/10 text-teal-600 dark:text-teal-400',     tile: 'bg-teal-100 dark:bg-teal-950/60',       group: 'mechanics',     desc: 'Material properties, stress-strain behavior, ferrous & non-ferrous metals, phase diagrams, heat treating, and failure mechanisms.' },
-        10: { icon: 'water_drop',         accent: 'from-cyan-500/20 to-sky-500/10 text-cyan-600 dark:text-cyan-400',       tile: 'bg-cyan-100 dark:bg-cyan-950/60',       group: 'thermo-fluids', desc: 'Fluid properties, fluid statics, energy & momentum, internal & external flow, compressible flow, and turbomachinery.' },
-        11: { icon: 'local_fire_department', accent: 'from-red-500/20 to-orange-500/10 text-red-600 dark:text-red-400', tile: 'bg-red-100 dark:bg-red-950/60',         group: 'thermo-fluids', desc: 'Ideal gases, pure substances, laws of thermodynamics, thermodynamic processes, power & refrigeration cycles, and psychrometrics.' },
-        12: { icon: 'thermostat',         accent: 'from-amber-500/20 to-rose-500/10 text-amber-600 dark:text-amber-400',  tile: 'bg-amber-100 dark:bg-amber-950/60',     group: 'thermo-fluids', desc: 'Conduction, convection, radiation heat transfer, transient processes, and heat exchanger analysis.' },
-        13: { icon: 'tune',               accent: 'from-indigo-500/20 to-violet-500/10 text-indigo-600 dark:text-indigo-400', tile: 'bg-indigo-100 dark:bg-indigo-950/60', group: 'design-controls', desc: 'Sensors and transducers, control systems, dynamic system response, and measurement uncertainty.' },
-        14: { icon: 'precision_manufacturing', accent: 'from-slate-500/20 to-zinc-500/10 text-slate-700 dark:text-slate-300', tile: 'bg-slate-200 dark:bg-slate-800',  group: 'design-controls', desc: 'Stress analysis of machine elements, failure theories, springs, pressure vessels, bearings, power transmission, and GD&T.' }
+    const SUBJECT_META_BY_TITLE = {
+        'math': { icon: 'functions', accent: 'from-rose-500/20 to-pink-500/10 text-[#be0055] dark:text-pink-400', tile: 'bg-rose-100 dark:bg-rose-950/60', group: 'math-science', desc: 'Foundational engineering mathematics: complex numbers, logarithms, analytic geometry, calculus, differential equations, linear algebra, and numerical methods.' },
+        'mathematics': { icon: 'functions', accent: 'from-rose-500/20 to-pink-500/10 text-[#be0055] dark:text-pink-400', tile: 'bg-rose-100 dark:bg-rose-950/60', group: 'math-science', desc: 'Foundational engineering mathematics: complex numbers, logarithms, analytic geometry, calculus, differential equations, linear algebra, and numerical methods.' },
+        'probability and statistics': { icon: 'query_stats', accent: 'from-amber-500/20 to-orange-500/10 text-amber-600 dark:text-amber-400', tile: 'bg-amber-100 dark:bg-amber-950/60', group: 'math-science', desc: 'Probability distributions, central tendency, dispersion, expected value, regression, and goodness-of-fit analysis for FE exam problems.' },
+        'ethics and professional practice': { icon: 'gavel', accent: 'from-emerald-500/20 to-teal-500/10 text-emerald-600 dark:text-emerald-400', tile: 'bg-emerald-100 dark:bg-emerald-950/60', group: 'math-science', desc: 'Codes of ethics, public health and safety, intellectual property, and societal responsibilities of professional engineers.' },
+        'chemistry and biology': { icon: 'science', accent: 'from-emerald-500/20 to-teal-500/10 text-emerald-600 dark:text-emerald-400', tile: 'bg-emerald-100 dark:bg-emerald-950/60', group: 'math-science', desc: 'Periodic table, chemical reactions, stoichiometry, equilibrium, acids and bases, and foundational biological systems.' },
+        'safety, health, and environment': { icon: 'health_and_safety', accent: 'from-teal-500/20 to-emerald-500/10 text-teal-600 dark:text-teal-400', tile: 'bg-teal-100 dark:bg-teal-950/60', group: 'math-science', desc: 'Industrial hygiene, hazard identification, safety regulations, risk assessment, and environmental protection.' },
+        'engineering economics': { icon: 'payments', accent: 'from-blue-500/20 to-indigo-500/10 text-blue-600 dark:text-blue-400', tile: 'bg-blue-100 dark:bg-blue-950/60', group: 'math-science', desc: 'Time value of money, cash flow types, cost breakdowns, depreciation, and economic project evaluation.' },
+        'electricity and magnetism': { icon: 'bolt', accent: 'from-yellow-500/20 to-amber-500/10 text-yellow-600 dark:text-yellow-400', tile: 'bg-yellow-100 dark:bg-yellow-950/60', group: 'math-science', desc: 'Electrical fundamentals, DC & AC circuit analysis, impedance, transformers, motors, and generators.' },
+        'statics': { icon: 'architecture', accent: 'from-purple-500/20 to-fuchsia-500/10 text-purple-600 dark:text-purple-400', tile: 'bg-purple-100 dark:bg-purple-950/60', group: 'mechanics', desc: 'Resultants of force systems, equilibrium of rigid bodies, frames and trusses, centroids, moments of inertia, and static friction.' },
+        'dynamics, kinematics and vibrations': { icon: 'motion_photos_on', accent: 'from-pink-500/20 to-rose-500/10 text-[#be0055] dark:text-pink-400', tile: 'bg-pink-100 dark:bg-pink-950/60', group: 'mechanics', desc: 'Particle & rigid body kinematics, Newton’s second law, work-energy, impulse-momentum, mechanisms, and vibrations.' },
+        'mechanics of materials': { icon: 'compress', accent: 'from-orange-500/20 to-red-500/10 text-orange-600 dark:text-orange-400', tile: 'bg-orange-100 dark:bg-orange-950/60', group: 'mechanics', desc: 'Shear & moment diagrams, Mohr’s circle, axial/bending/torsional/shear stress, combined loading, deflection, and column buckling.' },
+        'material properties and processing': { icon: 'layers', accent: 'from-teal-500/20 to-cyan-500/10 text-teal-600 dark:text-teal-400', tile: 'bg-teal-100 dark:bg-teal-950/60', group: 'mechanics', desc: 'Material properties, stress-strain behavior, ferrous & non-ferrous metals, phase diagrams, heat treating, and failure mechanisms.' },
+        'fluid mechanics': { icon: 'water_drop', accent: 'from-cyan-500/20 to-sky-500/10 text-cyan-600 dark:text-cyan-400', tile: 'bg-cyan-100 dark:bg-cyan-950/60', group: 'thermo-fluids', desc: 'Fluid properties, fluid statics, energy & momentum, internal & external flow, compressible flow, and turbomachinery.' },
+        'thermodynamics': { icon: 'local_fire_department', accent: 'from-red-500/20 to-orange-500/10 text-red-600 dark:text-red-400', tile: 'bg-red-100 dark:bg-red-950/60', group: 'thermo-fluids', desc: 'Ideal gases, pure substances, laws of thermodynamics, thermodynamic processes, power & refrigeration cycles, and psychrometrics.' },
+        'thermodynamics and heat transfer': { icon: 'local_fire_department', accent: 'from-red-500/20 to-orange-500/10 text-red-600 dark:text-red-400', tile: 'bg-red-100 dark:bg-red-950/60', group: 'thermo-fluids', desc: 'Ideal gases, pure substances, laws of thermodynamics, thermodynamic cycles, psychrometrics, plus conduction, convection, and radiation heat transfer.' },
+        'heat transfer': { icon: 'thermostat', accent: 'from-amber-500/20 to-rose-500/10 text-amber-600 dark:text-amber-400', tile: 'bg-amber-100 dark:bg-amber-950/60', group: 'thermo-fluids', desc: 'Conduction, convection, radiation heat transfer, transient processes, and heat exchanger analysis.' },
+        'measurement, instrumentation and controls': { icon: 'tune', accent: 'from-indigo-500/20 to-violet-500/10 text-indigo-600 dark:text-indigo-400', tile: 'bg-indigo-100 dark:bg-indigo-950/60', group: 'design-controls', desc: 'Sensors and transducers, control systems, dynamic system response, and measurement uncertainty.' },
+        'measurements, instrumentation and controls': { icon: 'tune', accent: 'from-indigo-500/20 to-violet-500/10 text-indigo-600 dark:text-indigo-400', tile: 'bg-indigo-100 dark:bg-indigo-950/60', group: 'design-controls', desc: 'Sensors and transducers, control systems, dynamic system response, and measurement uncertainty.' },
+        'mechanical design and analysis': { icon: 'precision_manufacturing', accent: 'from-slate-500/20 to-zinc-500/10 text-slate-700 dark:text-slate-300', tile: 'bg-slate-200 dark:bg-slate-800', group: 'design-controls', desc: 'Stress analysis of machine elements, failure theories, springs, pressure vessels, bearings, power transmission, and GD&T.' }
     };
+
+    function getSubjectMeta(course) {
+        const key = String((course && (course.cleanTitle || course.title)) || '')
+            .replace(/^\d+\.\s*/, '')
+            .trim()
+            .toLowerCase();
+        return SUBJECT_META_BY_TITLE[key] || {
+            icon: 'menu_book',
+            accent: 'from-rose-500/20 to-pink-500/10 text-[#be0055]',
+            tile: 'bg-rose-100 dark:bg-rose-950/60',
+            group: 'math-science',
+            desc: 'FE video course module.'
+        };
+    }
 
     const LECTURE_TILE_COLORS = [
         'bg-rose-500/90 text-white',
@@ -85,18 +104,34 @@
         } catch (e) {}
     }
 
+    function normalizeDiscipline(raw) {
+        const d = String(raw || '').trim().toLowerCase();
+        if (d.includes('mech')) return 'Mechanical';
+        if (d.includes('other')) return 'Other';
+        return String(raw || '').trim();
+    }
+
     function getActiveDiscipline() {
         const raw = localStorage.getItem('enggtv_discipline') ||
                     (window.state && window.state.user && window.state.user.discipline) ||
                     'Mechanical';
-        const d = String(raw).trim().toLowerCase();
-        if (d.includes('mech')) return 'Mechanical';
-        return raw;
+        return normalizeDiscipline(raw);
     }
 
     function isCoursesEnabledForDiscipline(disc) {
-        const normalized = disc || getActiveDiscipline();
-        return String(normalized).trim().toLowerCase().includes('mech');
+        const normalized = normalizeDiscipline(disc || getActiveDiscipline());
+        return normalized === 'Mechanical' || normalized === 'Other';
+    }
+    window.isCoursesEnabledForDiscipline = isCoursesEnabledForDiscipline;
+
+    function updateCourseLabels(disc) {
+        const normalized = normalizeDiscipline(disc || getActiveDiscipline());
+        const label = normalized === 'Other' ? 'FE Other Disciplines Video Library' : 'FE Mechanical Video Library';
+        const navTitle = normalized === 'Other' ? 'FE Other Disciplines Video Courses' : 'FE Mechanical Video Courses';
+        const subtitleEl = document.getElementById('courses-library-subtitle');
+        if (subtitleEl) subtitleEl.textContent = label;
+        const navItem = document.getElementById('bottom-nav-courses');
+        if (navItem) navItem.setAttribute('title', navTitle);
     }
 
     window.updateCoursesNavVisibility = function(disc) {
@@ -109,11 +144,18 @@
                 navItem.classList.add('hidden');
             }
         }
+        updateCourseLabels(disc);
         if (!enabled && window.state && window.state.currentPage === 'courses') {
             window.pauseCourseVideo();
             if (typeof window.navigateTo === 'function') {
                 window.navigateTo('dashboard');
             }
+        } else if (enabled && window.state && window.state.currentPage === 'courses' && state.initialized) {
+            window.pauseCourseVideo();
+            state.selectedCourseId = null;
+            state.selectedVideoId = null;
+            state.categoryFilter = 'all';
+            window.initCoursesPage();
         }
     };
 
@@ -176,7 +218,7 @@
 
         return all.filter(course => {
             const prog = getCourseProgress(course);
-            const meta = SUBJECT_META[course.number] || {};
+            const meta = getSubjectMeta(course);
 
             if (state.statusFilter === 'active' && !prog.isActive) return false;
             if (state.statusFilter === 'completed' && !prog.isCompleted) return false;
@@ -253,7 +295,11 @@
     function renderCategoryChips() {
         const container = document.getElementById('courses-category-chips');
         if (!container) return;
-        container.innerHTML = CATEGORY_CHIPS.map(chip => {
+        const activeGroups = new Set(getAllCourses().map(c => getSubjectMeta(c).group));
+        const visibleChips = CATEGORY_CHIPS.filter(
+            chip => chip.id === 'all' || chip.id === 'with-videos' || activeGroups.has(chip.id)
+        );
+        container.innerHTML = visibleChips.map(chip => {
             const active = state.categoryFilter === chip.id;
             return `
                 <button type="button" data-chip="${chip.id}"
@@ -327,12 +373,7 @@
         listEl.innerHTML = courses.map(course => {
             const isSelected = course.id === state.selectedCourseId;
             const prog = getCourseProgress(course);
-            const meta = SUBJECT_META[course.number] || {
-                icon: 'menu_book',
-                accent: 'from-rose-500/20 to-pink-500/10 text-[#be0055]',
-                tile: 'bg-rose-100 dark:bg-rose-950/60',
-                desc: 'FE Mechanical video course module.'
-            };
+            const meta = getSubjectMeta(course);
 
             const chapterPreview = course.chapters
                 .slice(0, 3)
@@ -431,10 +472,7 @@
         const course = courses.find(c => c.id === state.selectedCourseId);
         if (!course) return;
 
-        const meta = SUBJECT_META[course.number] || {
-            icon: 'menu_book',
-            desc: 'FE Mechanical video course module.'
-        };
+        const meta = getSubjectMeta(course);
         const prog = getCourseProgress(course);
         const found = findVideoById(course, state.selectedVideoId);
         const activeVideo = found ? found.video : null;
@@ -800,6 +838,7 @@
 
         loadWatchedMap();
         wireControls();
+        updateCourseLabels();
 
         const courses = getAllCourses();
         if (!state.selectedCourseId || !courses.some(c => c.id === state.selectedCourseId)) {
