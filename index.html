@@ -1627,7 +1627,6 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
                             <video id="course-video-player" controls controlsList="nodownload" disablePictureInPicture oncontextmenu="return false;" playsinline preload="metadata" class="w-full h-full object-contain bg-black">
                                 Your browser does not support HTML5 video.
                             </video>
-                            <iframe id="course-youtube-player" title="Course Video Player" class="hidden w-full h-full border-0 bg-black" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                             <div id="course-player-empty" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-slate-900 text-slate-300">
                                 <div class="w-16 h-16 rounded-2xl bg-primary/15 text-primary flex items-center justify-center mb-3">
                                     <span class="material-symbols-outlined text-4xl">video_library</span>
@@ -2758,7 +2757,7 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js?v=312').then(registration => {
+          navigator.serviceWorker.register('./sw.js?v=245').then(registration => {
             registration.update();
             console.log('ServiceWorker registration successful with scope: ', registration.scope);
           }, err => {
