@@ -128,8 +128,11 @@
         const normalized = normalizeDiscipline(disc || getActiveDiscipline());
         const label = normalized === 'Other' ? 'FE Other Disciplines Video Library' : 'FE Mechanical Video Library';
         const navTitle = normalized === 'Other' ? 'FE Other Disciplines Video Courses' : 'FE Mechanical Video Courses';
+        const facultySeries = normalized === 'Other' ? 'FE Other Disciplines Video Course Series' : 'FE Mechanical Video Course Series';
         const subtitleEl = document.getElementById('courses-library-subtitle');
         if (subtitleEl) subtitleEl.textContent = label;
+        const facultySubtitleEl = document.getElementById('courses-faculty-subtitle');
+        if (facultySubtitleEl) facultySubtitleEl.textContent = facultySeries;
         const navItem = document.getElementById('bottom-nav-courses');
         if (navItem) navItem.setAttribute('title', navTitle);
     }
@@ -178,7 +181,10 @@
     function getYouTubeEmbedUrl(video, autoPlay) {
         const ytId = extractYouTubeId(video);
         if (!ytId) return '';
-        return `https://www.youtube.com/embed/${ytId}?rel=0&modestbranding=1&enablejsapi=1${autoPlay ? '&autoplay=1' : ''}`;
+        const originParam = (typeof window !== 'undefined' && window.location && /^https?:/.test(window.location.origin))
+            ? `&origin=${encodeURIComponent(window.location.origin)}`
+            : '';
+        return `https://www.youtube.com/embed/${ytId}?rel=0&modestbranding=1&enablejsapi=1${originParam}${autoPlay ? '&autoplay=1' : ''}`;
     }
 
     window.pauseCourseVideo = function() {
@@ -480,7 +486,17 @@
 
         // 1. Video Player Area
         const playerEl = document.getElementById('course-video-player');
-        const ytEl = document.getElementById('course-youtube-player');
+        let ytEl = document.getElementById('course-youtube-player');
+        if (!ytEl && playerEl && playerEl.parentElement) {
+            ytEl = document.createElement('iframe');
+            ytEl.id = 'course-youtube-player';
+            ytEl.title = 'Course Instructor Video';
+            ytEl.className = 'hidden w-full h-full border-0 bg-black';
+            ytEl.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+            ytEl.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+            ytEl.allowFullscreen = true;
+            playerEl.parentElement.insertBefore(ytEl, playerEl.nextSibling);
+        }
         const emptyPlayerEl = document.getElementById('course-player-empty');
         if (playerEl && emptyPlayerEl) {
             if (activeVideo && isYouTubeVideo(activeVideo) && ytEl) {
