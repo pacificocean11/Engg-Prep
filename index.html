@@ -1627,6 +1627,7 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
                             <video id="course-video-player" controls controlsList="nodownload" disablePictureInPicture oncontextmenu="return false;" playsinline preload="metadata" class="w-full h-full object-contain bg-black">
                                 Your browser does not support HTML5 video.
                             </video>
+                            <iframe id="course-youtube-player" title="Course Instructor Video" class="hidden w-full h-full border-0 bg-black" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                             <div id="course-player-empty" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-slate-900 text-slate-300">
                                 <div class="w-16 h-16 rounded-2xl bg-primary/15 text-primary flex items-center justify-center mb-3">
                                     <span class="material-symbols-outlined text-4xl">video_library</span>
@@ -1664,7 +1665,7 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
                             </div>
                             <div class="min-w-0">
                                 <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">ENGG.tv Faculty</p>
-                                <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">FE Mechanical Video Course Series</p>
+                                <p id="courses-faculty-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">FE Mechanical Video Course Series</p>
                             </div>
                         </div>
                     </div>
