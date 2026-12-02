@@ -1262,7 +1262,10 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
             }
             if (pageId === 'courses') {
                 const activeDisc = localStorage.getItem('enggtv_discipline') || (state.user && state.user.discipline) || 'Mechanical';
-                if (!String(activeDisc).toLowerCase().includes('mech')) {
+                const coursesAllowed = typeof window.isCoursesEnabledForDiscipline === 'function'
+                    ? window.isCoursesEnabledForDiscipline(activeDisc)
+                    : (String(activeDisc).toLowerCase().includes('mech') || String(activeDisc).toLowerCase().includes('other'));
+                if (!coursesAllowed) {
                     navigateTo('dashboard');
                     return;
                 }
