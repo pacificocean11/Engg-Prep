@@ -104,10 +104,25 @@
         } catch (e) {}
     }
 
+    const SUPPORTED_DISCIPLINES = new Set([
+        'Mechanical',
+        'Other',
+        'Civil',
+        'Chemical',
+        'Environmental',
+        'Industrial',
+        'Electrical and Computer'
+    ]);
+
     function normalizeDiscipline(raw) {
         const d = String(raw || '').trim().toLowerCase();
         if (d.includes('mech')) return 'Mechanical';
         if (d.includes('other')) return 'Other';
+        if (d.includes('civil')) return 'Civil';
+        if (d.includes('chem')) return 'Chemical';
+        if (d.includes('env')) return 'Environmental';
+        if (d.includes('ind')) return 'Industrial';
+        if (d.includes('elec') || d.includes('ece')) return 'Electrical and Computer';
         return String(raw || '').trim();
     }
 
@@ -120,15 +135,17 @@
 
     function isCoursesEnabledForDiscipline(disc) {
         const normalized = normalizeDiscipline(disc || getActiveDiscipline());
-        return normalized === 'Mechanical' || normalized === 'Other';
+        return SUPPORTED_DISCIPLINES.has(normalized) &&
+            (!window.LONG_VIDEOS_COURSES || Boolean(window.LONG_VIDEOS_COURSES[normalized]));
     }
     window.isCoursesEnabledForDiscipline = isCoursesEnabledForDiscipline;
 
     function updateCourseLabels(disc) {
         const normalized = normalizeDiscipline(disc || getActiveDiscipline());
-        const label = normalized === 'Other' ? 'FE Other Disciplines Video Library' : 'FE Mechanical Video Library';
-        const navTitle = normalized === 'Other' ? 'FE Other Disciplines Video Courses' : 'FE Mechanical Video Courses';
-        const facultySeries = normalized === 'Other' ? 'FE Other Disciplines Video Course Series' : 'FE Mechanical Video Course Series';
+        const displayDisc = normalized === 'Other' ? 'Other Disciplines' : (normalized || 'Mechanical');
+        const label = `FE ${displayDisc} Video Library`;
+        const navTitle = `FE ${displayDisc} Video Courses`;
+        const facultySeries = `FE ${displayDisc} Video Course Series`;
         const subtitleEl = document.getElementById('courses-library-subtitle');
         if (subtitleEl) subtitleEl.textContent = label;
         const facultySubtitleEl = document.getElementById('courses-faculty-subtitle');
