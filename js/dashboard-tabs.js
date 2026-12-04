@@ -16,7 +16,6 @@
         const pHistory = document.getElementById('dash-pane-history');
         if (pOverview) { pOverview.classList.remove('hidden'); pOverview.style.display = 'grid'; }
         if (pHistory) { pHistory.classList.remove('hidden'); pHistory.style.display = 'grid'; }
-        if (typeof window.renderStudyCalendar === 'function') window.renderStudyCalendar();
         if (typeof renderRecentActivity === 'function') renderRecentActivity();
     }
 

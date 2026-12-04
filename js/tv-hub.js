@@ -169,9 +169,9 @@
             if (searchQuery) {
                 counterEl.textContent = `${filteredVideos.length} ${filteredVideos.length === 1 ? 'Found' : 'Found'}`;
             } else if (activeSubjectFilter !== 'all') {
-                counterEl.textContent = `${filteredVideos.length} ${filteredVideos.length === 1 ? 'Video' : 'Videos'}`;
+                counterEl.textContent = `${filteredVideos.length} ${filteredVideos.length === 1 ? 'Clip' : 'Clips'}`;
             } else {
-                counterEl.textContent = `${filteredVideos.length} Videos`;
+                counterEl.textContent = `${filteredVideos.length} Clips`;
             }
         }
     }
@@ -449,7 +449,7 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
 
         if (typeof window.showToast === 'function') {
-            window.showToast('Fresh Feed', `Re-shuffled all ${feedVideos.length} ${currentDiscipline} videos`, 'refresh');
+            window.showToast('Fresh Feed', `Re-shuffled all ${feedVideos.length} ${currentDiscipline} clips`, 'refresh');
         }
     };
 
