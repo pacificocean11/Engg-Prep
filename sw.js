@@ -18,8 +18,6 @@ const APP_SHELL = [
   './js/global-search.js',
   './js/onboarding.js',
   './js/achievements.js',
-  './js/weakness-srs.js',
-  './js/daily-quests.js',
   './assets/videos/placeholder_poster.jpg',
   './assets/avatars/sabrish.jpg',
   './assets/avatars/linjo.jpg',

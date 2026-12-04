@@ -55,21 +55,13 @@ function startApp() {
         }
     })();
 
-    // Helper to conditionally get advanced questions source
+    // Helper to get questions source
     function getQuestionsSource() {
-        const isAdvancedMode = localStorage.getItem('enggtv_advanced_mode') === 'true';
-        if (isAdvancedMode) {
-            return typeof ADVANCED_QUESTIONS !== 'undefined' ? ADVANCED_QUESTIONS : QUESTIONS;
-        }
         return QUESTIONS;
     }
 
-    // Helper to partition standard and advanced mode progress
+    // Helper to get subject progress key
     function getSubjectProgressKey(subjectId) {
-        const isAdvancedMode = localStorage.getItem('enggtv_advanced_mode') === 'true';
-        if (isAdvancedMode) {
-            return subjectId + '_advanced';
-        }
         return subjectId;
     }
 
@@ -490,7 +482,6 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
         }
         setupQuizListeners();
         setupDashboardListeners();
-        setupAdminListeners();
         
         // Robust Offline Mode Listeners
         window.addEventListener('online', () => {
@@ -567,12 +558,6 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
                             console.error("⚠️ setupFirestoreSyncListener failed:", e);
                             if (typeof updateSyncStatus === 'function') updateSyncStatus('local');
                         }
-                        try {
-                            await checkAdminMessages();
-                        } catch (e) {
-                            console.error("⚠️ checkAdminMessages failed:", e);
-                        }
-                        
                         if (state.currentPage === 'dashboard') {
                             updateDashboardStats();
                             updateGamificationUI();
@@ -601,11 +586,6 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
                         } catch (e) {
                             console.error("⚠️ setupFirestoreSyncListener failed:", e);
                             if (typeof updateSyncStatus === 'function') updateSyncStatus('local');
-                        }
-                        try {
-                            await checkAdminMessages();
-                        } catch (e) {
-                            console.error("⚠️ checkAdminMessages failed:", e);
                         }
                     }
                 } else {
@@ -699,290 +679,6 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
             setTimeout(() => toast.remove(), 400);
         }, durationMs);
     }
-    /** Check for unread admin messages on login and show toast */
-    async function checkAdminMessages() {
-        const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-        if (isLocalhost) { console.log('🏠 Localhost detected. Skipping admin message check.'); return; }
-        if (!window.firebaseDb) { console.warn('window.firebaseDb is NULL - Firebase not loaded!'); return; }
-        if (!state.user.username) { console.warn('state.user.username is empty'); return; }
-        if (state.user.username === 'guest') return;
-        if (state.user.username && state.user.username.toLowerCase() === 'admin') return;
-        try {
-            // Force fresh reads from Firestore server (bypass local SDK cache)
-            const opts = { source: 'server' };
-
-            // Get best available UID
-            const uid = state.user.uid || (window.firebase && firebase.auth().currentUser && firebase.auth().currentUser.uid) || null;
-
-            const docsToCheck = [];
-
-            const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('Admin check timeout')), 10000));
-            // 1. UID-keyed document
-            if (uid) {
-                const uidDoc = await Promise.race([window.firebaseDb.collection('users').doc(uid).get(opts), timeoutPromise]);
-                if (uidDoc.exists) docsToCheck.push(uidDoc);
-            }
-
-            // 2. Username-keyed document
-            const userDoc = await Promise.race([window.firebaseDb.collection('users').doc(state.user.username).get(opts), timeoutPromise]);
-            if (userDoc.exists && (!uid || userDoc.id !== uid)) docsToCheck.push(userDoc);
-
-            // 3. Full collection scan (catches any remaining edge case)
-            if (docsToCheck.length === 0) {
-                const snap = await Promise.race([window.firebaseDb.collection('users').where('username', '==', state.user.username).limit(1).get(opts), timeoutPromise]);
-                if (!snap.empty) docsToCheck.push(snap.docs[0]);
-            }
-
-            let foundUnread = false;
-
-            for (const doc of docsToCheck) {
-                const data = doc.data();
-                const messages = data.adminMessages || [];
-                const unread = messages.filter(m => !m.read);
-                if (unread.length > 0 && !foundUnread) {
-                    foundUnread = true;
-                    const latest = unread[unread.length - 1];
-                    setTimeout(() => showToast(latest.body, 'admin', 8000), 1500);
-                    const updated = messages.map(m => ({ ...m, read: true }));
-                    await doc.ref.update({ adminMessages: updated });
-                }
-            }
-
-        } catch(e) { console.error('[AdminMsg] Error:', e); }
-
-        // Also render the inbox into the dashboard immediately
-        await renderAdminInbox();
-    }
-    /** Render inbox in the support-view page */
-    /** Render inbox in the support-view page */
-    async function renderAdminInbox() {
-        const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-        if (isLocalhost) return;
-        const container = document.getElementById('admin-inbox-container');
-        const list = document.getElementById('admin-inbox-list');
-        const countBadge = document.getElementById('admin-inbox-count');
-        if (!container || !list) return;
-        if (!window.firebaseDb || !state.user.username || state.user.username === 'guest' || (state.user.username && state.user.username.toLowerCase() === 'admin')) return;
-
-        try {
-            const uid = state.user.uid || (window.firebase && firebase.auth().currentUser && firebase.auth().currentUser.uid) || null;
-            let allMessages = [];
-
-            const seenIds = new Set();
-            const addMessages = (msgs) => {
-                msgs.forEach(m => { if (!seenIds.has(m.id)) { seenIds.add(m.id); allMessages.push(m); } });
-            };
-
-            const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('Admin inbox timeout')), 10000));
-            if (uid) {
-                const d = await Promise.race([window.firebaseDb.collection('users').doc(uid).get(), timeoutPromise]);
-                if (d.exists) addMessages(d.data().adminMessages || []);
-            }
-            const d2 = await Promise.race([window.firebaseDb.collection('users').doc(state.user.username).get(), timeoutPromise]);
-            if (d2.exists && (!uid || d2.id !== uid)) addMessages(d2.data().adminMessages || []);
-
-            if (allMessages.length === 0) { container.classList.add('hidden'); return; }
-            container.classList.remove('hidden');
-
-            const unreadCount = allMessages.filter(m => !m.read).length;
-            if (unreadCount > 0) {
-                countBadge.textContent = unreadCount + ' new';
-                countBadge.classList.remove('hidden');
-            } else {
-                countBadge.classList.add('hidden');
-            }
-
-            allMessages.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-            list.innerHTML = allMessages.map(msg => {
-                const date = msg.timestamp ? new Date(msg.timestamp).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
-                const isUnread = !msg.read;
-                return `<div class="glass-card p-4 rounded-2xl ${isUnread ? 'border-l-4 border-secondary' : 'opacity-80'}">
-                    <div class="flex items-center justify-between mb-2">
-                        <div class="flex items-center gap-2">
-                            <span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings:'FILL' 1;">admin_panel_settings</span>
-                            <span class="text-[11px] font-black text-secondary uppercase tracking-widest">Admin</span>
-                            ${isUnread ? '<span class="text-[9px] font-black bg-secondary text-white px-1.5 py-0.5 rounded-full uppercase">New</span>' : ''}
-                        </div>
-                        <span class="text-[10px] text-slate-400">${date}</span>
-                    </div>
-                    <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${msg.body}</p>
-                </div>`;
-            }).join('');
-        } catch(e) { console.error('Error loading admin inbox:', e); }
-    }
-    /** Admin: send a message to a specific user (robust dual-lookup) */
-    /** Admin: send a message to a specific user (robust dual-lookup) */
-    /** Admin: send a message to a specific user — dual-write for guaranteed delivery */
-    async function sendAdminMessage(recipient, body) {
-        if (!window.firebaseDb) { alert('Database not connected.'); return; }
-        if (!recipient || !body) { alert('Please fill in both recipient username/email and message.'); return; }
-
-        const recipientLower = recipient.trim().toLowerCase();
-        const newMsg = { body: body.trim(), timestamp: Date.now(), read: false, id: Date.now().toString() };
-        const docsUpdated = [];
-
-        try {
-            // 1. Query specifically by username (case-sensitive and lowercase)
-            const userSnap = await window.firebaseDb.collection('users').where('username', '==', recipient).get();
-            const userSnapLower = await window.firebaseDb.collection('users').where('username', '==', recipientLower).get();
-            
-            // 2. Query specifically by email
-            const emailSnap = await window.firebaseDb.collection('users').where('email', '==', recipientLower).get();
-            
-            const updatePromises = [];
-            const processedDocs = new Set();
-
-            const processSnap = (snap) => {
-                if (snap && !snap.empty) {
-                    snap.forEach(doc => {
-                        if (!processedDocs.has(doc.id)) {
-                            const data = doc.data();
-                            const existing = data.adminMessages || [];
-                            let updated = [...existing, newMsg];
-                            if (updated.length > 5) updated = updated.slice(-5);
-                            updatePromises.push(doc.ref.set({ adminMessages: updated }, { merge: true }));
-                            docsUpdated.push(doc.id);
-                            processedDocs.add(doc.id);
-                        }
-                    });
-                }
-            };
-
-            processSnap(userSnap);
-            processSnap(userSnapLower);
-            processSnap(emailSnap);
-
-            // 2. ALSO write to the direct document ID (dual-write backup)
-            const recipientDoc = await window.firebaseDb.collection('users').doc(recipientLower).get();
-            if (recipientDoc.exists && !docsUpdated.includes(recipientDoc.id)) {
-                const existing = recipientDoc.data().adminMessages || [];
-                let updated = [...existing, newMsg];
-                if (updated.length > 5) updated = updated.slice(-5);
-                updatePromises.push(recipientDoc.ref.set({ adminMessages: updated }, { merge: true }));
-                docsUpdated.push(recipientDoc.id);
-            }
-
-            if (updatePromises.length === 0) {
-                alert('User "' + recipient + '" not found. Make sure the username or email is spelled correctly.');
-                return;
-            }
-
-            await Promise.all(updatePromises);
-            console.log('[AdminMsg] Message written to docs:', docsUpdated);
-            alert('✅ Message sent to ' + recipient + ' successfully! (Delivered to ' + docsUpdated.length + ' profile(s))');
-        } catch(e) {
-            console.error('Error sending admin message:', e);
-            let diagUid = "NULL (Not logged into Firebase)";
-            let diagEmail = "NULL";
-            if (window.firebase && window.firebase.auth && null.currentUser) {
-                diagUid = null.currentUser.uid;
-                diagEmail = null.currentUser.email;
-            }
-            alert('Firebase rejected the message due to rules.\n\nError: ' + e.message + '\n\nYOUR CURRENT LOGIN STATE:\nUID: ' + diagUid + '\nEmail: ' + diagEmail + '\n\nIf your UID does not match the rules, or is NULL, Firebase will block you.');
-        }
-    }
-        function setupAdminListeners() {
-        const btnPurgeBots = document.getElementById('btn-purge-bots');
-        if (btnPurgeBots) {
-            btnPurgeBots.addEventListener('click', async () => {
-                if (!window.firebaseDb) {
-                    alert('Database connection not available.');
-                    return;
-                }
-                
-                const confirmPurge = confirm(
-                    'Are you sure you want to scan Firestore for bot accounts? This will find and delete all user documents that:\n' +
-                    '- Have 0 points and have raw UID document IDs\n' +
-                    '- Or have invalid/extremely long usernames (> 20 characters)\n' +
-                    '- Or have no valid username data field.'
-                );
-                
-                if (!confirmPurge) return;
-                
-                btnPurgeBots.disabled = true;
-                btnPurgeBots.innerHTML = '<span class="material-symbols-outlined text-sm animate-spin">sync</span> Purging Database...';
-                
-                try {
-                    const querySnapshot = await null("users").get();
-                    let deleteCount = 0;
-                    let promises = [];
-                    
-                    querySnapshot.forEach(doc => {
-                        const docId = doc.id;
-                        const data = doc.data();
-                        
-                        if (docId === 'guest' || docId === 'admin' || docId === 'demo') return;
-                        
-                        // Genuinely safe purge check:
-                        // NEVER delete admin, demo, guest or any document that has a registered email, a UID, progress, or points.
-                        if (data.email || data.uid) return;
-                        if (data.userPoints > 0) return;
-                        if (data.userProgress && Object.keys(data.userProgress).length > 0) return;
-                        if (data.recentActivity && data.recentActivity.length > 0) return;
-
-                        const isUid = /^[a-zA-Z0-9]{28}$/.test(docId);
-                        const isTooLong = docId.length > 20;
-                        
-                        if (isUid || isTooLong) {
-                            console.log('�� Purging bot/duplicate account: ' + docId, data);
-                            const p = null("users").doc(docId).delete();
-                            promises.push(p);
-                            deleteCount++;
-                        }
-                    });
-                    
-                    await Promise.all(promises);
-                    
-                    btnPurgeBots.disabled = false;
-                    btnPurgeBots.innerHTML = '<span class="material-symbols-outlined text-sm">cleaning_services</span> Start Purge System';
-                    
-                    alert('Purge completed successfully! Deleted ' + deleteCount + ' bot/invalid accounts.');
-                    
-                    // Refresh leaderboard if currently viewing it
-                    if (state.currentPage === 'leaderboard') {
-                        renderLeaderboard();
-                    }
-                } catch (e) {
-                    console.error("Purge error:", e);
-                    btnPurgeBots.disabled = false;
-                    btnPurgeBots.innerHTML = '<span class="material-symbols-outlined text-sm">cleaning_services</span> Start Purge System';
-                    alert('Error purging database: ' + e.message);
-                }
-            });
-        }
-
-        const btnSendAdminMsg = document.getElementById('btn-send-admin-msg');
-        if (btnSendAdminMsg) {
-            btnSendAdminMsg.addEventListener('click', async () => {
-                const recipientField = document.getElementById('admin-msg-recipient');
-                const bodyField = document.getElementById('admin-msg-body');
-                if (!recipientField || !bodyField) return;
-
-                const recipient = recipientField.value.trim();
-                const body = bodyField.value.trim();
-
-                if (!recipient || !body) {
-                    alert('Please fill in both recipient username and message.');
-                    return;
-                }
-
-                btnSendAdminMsg.disabled = true;
-                const originalText = btnSendAdminMsg.innerHTML;
-                btnSendAdminMsg.innerHTML = '<span class="material-symbols-outlined text-sm animate-spin">sync</span> Sending...';
-
-                try {
-                    await sendAdminMessage(recipient, body);
-                    bodyField.value = '';
-                } catch (e) {
-                    console.error('Error in click listener:', e);
-                } finally {
-                    btnSendAdminMsg.disabled = false;
-                    btnSendAdminMsg.innerHTML = originalText;
-                }
-            });
-        }
-    }
-
 
     function updateUIForTier() {
         // Tier badges removed as per user request (all users are premium)
@@ -1002,11 +698,6 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
         });
         
         // Update name display
-        const greeting = document.getElementById('user-greeting');
-        if (greeting) {
-            greeting.textContent = `Welcome back, ${state.user.username === 'demo' ? 'Alex' : state.user.username}`;
-        }
-
         const nameDisplays = document.querySelectorAll('h3.text-xl.font-bold, h2.font-display-lg');
         nameDisplays.forEach(d => {
             if ((d.textContent === 'Alex Riviera' || d.textContent === 'John Smith') && state.user.username !== 'demo') {
@@ -1070,16 +761,6 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
                 subPlanBtn.classList.add('hidden');
             } else {
                 subPlanBtn.classList.remove('hidden');
-            }
-        }
-
-        // Toggle Admin Tools section visibility
-        const adminTools = document.getElementById('admin-tools-section');
-        if (adminTools) {
-            if ((state.user.username && state.user.username.toLowerCase() === 'admin')) {
-                adminTools.classList.remove('hidden');
-            } else {
-                adminTools.classList.add('hidden');
             }
         }
     }
@@ -1194,14 +875,12 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
             'formulas': 'Formula Reference',
             'settings': 'Settings',
             'quiz-view': 'Practice Session',
-            'account-info-view': 'Account Information',
-            'support-view': 'Message Admin',
-            'mentoring-view': 'Free FE Mentoring',
+
             'achievements-view': 'Achievements',
             'leaderboard': 'Leaderboard',
             'feedback': 'Feedback & Diagnostics',
-            'tv': 'ENGG.tv Rapid Flashcards',
-            'courses': 'Video Courses'
+            'tv': 'ENGG.tv Clips',
+            'courses': 'ENGG.tv'
         };
 
 
@@ -1226,11 +905,10 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
             if (pageId === 'dashboard') {
                 updateDashboardStats();
                 updateGamificationUI();
-                if (typeof window.renderStudyCalendar === 'function') window.renderStudyCalendar();
+                if (typeof initAccountInfo === 'function') initAccountInfo();
+                const selectDisc = document.getElementById('select-discipline');
+                if (selectDisc) selectDisc.value = localStorage.getItem('enggtv_discipline') || 'Mechanical';
                 if (typeof renderRecentActivity === 'function') renderRecentActivity();
-            }
-            if (pageId === 'mentoring-view') {
-                initMentoringView();
             }
             if (pageId === 'settings') {
                 updateGamificationUI();
@@ -1240,9 +918,7 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
                 if (typeof updateDashboardStats === 'function') updateDashboardStats();
                 if (typeof renderDiagnosticReport === 'function') renderDiagnosticReport();
                 if (typeof updateGamificationUI === 'function') updateGamificationUI();
-                if (typeof renderSRSCard === 'function') renderSRSCard();
-                if (typeof renderFocusZone === 'function') renderFocusZone();
-                if (typeof renderDailyQuests === 'function') renderDailyQuests();
+                if (typeof renderRecentActivity === 'function') renderRecentActivity();
             }
             if (pageId === 'achievements-view') {
                 renderAchievements();
@@ -1261,10 +937,19 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
                 }
             }
             if (pageId === 'courses') {
+                const coursesEl = document.getElementById('courses');
+                const headerEl = document.getElementById('main-header');
+                const mainEl = document.querySelector('main');
+                if (coursesEl && headerEl && mainEl) {
+                    const mainPt = parseFloat(getComputedStyle(mainEl).paddingTop) || 80;
+                    coursesEl.style.marginTop = `${headerEl.offsetHeight - mainPt}px`;
+                    const leftCard = coursesEl.querySelector('.lg\\:sticky');
+                    if (leftCard) leftCard.style.top = `${headerEl.offsetHeight}px`;
+                }
                 const activeDisc = localStorage.getItem('enggtv_discipline') || (state.user && state.user.discipline) || 'Mechanical';
                 const coursesAllowed = typeof window.isCoursesEnabledForDiscipline === 'function'
                     ? window.isCoursesEnabledForDiscipline(activeDisc)
-                    : (String(activeDisc).toLowerCase().includes('mech') || String(activeDisc).toLowerCase().includes('other'));
+                    : true;
                 if (!coursesAllowed) {
                     navigateTo('dashboard');
                     return;
@@ -1295,20 +980,6 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
                 }
                 return;
             }
-            if (pageId === 'account-info-view') {
-                initAccountInfo();
-                applyAvatar(); // Refresh avatar on account info page
-                const adminSelector = document.getElementById('admin-discipline-selector');
-                if (adminSelector) {
-                    adminSelector.classList.remove('hidden');
-                    adminSelector.style.display = 'block'; // Force visible for all users
-                    const selectDisc = document.getElementById('select-discipline');
-                    if (selectDisc) {
-                        selectDisc.value = localStorage.getItem('enggtv_discipline') || 'Mechanical';
-                    }
-                }
-            }
-
             // Update nav active state (Sidebar and Bottom Nav)
             const allNavLinks = document.querySelectorAll('.nav-links li, #bottom-nav li');
             allNavLinks.forEach(link => {
@@ -3317,9 +2988,6 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
             ringCircle.style.strokeDashoffset = offset;
         }
 
-        if (typeof window.renderStudyCalendar === 'function') {
-            window.renderStudyCalendar();
-        }
 
         const peerText = textDisplay.nextElementSibling;
         if (peerText && peerText.tagName === 'P') {
@@ -3679,7 +3347,7 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
                             <span class="truncate">${s.name}</span>
                         </div>
                     </td>
-                    <td class="py-3 px-1 sm:px-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 text-center font-mono font-bold">${s.attempted}</td>
+                    <td class="py-3 px-1 sm:px-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 text-center font-mono font-bold">${s.attempted > 0 ? accuracy + '%' : '—'}</td>
                     <td class="py-3 px-1 sm:px-2 relative">
                         <!-- Continuous Dashed Target Line -->
                         <div class="absolute top-0 bottom-0 left-[70%] w-0 border-l-2 border-dashed border-black dark:border-white z-20 opacity-80 pointer-events-none"></div>
@@ -3687,9 +3355,7 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
                         <!-- Progress Bar Container -->
                         <div class="w-full h-3.5 bg-slate-200 dark:bg-slate-700/50 rounded-full relative overflow-hidden shadow-inner z-10" title="${accuracy}% accuracy (${s.correct}/${s.attempted} correct)">
                             <!-- Performance Bar -->
-                            <div class="diagnostic-bar-fill h-full ${barColor} ${isTargetMet ? 'diagnostic-bar-target-met' : ''} rounded-full relative flex items-center justify-end pr-1.5 transition-all duration-700" style="width: ${widthVal}%; --target-width: ${widthVal}%; --row-idx: ${idx};">
-                                ${widthVal >= 20 ? `<span class="text-[9px] font-black text-white leading-none select-none drop-shadow-sm">${accuracy}%</span>` : ''}
-                            </div>
+                            <div class="diagnostic-bar-fill h-full ${barColor} ${isTargetMet ? 'diagnostic-bar-target-met' : ''} rounded-full relative transition-all duration-700" style="width: ${widthVal}%; --target-width: ${widthVal}%; --row-idx: ${idx};"></div>
                         </div>
                     </td>
                 </tr>`;
@@ -5037,9 +4703,6 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
 
             // Final Cloud Sync
             updateGamificationUI();
-            if (typeof window.renderStudyCalendar === 'function') {
-                window.renderStudyCalendar();
-            }
             if (typeof window.renderDiagnosticReport === 'function') {
                 window.renderDiagnosticReport();
             }
@@ -5621,12 +5284,6 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
         if (settingsPoints) {
             settingsPoints.textContent = `${points} Points`;
         }
-        const feedbackPoints = document.getElementById('feedback-points-display');
-        if (feedbackPoints) {
-            feedbackPoints.textContent = `${points} Points`;
-            const feedbackSubtitle = document.getElementById('feedback-points-subtitle');
-            if (feedbackSubtitle) feedbackSubtitle.textContent = `Level: ${levelName} • Tap for badges`;
-        }
 
         const settingsRankDisplay = document.getElementById('settings-rank-display');
         if (settingsRankDisplay) {
@@ -5641,26 +5298,9 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
         if (feedbackRankDisplay) {
             const savedRank = localStorage.getItem('enggtv_user_rank');
             if (savedRank) {
-                feedbackRankDisplay.textContent = `Rank #${savedRank}`;
+                feedbackRankDisplay.textContent = `${points} Points - Rank #${savedRank}`;
             } else {
-                feedbackRankDisplay.textContent = 'Worldwide Rank';
-            }
-        }
-
-        // Advanced Mode lock/unlock state handling
-        const toggleAdvanced = document.getElementById('toggle-advanced-mode');
-        const advancedStatusText = document.getElementById('advanced-mode-status-text');
-        if (toggleAdvanced && advancedStatusText) {
-            if (points < 250) {
-                toggleAdvanced.disabled = true;
-                toggleAdvanced.checked = false;
-                localStorage.setItem('enggtv_advanced_mode', 'false');
-                advancedStatusText.textContent = "Locked (Requires 250 points)";
-            } else {
-                toggleAdvanced.disabled = false;
-                const isAdvancedActive = localStorage.getItem('enggtv_advanced_mode') === 'true';
-                toggleAdvanced.checked = isAdvancedActive;
-                advancedStatusText.textContent = isAdvancedActive ? "Active" : "Ready to activate";
+                feedbackRankDisplay.textContent = `${points} Points - Worldwide Rank`;
             }
         }
 
@@ -5798,25 +5438,15 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
 
 
     // Settings Functionality
-    const btnAccount = document.getElementById('btn-account-info');
     const btnNotif = document.getElementById('btn-notifications');
     const toggleDark = document.getElementById('toggle-dark-mode');
     const btnSub = document.getElementById('btn-subscription');
-    const btnSupport = document.getElementById('btn-support');
     const btnLogout = document.getElementById('btn-logout');
 
-    if (btnAccount) btnAccount.addEventListener('click', () => { navigateTo('account-info-view'); initAccountInfo(); applyAvatar(); });
-    if (btnSupport) btnSupport.addEventListener('click', () => { navigateTo('support-view'); renderAdminInbox(); });
-    
     // Account Info View Logic
-    const backToSettingsBtn = document.getElementById('back-to-settings');
     const saveAccountBtn = document.getElementById('save-account-info');
     const dateJoinedDisplay = document.getElementById('date-joined-display');
     const userDisciplineDisplay = document.getElementById('user-discipline-display');
-    const backFromSupportBtn = document.getElementById('back-from-support');
-
-    if (backToSettingsBtn) backToSettingsBtn.addEventListener('click', () => navigateTo('settings'));
-    if (backFromSupportBtn) backFromSupportBtn.addEventListener('click', () => navigateTo('settings'));
 
     function initAccountInfo() {
         // Force-show the discipline selector for ALL users regardless of CSS classes
@@ -5910,9 +5540,6 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
         if (typeof renderNotes === 'function') renderNotes();
         if (typeof updateDashboardStats === 'function') updateDashboardStats();
         if (typeof updateGamificationUI === 'function') updateGamificationUI();
-        if (typeof window.updateAlumniWidget === 'function') {
-            window.updateAlumniWidget();
-        }
         if (typeof window.initPeerTicker === 'function') {
             window.initPeerTicker();
         }
@@ -5943,106 +5570,6 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
     initAccountInfo();
     if (btnNotif) btnNotif.addEventListener('click', () => alert('Notification Preferences coming soon!'));
     
-    // Contact Form Logic
-    const contactForm = document.getElementById('contact-form');
-
-    // ---- EmailJS config -------------------------------------------------------
-    // Dashboard: https://dashboard.emailjs.com
-    // Emails are delivered to: admin@engg.tv
-    const EMAILJS_SERVICE_ID  = 'service_flquaml';
-    const EMAILJS_TEMPLATE_ID = 'template_a97ngqw';
-    // Public key is initialized in index.html <head> via emailjs.init()
-    // ---------------------------------------------------------------------------
-
-    if (contactForm) {
-        // Auto-fill the name field with the logged-in username
-        const nameField = document.getElementById('contact-name');
-        if (nameField && state.user.username && state.user.username !== 'guest') {
-            nameField.value = state.user.username === 'demo' ? 'Alex' : state.user.username;
-        }
-
-        // Character counter
-        const msgField = document.getElementById('contact-message');
-        const charCounter = document.getElementById('char-counter');
-        if (msgField && charCounter) {
-            msgField.addEventListener('input', () => {
-                const len = msgField.value.length;
-                charCounter.textContent = `${len} / 500`;
-                charCounter.classList.toggle('text-secondary', len > 450);
-                charCounter.classList.toggle('text-slate-400', len <= 450);
-            });
-        }
-
-        contactForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-
-            const nameVal    = document.getElementById('contact-name')?.value?.trim() || state.user.username;
-            const emailVal   = document.getElementById('contact-email')?.value?.trim() || 'Not Provided';
-            const subjectVal = document.getElementById('contact-subject')?.value;
-            const msgVal     = document.getElementById('contact-message')?.value?.trim();
-            const btnIcon    = document.getElementById('send-btn-icon');
-            const btnText    = document.getElementById('send-btn-text');
-            const btn        = document.getElementById('btn-send-message');
-
-            if (!msgVal) return;
-
-            // Loading state
-            btn.disabled = true;
-            if (btnIcon) { btnIcon.textContent = 'refresh'; btnIcon.style.animation = 'spin 1s linear infinite'; }
-            if (btnText) btnText.textContent = 'Sending...';
-
-            try {
-                // Try to send via EmailJS if properly configured
-                const isEmailJSConfigured = EMAILJS_SERVICE_ID !== 'YOUR_SERVICE_ID'
-                    && EMAILJS_TEMPLATE_ID !== 'YOUR_TEMPLATE_ID'
-                    && typeof emailjs !== 'undefined';
-
-                if (isEmailJSConfigured) {
-                    await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-                        from_name:    nameVal,
-                        from_user:    state.user.username,
-                        from_email:   emailVal,
-                        subject:      subjectVal,
-                        message:      msgVal,
-                        reply_to:     emailVal !== 'Not Provided' ? emailVal : 'admin@engg.tv',
-                        sent_at:      new Date().toLocaleString(),
-                        discipline:   localStorage.getItem('enggtv_discipline') || 'Unknown',
-                        user_points:  state.userPoints
-                    });
-                } else {
-                    // Fallback: open mailto with pre-filled content so the message still reaches admin
-                    const mailtoBody  = encodeURIComponent(`From: ${nameVal} (${state.user.username})\nEmail: ${emailVal}\nSubject: ${subjectVal}\n\n${msgVal}`);
-                    const mailtoLink  = `mailto:admin@engg.tv?subject=${encodeURIComponent('[ENGG.tv App] ' + subjectVal)}&body=${mailtoBody}`;
-                    window.open(mailtoLink, '_blank');
-                }
-
-                window.showToast('Message Sent! ✅', 'The admin will get back to you soon.', 'forum');
-                contactForm.reset();
-                if (charCounter) charCounter.textContent = '0 / 500';
-
-                // Success confetti
-                if (typeof confetti === 'function') {
-                    confetti({
-                        particleCount: 150,
-                        spread: 70,
-                        origin: { y: 0.6 },
-                        colors: ['#FF006E', '#FDA60A', '#720026']
-                    });
-                }
-
-                // Navigate back after a short delay
-                setTimeout(() => navigateTo('settings'), 2500);
-
-            } catch (error) {
-                console.error('Contact form error:', error);
-                window.showToast('Send Failed', 'Please email us directly at admin@engg.tv', 'error');
-            } finally {
-                btn.disabled = false;
-                if (btnIcon) { btnIcon.textContent = 'send'; btnIcon.style.animation = ''; }
-                if (btnText) btnText.textContent = 'Send Message';
-            }
-        });
-    }
 
     if (btnSub) btnSub.addEventListener('click', () => navigateTo('plans-view'));
     const logoutModal = document.getElementById('logout-confirm-modal');
@@ -6128,31 +5655,13 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
         });
     }
 
-    const toggleAdvanced = document.getElementById('toggle-advanced-mode');
-    if (toggleAdvanced) {
-        toggleAdvanced.addEventListener('change', (e) => {
-            const isActive = e.target.checked;
-            localStorage.setItem('enggtv_advanced_mode', isActive ? 'true' : 'false');
-            
-            const advancedStatusText = document.getElementById('advanced-mode-status-text');
-            if (advancedStatusText) {
-                advancedStatusText.textContent = isActive ? "Active" : "Ready to activate";
-            }
-            
-            // Re-render subjects and update stats since total questions / progress counts change
-            renderSubjects();
-            updateDashboardStats();
-        });
-    }
-
-
     const ACHIEVEMENTS = [
         { id: 'first_point', name: 'First Step', points: 1, icon: 'bolt', description: 'Earn your first point.' },
         { id: 'consistent', name: 'Consistent Learner', points: 10, icon: 'auto_stories', description: 'Reach 10 points.' },
         { id: 'dedicated', name: 'Dedicated Engineer', points: 25, icon: 'engineering', description: 'Reach 25 points.' },
         { id: 'announcement_unlocked', name: 'Insider Access', points: 50, icon: 'campaign', description: 'Unlock the Announcements section.' },
         { id: 'scholar', name: 'Senior Engineer', points: 100, icon: 'school', description: 'Unlock the full-length Mock Exam simulation.' },
-        { id: 'master', name: 'Lead Engineer', points: 250, icon: 'workspace_premium', description: 'Unlock Advanced Mode and command a strong grasp of FE fundamentals.' },
+        { id: 'master', name: 'Lead Engineer', points: 250, icon: 'workspace_premium', description: 'Reach 250 points and command a strong grasp of FE fundamentals.' },
         { id: 'senior', name: 'Concept Master', points: 500, icon: 'military_tech', description: 'Exhibiting advanced mastery of core engineering principles.' },
         { id: 'professional', name: 'Official Exam Ready', points: 1000, icon: 'verified', description: 'Our Professors say Go ahead and be successful in your actual exam' }
     ];
@@ -6462,16 +5971,8 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
 
         const headerContainer   = document.getElementById('header-avatar-container');
         const settingsContainer = document.getElementById('settings-avatar-container');
-        // Try by ID first, fall back to DOM query within #account-info-view for cache resilience
-        let accountInfoContainer = document.getElementById('account-info-avatar-container');
-        if (!accountInfoContainer) {
-            const accountInfoView = document.getElementById('account-info-view');
-            if (accountInfoView) {
-                accountInfoContainer = accountInfoView.querySelector('.w-24.h-24.rounded-3xl');
-            }
-        }
 
-        [headerContainer, settingsContainer, accountInfoContainer].forEach((container, i) => {
+        [headerContainer, settingsContainer].forEach((container, i) => {
             if (!container) return;
             
             const isSettings = i > 0;
@@ -6669,141 +6170,6 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
 
     // Apply saved avatar immediately on load
     applyAvatar();
-
-    // ================================================================
-    // FEATURE 1: EXAM COUNTDOWN CLOCK
-    // ================================================================
-    (function initExamCountdown() {
-        const STORAGE_KEY = 'enggtv_exam_date';
-        let countdownInterval = null;
-
-        const noDateEl      = document.getElementById('countdown-no-date');
-        const activeEl      = document.getElementById('countdown-active');
-        const cdDays        = document.getElementById('cd-days');
-        const cdHours       = document.getElementById('cd-hours');
-        const cdMins        = document.getElementById('cd-mins');
-        const cdBar         = document.getElementById('cd-progress-bar');
-        const cdUrgency     = document.getElementById('cd-urgency-msg');
-        const examDateLabel = document.getElementById('exam-date-label');
-        const examDateInput = document.getElementById('exam-date-input');
-        const btnSave       = document.getElementById('btn-save-exam-date');
-        const btnClear      = document.getElementById('btn-clear-exam-date');
-        const modal         = document.getElementById('exam-date-modal');
-
-        function formatDateLabel(dateStr) {
-            if (!dateStr) return 'Tap to set your exam date';
-            const d = new Date(dateStr + 'T00:00:00');
-            return d.toLocaleDateString('en-US', { weekday: 'short', month: 'long', day: 'numeric', year: 'numeric' });
-        }
-
-        function tick(examDateStr) {
-            const now     = new Date();
-            const examEnd = new Date(examDateStr + 'T00:00:00');
-            const diffMs  = examEnd - now;
-
-            if (diffMs <= 0) {
-                // Exam day has passed
-                cdDays.textContent  = '0';
-                cdHours.textContent = '0';
-                cdMins.textContent  = '0';
-                cdBar.style.width   = '100%';
-                cdBar.style.background = '#EF4444';
-                cdUrgency.textContent  = '🎉 Good luck on your exam!';
-                cdUrgency.style.color  = '#EF4444';
-                clearInterval(countdownInterval);
-                return;
-            }
-
-            const totalDays  = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-            const hours      = Math.floor((diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const mins       = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
-
-            cdDays.textContent  = totalDays;
-            cdHours.textContent = hours;
-            cdMins.textContent  = mins;
-
-            // Progress bar: assume user started studying 90 days before exam
-            const STUDY_HORIZON_DAYS = 90;
-            const studyStartMs  = examEnd - STUDY_HORIZON_DAYS * 24 * 60 * 60 * 1000;
-            const elapsed       = Math.max(0, now - studyStartMs);
-            const total         = examEnd - studyStartMs;
-            const pct           = Math.min(100, Math.round((elapsed / total) * 100));
-            cdBar.style.width   = pct + '%';
-
-            // Urgency colour + message
-            if (totalDays <= 7) {
-                cdDays.style.color      = '#EF4444';
-                cdBar.style.background  = 'linear-gradient(to right, #EF4444, #F97316)';
-                cdUrgency.textContent   = '⚠️ Final week! Focus on weak spots!';
-                cdUrgency.style.color   = '#EF4444';
-            } else if (totalDays <= 30) {
-                cdDays.style.color      = '#F59E0B';
-                cdBar.style.background  = 'linear-gradient(to right, #F59E0B, #EF4444)';
-                cdUrgency.textContent   = '📅 ' + totalDays + ' days to go — keep the momentum!';
-                cdUrgency.style.color   = '#F59E0B';
-            } else {
-                cdDays.style.color      = '';
-                cdBar.style.background  = '';
-                cdUrgency.textContent   = '✅ ' + totalDays + ' days left — you\'re on track!';
-                cdUrgency.style.color   = '#22C55E';
-            }
-        }
-
-        function startCountdown(dateStr) {
-            clearInterval(countdownInterval);
-            if (!dateStr) {
-                noDateEl && noDateEl.classList.remove('hidden');
-                activeEl && activeEl.classList.add('hidden');
-                if (examDateLabel) examDateLabel.textContent = 'Tap to set your exam date';
-                return;
-            }
-            noDateEl && noDateEl.classList.add('hidden');
-            activeEl && activeEl.classList.remove('hidden');
-            if (examDateLabel) examDateLabel.textContent = formatDateLabel(dateStr);
-            tick(dateStr);
-            countdownInterval = setInterval(() => tick(dateStr), 30000); // update every 30s
-        }
-        
-        window.startCountdownGlobal = startCountdown;
-
-        // Initialise from stored value
-        const stored = localStorage.getItem(STORAGE_KEY);
-        if (examDateInput && stored) examDateInput.value = stored;
-        startCountdown(stored || null);
-
-        // Save button
-        if (btnSave) {
-            btnSave.addEventListener('click', () => {
-                const val = examDateInput ? examDateInput.value : '';
-                if (!val) { window.showToast('No date selected', 'Please pick a date first.', 'event'); return; }
-                localStorage.setItem(STORAGE_KEY, val);
-                startCountdown(val);
-                 // Sync to cloud
-                modal && modal.classList.add('hidden');
-                window.showToast('Exam Date Set! 🎯', formatDateLabel(val), 'event_upcoming');
-                confetti({ particleCount: 80, spread: 60, origin: { y: 0.6 }, colors: ['#FF006E', '#FDA60A'] });
-            });
-        }
-
-        // Clear button
-        if (btnClear) {
-            btnClear.addEventListener('click', () => {
-                localStorage.removeItem(STORAGE_KEY);
-                if (examDateInput) examDateInput.value = '';
-                startCountdown(null);
-                 // Sync to cloud
-                modal && modal.classList.add('hidden');
-                window.showToast('Exam date cleared', 'You can set a new date any time.', 'event_busy');
-            });
-        }
-
-        // Close modal on backdrop click
-        if (modal) {
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) modal.classList.add('hidden');
-            });
-        }
-    })();
 
 
 
@@ -7033,10 +6399,6 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
             './js/daily-motivation.js',
             './js/featured-video.js',
             './js/zen-study.js',
-            './js/alumni-spotlight.js',
-            './js/study-calendar.js',
-            './js/weakness-srs.js',
-            './js/daily-quests.js',
             './js/achievements.js',
             './js/onboarding.js',
             './js/global-search.js',
@@ -7182,17 +6544,12 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
     const btnSaveName = document.getElementById('btn-save-name');
     const settingsNameDisplay = document.getElementById('settings-name-display');
     const accountInfoName = document.getElementById('account-info-name');
-    const userGreeting = document.getElementById('user-greeting');
 
     function updateNameDisplay(newName) {
         newName = newName || 'Alex Riviera';
         state.userName = newName; // for share modal
         if (settingsNameDisplay) settingsNameDisplay.textContent = newName;
         if (accountInfoName) accountInfoName.textContent = newName;
-        if (userGreeting) {
-            const firstName = (newName && typeof newName === 'string') ? newName.split(' ')[0] : 'Alex';
-            userGreeting.textContent = `Welcome back, ${firstName}`;
-        }
         if (inputChangeName) inputChangeName.value = newName;
     }
 
@@ -7213,167 +6570,6 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
         });
     }
 
-    // ===== FREE MENTORING LOGIC =====
-    window.openMentoringCalendly = function() {
-        const modal = document.getElementById('mentoring-calendly-modal');
-        if (modal) {
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-    };
-
-    window.closeMentoringCalendly = function() {
-        const modal = document.getElementById('mentoring-calendly-modal');
-        if (modal) {
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-    };
-
-    window.proceedToCalendlyBooking = function() {
-        window.closeMentoringCalendly();
-        // Redirect to www.ENGG.tv where 30-minute Calendly scheduling provision exists
-        window.open('https://www.ENGG.tv', '_blank');
-    };
-
-    window.openMentoringCalendlyFromSuccess = function() {
-        window.closeMentoringSuccessModal();
-        window.openMentoringCalendly();
-    };
-
-    window.closeMentoringSuccessModal = function() {
-        const modal = document.getElementById('mentoring-question-success-modal');
-        if (modal) {
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-        navigateTo('dashboard');
-    };
-
-    function initMentoringView() {
-        const nameField = document.getElementById('mentor-q-name');
-        const emailField = document.getElementById('mentor-q-email');
-        if (nameField && (!nameField.value || nameField.value === 'Alex Riviera')) {
-            const currentName = state.userName || (state.user && state.user.username !== 'guest' ? (state.user.username === 'demo' ? 'Alex Riviera' : state.user.username) : 'Alex Riviera');
-            nameField.value = currentName;
-        }
-        if (emailField && !emailField.value && state.user && state.user.email) {
-            emailField.value = state.user.email;
-        }
-    }
-
-    // Mentor Question Form Submission & Character Counter
-    const mentorForm = document.getElementById('mentor-question-form');
-    const mentorMsgField = document.getElementById('mentor-q-message');
-    const mentorCharCounter = document.getElementById('mentor-q-char-count');
-
-    if (mentorMsgField && mentorCharCounter) {
-        mentorMsgField.addEventListener('input', () => {
-            const len = mentorMsgField.value.length;
-            mentorCharCounter.textContent = `${len} / 600`;
-            mentorCharCounter.classList.toggle('text-secondary', len > 550);
-            mentorCharCounter.classList.toggle('text-slate-400', len <= 550);
-        });
-    }
-
-    if (mentorForm) {
-        mentorForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-
-            const nameVal = document.getElementById('mentor-q-name')?.value?.trim() || state.userName || 'Student';
-            const emailVal = document.getElementById('mentor-q-email')?.value?.trim() || (state.user?.email || 'Not Provided');
-            const categoryVal = document.getElementById('mentor-q-category')?.value || 'Mentoring Question';
-            const msgVal = document.getElementById('mentor-q-message')?.value?.trim();
-            const btn = document.getElementById('btn-submit-mentor-q');
-            const btnIcon = document.getElementById('mentor-send-icon');
-            const btnText = document.getElementById('mentor-send-text');
-
-            if (!msgVal) return;
-
-            // Loading state
-            btn.disabled = true;
-            if (btnIcon) { btnIcon.textContent = 'refresh'; btnIcon.style.animation = 'spin 1s linear infinite'; }
-            if (btnText) btnText.textContent = 'Sending to Mentor...';
-
-            const userDiscipline = localStorage.getItem('enggtv_discipline') || state.discipline || 'Mechanical';
-
-            try {
-                // Send via EmailJS (delivered directly to admin@engg.tv)
-                const isEmailJSConfigured = typeof EMAILJS_SERVICE_ID !== 'undefined'
-                    && EMAILJS_SERVICE_ID !== 'YOUR_SERVICE_ID'
-                    && typeof EMAILJS_TEMPLATE_ID !== 'undefined'
-                    && EMAILJS_TEMPLATE_ID !== 'YOUR_TEMPLATE_ID'
-                    && typeof emailjs !== 'undefined';
-
-                if (isEmailJSConfigured) {
-                    await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-                        from_name: nameVal,
-                        from_user: state.user?.username || nameVal,
-                        from_email: emailVal,
-                        subject: `[ENGG.tv Free Mentoring] ${categoryVal}: Question from ${nameVal}`,
-                        message: `Topic Category: ${categoryVal}\nDiscipline: ${userDiscipline}\nEmail: ${emailVal}\n\nStudent Question:\n${msgVal}`,
-                        reply_to: emailVal !== 'Not Provided' ? emailVal : 'admin@engg.tv',
-                        sent_at: new Date().toLocaleString(),
-                        discipline: userDiscipline,
-                        user_points: state.userPoints || 0
-                    });
-                } else {
-                    // Fallback mailto
-                    const mailtoBody = encodeURIComponent(`From: ${nameVal}\nEmail: ${emailVal}\nDiscipline: ${userDiscipline}\nTopic: ${categoryVal}\n\nQuestion:\n${msgVal}`);
-                    const mailtoLink = `mailto:admin@engg.tv?subject=${encodeURIComponent('[ENGG.tv Free Mentoring] ' + categoryVal + ' - ' + nameVal)}&body=${mailtoBody}`;
-                    window.open(mailtoLink, '_blank');
-                }
-
-                // Optional Firestore logging
-                try {
-                    if (window.firebase && firebase.firestore) {
-                        const db = firebase.firestore();
-                        await db.collection('adminMessages').add({
-                            type: 'mentoring_inquiry',
-                            name: nameVal,
-                            email: emailVal,
-                            category: categoryVal,
-                            discipline: userDiscipline,
-                            message: msgVal,
-                            points: state.userPoints || 0,
-                            createdAt: firebase.firestore.FieldValue.serverTimestamp()
-                        });
-                    }
-                } catch (dbErr) {
-                    console.warn('Mentoring message Firestore log non-blocking err:', dbErr);
-                }
-
-                window.showToast('Question Sent! ✉️', 'Delivered to admin@engg.tv', 'mark_email_read');
-                mentorForm.reset();
-                if (mentorCharCounter) mentorCharCounter.textContent = '0 / 600';
-
-                // Confetti animation
-                if (typeof confetti === 'function') {
-                    confetti({
-                        particleCount: 120,
-                        spread: 60,
-                        origin: { y: 0.6 },
-                        colors: ['#f59e0b', '#be0055', '#3b82f6']
-                    });
-                }
-
-                // Show Success & Calendly invitation modal
-                const successModal = document.getElementById('mentoring-question-success-modal');
-                if (successModal) {
-                    successModal.classList.remove('hidden');
-                    successModal.classList.add('flex');
-                }
-
-            } catch (error) {
-                console.error('Mentoring question error:', error);
-                window.showToast('Send Failed', 'Please email us directly at admin@engg.tv', 'error');
-            } finally {
-                btn.disabled = false;
-                if (btnIcon) { btnIcon.textContent = 'send'; btnIcon.style.animation = ''; }
-                if (btnText) btnText.textContent = 'Send Question to Mentor';
-            }
-        });
-    }
 
     // Run Init
     init();
@@ -7416,7 +6612,6 @@ if (document.readyState === 'loading') {
         const pHistory = document.getElementById('dash-pane-history');
         if (pOverview) { pOverview.classList.remove('hidden'); pOverview.style.display = 'grid'; }
         if (pHistory) { pHistory.classList.remove('hidden'); pHistory.style.display = 'grid'; }
-        if (typeof window.renderStudyCalendar === 'function') window.renderStudyCalendar();
         if (typeof renderRecentActivity === 'function') renderRecentActivity();
     }
 
@@ -7434,513 +6629,7 @@ if (document.readyState === 'loading') {
 
 // --- END js/dashboard-tabs.js ---
 
-// --- BEGIN js/study-calendar.js ---
-/**
- * ENGG.tv - Study History Calendar Module
- * Provides interactive monthly calendar tracking quizzes, mock exams, and notes reviewed.
- */
 
-(function() {
-    let currentYear = new Date().getFullYear();
-    let currentMonth = new Date().getMonth(); // 0-indexed
-    let selectedDateStr = formatDateKey(new Date());
-
-    function padZero(num) {
-        return num < 10 ? '0' + num : '' + num;
-    }
-
-    function formatDateKey(dateObj) {
-        const y = dateObj.getFullYear();
-        const m = padZero(dateObj.getMonth() + 1);
-        const d = padZero(dateObj.getDate());
-        return `${y}-${m}-${d}`;
-    }
-
-    function getActivitiesMap() {
-        const map = {};
-        const activities = (window.state && window.state.recentActivity) ? window.state.recentActivity : [];
-        activities.forEach(act => {
-            if (!act || !act.timestamp) return;
-            const actDate = new Date(act.timestamp);
-            const key = formatDateKey(actDate);
-            if (!map[key]) map[key] = [];
-            map[key].push(act);
-        });
-        return map;
-    }
-
-    function renderCalendar() {
-        const monthYearLabel = document.getElementById('cal-month-year');
-        const grid = document.getElementById('cal-days-grid');
-        if (!grid) return;
-
-        const date = new Date(currentYear, currentMonth, 1);
-        const monthName = date.toLocaleString('default', { month: 'long' });
-        if (monthYearLabel) {
-            monthYearLabel.textContent = `${monthName} ${currentYear}`;
-        }
-
-        grid.innerHTML = '';
-
-        // Day of week offset for Monday start:
-        // getDay(): Sunday is 0, Monday is 1, ..., Saturday is 6
-        let firstDayIndex = date.getDay() - 1;
-        if (firstDayIndex === -1) firstDayIndex = 6; // Sunday becomes index 6
-
-        const totalDaysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
-        const prevMonthTotalDays = new Date(currentYear, currentMonth, 0).getDate();
-
-        const activitiesMap = getActivitiesMap();
-        const todayKey = formatDateKey(new Date());
-
-        // Fill previous month padding days
-        for (let i = firstDayIndex; i > 0; i--) {
-            const dayNum = prevMonthTotalDays - i + 1;
-            const cell = document.createElement('div');
-            cell.className = 'text-center py-2 text-xs text-slate-300 dark:text-slate-700 select-none cursor-default font-medium';
-            cell.textContent = dayNum;
-            grid.appendChild(cell);
-        }
-
-        // Fill current month days
-        for (let day = 1; day <= totalDaysInMonth; day++) {
-            const dayKey = `${currentYear}-${padZero(currentMonth + 1)}-${padZero(day)}`;
-            const isToday = (dayKey === todayKey);
-            const isSelected = (dayKey === selectedDateStr);
-            const dayActs = activitiesMap[dayKey] || [];
-            const hasActivity = dayActs.length > 0;
-
-            const cell = document.createElement('button');
-            cell.type = 'button';
-            cell.setAttribute('data-date', dayKey);
-
-            let baseClasses = 'relative flex flex-col items-center justify-center h-10 w-full rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer ';
-
-            if (isSelected) {
-                baseClasses += 'bg-gradient-to-br from-amber-500 to-amber-600 text-slate-950 shadow-md shadow-amber-500/30 scale-105 z-10 ';
-            } else if (isToday) {
-                baseClasses += 'border-2 border-[#F59E0B] text-amber-600 dark:text-amber-400 bg-amber-500/10 hover:bg-amber-500/20 ';
-            } else if (hasActivity) {
-                baseClasses += 'bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 hover:border-amber-400 border border-slate-200 dark:border-slate-700/60 ';
-            } else {
-                baseClasses += 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50 ';
-            }
-
-            cell.className = baseClasses;
-
-            // Day number
-            const numSpan = document.createElement('span');
-            numSpan.textContent = day;
-            cell.appendChild(numSpan);
-
-            // Activity dot indicator
-            if (hasActivity) {
-                const dot = document.createElement('span');
-                const dotColor = isSelected ? 'bg-slate-950' : 'bg-[#F59E0B] shadow-[0_0_6px_#f59e0b]';
-                dot.className = `w-1.5 h-1.5 rounded-full ${dotColor} mt-0.5 animate-pulse`;
-                cell.appendChild(dot);
-            }
-
-            cell.addEventListener('click', () => {
-                selectedDateStr = dayKey;
-                renderCalendar();
-                renderDayDetails(dayKey);
-            });
-
-            grid.appendChild(cell);
-        }
-
-        renderDayDetails(selectedDateStr);
-    }
-
-    function renderDayDetails(dateKey) {
-        const detailsContainer = document.getElementById('cal-day-details');
-        const selectedDateTitle = document.getElementById('cal-selected-date-title');
-        const countBadge = document.getElementById('cal-activity-count-badge');
-        if (!detailsContainer) return;
-
-        // Parse key
-        const parts = dateKey.split('-');
-        const dateObj = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
-        const formattedTitle = dateObj.toLocaleDateString('en-US', {
-            weekday: 'long',
-            month: 'long',
-            day: 'numeric',
-            year: 'numeric'
-        });
-
-        if (selectedDateTitle) {
-            selectedDateTitle.textContent = formattedTitle;
-        }
-
-        const activitiesMap = getActivitiesMap();
-        const acts = activitiesMap[dateKey] || [];
-
-        if (countBadge) {
-            if (acts.length > 0) {
-                countBadge.textContent = `${acts.length} ${acts.length === 1 ? 'Session' : 'Sessions'}`;
-                countBadge.className = 'text-[10px] font-black bg-green-500/10 text-green-600 dark:text-green-400 border border-green-500/20 px-2.5 py-0.5 rounded-full uppercase tracking-wider';
-            } else {
-                countBadge.textContent = 'Rest Day';
-                countBadge.className = 'text-[10px] font-black bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 border border-slate-200 dark:border-slate-700 px-2.5 py-0.5 rounded-full uppercase tracking-wider';
-            }
-        }
-
-        if (acts.length === 0) {
-            detailsContainer.innerHTML = `
-                <div class="flex flex-col items-center justify-center p-6 sm:p-8 text-center bg-slate-50/60 dark:bg-slate-900/40 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800">
-                    <span class="material-symbols-outlined text-slate-300 dark:text-slate-600 text-3xl mb-2">event_busy</span>
-                    <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">No study sessions recorded on this day.</p>
-                    <p class="text-[11px] text-slate-400 dark:text-slate-500 mb-4">Every session counts toward passing your FE exam!</p>
-                    <div class="flex items-center gap-2">
-                        <button onclick="navigateTo('study')" class="px-3.5 py-1.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold text-xs rounded-xl shadow-md shadow-amber-500/20 transition-all cursor-pointer">
-                            Start a Quiz
-                        </button>
-                        <button onclick="navigateTo('notes')" class="px-3.5 py-1.5 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs rounded-xl border border-slate-200 dark:border-slate-700 transition-all cursor-pointer">
-                            Browse Notes
-                        </button>
-                    </div>
-                </div>
-            `;
-            return;
-        }
-
-        // Render activities
-        detailsContainer.innerHTML = acts.map((act, idx) => {
-            const timeStr = new Date(act.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-            
-            if (act.type === 'notes') {
-                const subject = act.subject || 'Engineering';
-                const chapter = act.chapter || act.title || 'Overview';
-                return `
-                    <div class="p-3.5 rounded-2xl bg-amber-500/5 dark:bg-amber-400/5 border border-amber-500/20 flex items-start gap-3 transition-all hover:border-amber-500/40">
-                        <div class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
-                            <span class="material-symbols-outlined text-[18px]">auto_stories</span>
-                        </div>
-                        <div class="flex-1 min-w-0">
-                            <p class="text-xs font-medium text-slate-700 dark:text-slate-200 leading-relaxed">
-                                You studied <strong class="font-bold text-amber-600 dark:text-amber-400">${subject}</strong> notes from the <strong class="font-bold text-slate-900 dark:text-white">${chapter}</strong> chapter.
-                            </p>
-                            <span class="text-[10px] text-slate-400 dark:text-slate-500 font-semibold tracking-wider uppercase mt-1 inline-block">${timeStr}</span>
-                        </div>
-                    </div>
-                `;
-            } else if (act.isMockExam) {
-                return `
-                    <div class="p-3.5 rounded-2xl bg-indigo-500/5 dark:bg-indigo-400/5 border border-indigo-500/20 flex items-start gap-3 transition-all hover:border-indigo-500/40">
-                        <div class="w-8 h-8 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0 mt-0.5">
-                            <span class="material-symbols-outlined text-[18px]">assignment</span>
-                        </div>
-                        <div class="flex-1 min-w-0">
-                            <p class="text-xs font-medium text-slate-700 dark:text-slate-200 leading-relaxed">
-                                You completed a full <strong class="font-bold text-indigo-600 dark:text-indigo-400">FE Mock Exam</strong> and scored <strong class="font-bold text-slate-900 dark:text-white">${act.score} out of ${act.attempted || 110}</strong> points (${act.accuracy}% accuracy).
-                            </p>
-                            <span class="text-[10px] text-slate-400 dark:text-slate-500 font-semibold tracking-wider uppercase mt-1 inline-block">${timeStr}</span>
-                        </div>
-                    </div>
-                `;
-            } else {
-                const topicTitle = act.title || act.subject || 'Engineering Fundamentals';
-                return `
-                    <div class="p-3.5 rounded-2xl bg-pink-500/5 dark:bg-pink-400/5 border border-pink-500/20 flex items-start gap-3 transition-all hover:border-pink-500/40">
-                        <div class="w-8 h-8 rounded-xl bg-pink-500/15 text-pink-600 dark:text-pink-400 flex items-center justify-center shrink-0 mt-0.5">
-                            <span class="material-symbols-outlined text-[18px]">quiz</span>
-                        </div>
-                        <div class="flex-1 min-w-0">
-                            <p class="text-xs font-medium text-slate-700 dark:text-slate-200 leading-relaxed">
-                                You attempted a quiz on <strong class="font-bold text-pink-600 dark:text-pink-400">${topicTitle}</strong> and scored <strong class="font-bold text-slate-900 dark:text-white">${act.score} out of ${act.attempted || 10}</strong> points (${act.accuracy}% accuracy).
-                            </p>
-                            <span class="text-[10px] text-slate-400 dark:text-slate-500 font-semibold tracking-wider uppercase mt-1 inline-block">${timeStr}</span>
-                        </div>
-                    </div>
-                `;
-            }
-        }).join('');
-    }
-
-    function initControls() {
-        const prevBtn = document.getElementById('cal-btn-prev');
-        const nextBtn = document.getElementById('cal-btn-next');
-        const todayBtn = document.getElementById('cal-btn-today');
-
-        if (prevBtn) {
-            prevBtn.onclick = () => {
-                currentMonth--;
-                if (currentMonth < 0) {
-                    currentMonth = 11;
-                    currentYear--;
-                }
-                renderCalendar();
-            };
-        }
-
-        if (nextBtn) {
-            nextBtn.onclick = () => {
-                currentMonth++;
-                if (currentMonth > 11) {
-                    currentMonth = 0;
-                    currentYear++;
-                }
-                renderCalendar();
-            };
-        }
-
-        if (todayBtn) {
-            todayBtn.onclick = () => {
-                const now = new Date();
-                currentYear = now.getFullYear();
-                currentMonth = now.getMonth();
-                selectedDateStr = formatDateKey(now);
-                renderCalendar();
-            };
-        }
-    }
-
-    /**
-     * Record a note reading event into recentActivity
-     */
-    function logNotesStudySession(subjectTitle, chapterTitle) {
-        if (!window.state || !window.state.user || !window.state.user.username) return;
-
-        if (!Array.isArray(window.state.recentActivity)) {
-            window.state.recentActivity = [];
-        }
-
-        // Deduplication: if student reopened same chapter within 15 minutes, skip duplicate
-        const fifteenMinsAgo = Date.now() - (15 * 60 * 1000);
-        const isDuplicate = window.state.recentActivity.some(a => 
-            a.type === 'notes' && 
-            a.subject === subjectTitle && 
-            a.chapter === chapterTitle && 
-            a.timestamp > fifteenMinsAgo
-        );
-
-        if (isDuplicate) {
-            console.log(`ℹ️ Notes study session already logged recently for ${chapterTitle}`);
-            return;
-        }
-
-        const noteActivity = {
-            id: Date.now().toString(),
-            type: 'notes',
-            title: `${chapterTitle}`,
-            subject: subjectTitle,
-            chapter: chapterTitle,
-            timestamp: Date.now()
-        };
-
-        window.state.recentActivity.unshift(noteActivity);
-        if (window.state.recentActivity.length > 120) {
-            window.state.recentActivity.pop();
-        }
-
-        const activityKey = `enggtv_recent_activity_${window.state.user.username}`;
-        localStorage.setItem(activityKey, JSON.stringify(window.state.recentActivity));
-
-        console.log(`📘 Logged study session: ${subjectTitle} - ${chapterTitle}`);
-
-        // Update UI
-        if (typeof window.syncToFirebase === 'function') {
-            window.syncToFirebase();
-        }
-        if (typeof window.renderRecentActivity === 'function') {
-            window.renderRecentActivity();
-        }
-        renderCalendar();
-    }
-
-    function init() {
-        initControls();
-        renderCalendar();
-    }
-
-    // Expose functions globally
-    window.initStudyCalendar = init;
-    window.renderStudyCalendar = renderCalendar;
-    window.logNotesStudySession = logNotesStudySession;
-
-    // Auto-init when DOM is ready
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-    } else {
-        setTimeout(init, 50);
-    }
-})();
-
-// --- END js/study-calendar.js ---
-
-// --- BEGIN js/alumni-spotlight.js ---
-/**
- * ENGG.tv - Alumni Passer Spotlight Module
- * Displays verified FE Exam passers, their discipline-specific journey, strategy takeaways, and custom avatars.
- * Implements Option B: Discipline-Smart Prioritization with interactive shuffle.
- */
-
-(function() {
-    const ALUMNI_PASSERS = [
-        {
-            id: 'sabrish',
-            name: 'Sabrish M.',
-            discipline: 'Mechanical',
-            badge: 'FE Mechanical Passed',
-            avatar: 'assets/avatars/sabrish.jpg',
-            initials: 'SM',
-            journeyQuote: 'Focusing on timed drills for Thermodynamics and Fluid Mechanics gave me the exact pacing I needed on exam day. Trust the practice repetition.',
-            takeaway: 'Practice timed quizzes daily to lock in your exam pacing.'
-        },
-        {
-            id: 'nainish',
-            name: 'Nainish M.',
-            discipline: 'Civil',
-            badge: 'FE Civil Passed',
-            avatar: 'assets/avatars/nainish.jpg',
-            initials: 'NM',
-            journeyQuote: 'Structural analysis and Geotech used to slow me down. Reviewing the step-by-step solutions daily turned my weakest topics into my highest scoring sections.',
-            takeaway: 'Review step-by-step solutions to convert weak areas into high scores.'
-        },
-        {
-            id: 'shariff',
-            name: 'Mr. H. Shariff',
-            discipline: 'Other Disciplines',
-            badge: 'FE Other Disciplines Passed',
-            avatar: 'assets/avatars/shariff.jpg',
-            initials: 'HS',
-            journeyQuote: 'Staying disciplined with the core fundamentals—especially Statics, Dynamics, and Materials—carried me across the finish line. ENGG.tv gave me the exact structure I needed.',
-            takeaway: 'Master statics and dynamics fundamentals before advancing to complex topics.'
-        },
-        {
-            id: 'linjo',
-            name: 'Linjo J.',
-            discipline: 'Other Disciplines',
-            badge: 'FE Other Disciplines Passed',
-            avatar: 'assets/avatars/linjo.jpg',
-            initials: 'LJ',
-            journeyQuote: 'The breadth of the Other Disciplines exam felt overwhelming at first, but doing 20 practice questions every morning on ENGG.tv made passing inevitable.',
-            takeaway: 'Consistency beats cramming: complete 15-20 practice questions every day.'
-        },
-        {
-            id: 'adarsh',
-            name: 'Adarsh',
-            discipline: 'Other Disciplines',
-            badge: 'FE Other Disciplines Passed',
-            avatar: 'assets/avatars/adarsh.jpg',
-            initials: 'A',
-            journeyQuote: 'Mastering the NCEES Handbook search shortcuts during daily quizzes was the ultimate turning point. If you stay consistent with the app, you will pass.',
-            takeaway: 'Practice fast electronic searching in the official NCEES Reference Handbook.'
-        }
-    ];
-
-    let currentIndex = 0;
-
-    function getActiveDiscipline() {
-        return localStorage.getItem('enggtv_discipline') || 
-               (window.state && window.state.user && window.state.user.discipline) || 
-               'Mechanical';
-    }
-
-    function getSmartDefaultIndex() {
-        const disc = getActiveDiscipline().toLowerCase();
-        
-        if (disc.includes('mech')) {
-            const idx = ALUMNI_PASSERS.findIndex(a => a.id === 'sabrish');
-            if (idx !== -1) return idx;
-        } else if (disc.includes('civil')) {
-            const idx = ALUMNI_PASSERS.findIndex(a => a.id === 'nainish');
-            if (idx !== -1) return idx;
-        } else if (disc.includes('other')) {
-            // Pick between Shariff, Linjo, Adarsh
-            const otherIndices = [2, 3, 4];
-            return otherIndices[Math.floor(Math.random() * otherIndices.length)];
-        }
-        
-        // Fallback random
-        return Math.floor(Math.random() * ALUMNI_PASSERS.length);
-    }
-
-    function renderAlumnus(index, animate = false) {
-        currentIndex = (index + ALUMNI_PASSERS.length) % ALUMNI_PASSERS.length;
-        const person = ALUMNI_PASSERS[currentIndex];
-
-        const cardEl = document.getElementById('alumni-spotlight-card');
-        const nameEl = document.getElementById('alumni-name');
-        const disciplineEl = document.getElementById('alumni-discipline');
-        const quoteEl = document.getElementById('alumni-quote');
-        const takeawayEl = document.getElementById('alumni-takeaway');
-        const avatarImgEl = document.getElementById('alumni-avatar-img');
-        const avatarInitialsEl = document.getElementById('alumni-avatar-initials');
-
-        if (!cardEl) return;
-
-        if (animate) {
-            const contentContainer = document.getElementById('alumni-content-container');
-            if (contentContainer) {
-                contentContainer.style.opacity = '0';
-                contentContainer.style.transform = 'translateY(4px)';
-                setTimeout(() => {
-                    updateContent();
-                    contentContainer.style.transition = 'all 0.25s cubic-bezier(0.4, 0, 0.2, 1)';
-                    contentContainer.style.opacity = '1';
-                    contentContainer.style.transform = 'translateY(0)';
-                }, 120);
-                return;
-            }
-        }
-
-        updateContent();
-
-        function updateContent() {
-            if (nameEl) nameEl.textContent = person.name;
-            if (disciplineEl) disciplineEl.textContent = person.badge;
-            if (quoteEl) quoteEl.textContent = `“${person.journeyQuote}”`;
-            if (takeawayEl) takeawayEl.textContent = person.takeaway;
-
-            if (avatarImgEl) {
-                avatarImgEl.src = person.avatar;
-                avatarImgEl.alt = `${person.name} - ${person.badge}`;
-                avatarImgEl.style.display = 'block';
-                if (avatarInitialsEl) avatarInitialsEl.style.display = 'none';
-
-                avatarImgEl.onerror = function() {
-                    // Fallback to initials if image fails to load
-                    avatarImgEl.style.display = 'none';
-                    if (avatarInitialsEl) {
-                        avatarInitialsEl.textContent = person.initials;
-                        avatarInitialsEl.style.display = 'flex';
-                    }
-                };
-            }
-        }
-    }
-
-    function shuffle() {
-        renderAlumnus(currentIndex + 1, true);
-    }
-
-    function init() {
-        currentIndex = getSmartDefaultIndex();
-        renderAlumnus(currentIndex, false);
-
-        const shuffleBtn = document.getElementById('btn-shuffle-alumni');
-        if (shuffleBtn) {
-            shuffleBtn.onclick = shuffle;
-        }
-    }
-
-    // Global hooks
-    window.shuffleAlumni = shuffle;
-    window.updateAlumniWidget = () => {
-        currentIndex = getSmartDefaultIndex();
-        renderAlumnus(currentIndex, true);
-    };
-
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-    } else {
-        setTimeout(init, 60);
-    }
-})();
-
-// --- END js/alumni-spotlight.js ---
 
 // --- BEGIN js/featured-video.js ---
 /**

@@ -202,9 +202,9 @@
                     <span class="material-symbols-outlined text-sm sm:text-base" style="font-variation-settings:'FILL' 1;">live_tv</span>
                 </div>
                 <div class="flex items-center gap-1.5 flex-nowrap">
-                    <span class="font-black text-xs sm:text-sm text-slate-900 dark:text-white whitespace-nowrap tracking-tight">ENGG.tv Video Hub</span>
+                    <span class="font-black text-xs sm:text-sm text-slate-900 dark:text-white whitespace-nowrap tracking-tight">ENGG.tv Clips</span>
                     <span id="tv-video-count-badge" class="hidden sm:inline-flex px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-[10px] tracking-wide border border-slate-200 dark:border-slate-700">
-                        Videos
+                        Clips
                     </span>
                 </div>
             </div>
@@ -212,7 +212,7 @@
             <!-- Center: Search Bar -->
             <div class="relative flex-1 max-w-xs sm:max-w-md md:max-w-lg min-w-0">
                 <span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm pointer-events-none">search</span>
-                <input type="text" id="tv-search-input" oninput="window.onTvSearchInput(this.value)" placeholder="Search 400+ videos, formulas, topics..." class="w-full pl-8 pr-7 py-1 sm:py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-100 placeholder-slate-400 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-1 focus:ring-[#FF006E] transition-all">
+                <input type="text" id="tv-search-input" oninput="window.onTvSearchInput(this.value)" placeholder="Search 400+ clips, formulas, topics..." class="w-full pl-8 pr-7 py-1 sm:py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-100 placeholder-slate-400 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-1 focus:ring-[#FF006E] transition-all">
                 <button id="tv-search-clear-btn" onclick="window.clearTvSearch()" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" title="Clear search">
                     <span class="material-symbols-outlined text-xs">close</span>
                 </button>
@@ -278,74 +278,42 @@
             <span id="header-points-count" class="font-bold">0</span><span class="hidden sm:inline font-bold text-[10px] sm:text-xs">&nbsp;pts</span>
         </div>
 
-        <!-- Interactive Labs Dropdown Menu -->
-        <div class="relative inline-block text-left" id="header-interactive-labs-container">
-            <button id="btn-labs-dropdown" onclick="document.getElementById('labs-dropdown-menu').classList.toggle('hidden')" class="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-xl bg-gradient-to-r from-pink-500/10 via-amber-500/10 to-cyan-500/10 hover:from-pink-500/20 hover:to-cyan-500/20 text-slate-800 dark:text-slate-100 border border-slate-300/80 dark:border-slate-700/80 text-[10px] sm:text-xs font-bold transition-all shadow-sm shrink-0 active:scale-95 cursor-pointer" title="Open Interactive Tactile Visualizers">
-                <span class="material-symbols-outlined text-[15px] sm:text-[17px] text-[#FF006E]">science</span>
-                <span class="hidden md:inline font-mono">Interactive Labs</span>
-                <span class="material-symbols-outlined text-[12px] opacity-70">expand_more</span>
-            </button>
-            <div id="labs-dropdown-menu" class="hidden absolute right-0 mt-2 w-64 rounded-2xl glass-card bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200 dark:border-slate-800 shadow-2xl p-2 z-[10080] space-y-1 font-sans text-xs">
-                <div class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 font-mono">
-                    FE Interactive Labs (60 FPS)
-                </div>
-                <a href="mohr-circle.html" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-primary transition-all">
-                    <span class="w-7 h-7 rounded-lg bg-pink-500/10 text-primary flex items-center justify-center shrink-0">
-                        <span class="material-symbols-outlined text-base">change_circle</span>
-                    </span>
-                    <div>
-                        <span class="block font-bold">Mohr's Circle of Stress</span>
-                        <span class="text-[10px] text-slate-400 block">Stress transformation & principal planes</span>
-                    </div>
-                </a>
-                <a href="beam-diagram.html" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-secondary transition-all">
-                    <span class="w-7 h-7 rounded-lg bg-amber-500/10 text-secondary flex items-center justify-center shrink-0">
-                        <span class="material-symbols-outlined text-base">horizontal_rule</span>
-                    </span>
-                    <div>
-                        <span class="block font-bold">Beam Shear & Moment</span>
-                        <span class="text-[10px] text-slate-400 block">V(x) & M(x) with live load dragging</span>
-                    </div>
-                </a>
-                <a href="psychrometric-chart.html" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-cyan-500 transition-all">
-                    <span class="w-7 h-7 rounded-lg bg-cyan-500/10 text-cyan-500 flex items-center justify-center shrink-0">
-                        <span class="material-symbols-outlined text-base">thermostat</span>
-                    </span>
-                    <div>
-                        <span class="block font-bold">Psychrometric Chart</span>
-                        <span class="text-[10px] text-slate-400 block">HVAC & 6 moist-air property isolines</span>
-                    </div>
-                </a>
-                <a href="truss-inspector.html" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-emerald-500 transition-all">
-                    <span class="w-7 h-7 rounded-lg bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
-                        <span class="material-symbols-outlined text-base">account_tree</span>
-                    </span>
-                    <div>
-                        <span class="block font-bold">Truss Zero-Force Inspector</span>
-                        <span class="text-[10px] text-slate-400 block">Click-to-test Method of Joints</span>
-                    </div>
-                </a>
-                <a href="rlc-circuit.html" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-pink-500 transition-all">
-                    <span class="w-7 h-7 rounded-lg bg-pink-500/10 text-pink-500 flex items-center justify-center shrink-0">
-                        <span class="material-symbols-outlined text-base">graphic_eq</span>
-                    </span>
-                    <div>
-                        <span class="block font-bold">RLC Resonance & Bode</span>
-                        <span class="text-[10px] text-slate-400 block">Bode plot & dual-trace oscilloscope</span>
-                    </div>
-                </a>
-            </div>
-        </div>
-
         <!-- Dark Mode Toggle -->
         <button id="header-theme-toggle" type="button" onclick="window.toggleDarkMode && window.toggleDarkMode()" class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700/80 flex items-center justify-center text-slate-700 dark:text-slate-200 transition-all cursor-pointer shadow-sm active:scale-90 shrink-0" title="Toggle Light / Dark Mode" aria-label="Toggle Light / Dark Mode">
             <span id="header-theme-icon" class="material-symbols-outlined text-[15px] sm:text-[17px]">dark_mode</span>
         </button>
 
-        <!-- Settings Button -->
-        <button id="header-settings-btn" type="button" onclick="navigateTo && navigateTo('dashboard')" class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700/80 flex items-center justify-center text-slate-700 dark:text-slate-200 transition-all cursor-pointer shadow-sm active:scale-90 shrink-0" title="Account & Settings" aria-label="Settings">
-            <span class="material-symbols-outlined text-[15px] sm:text-[17px]">settings</span>
-        </button>
+        <!-- Settings Dropdown -->
+        <div id="header-settings-dropdown-container" class="relative inline-block text-left shrink-0">
+            <button id="header-settings-btn" type="button" onclick="event.stopPropagation(); document.getElementById('header-settings-menu').classList.toggle('hidden')" class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700/80 flex items-center justify-center text-slate-700 dark:text-slate-200 transition-all cursor-pointer shadow-sm active:scale-90" title="Account & Settings" aria-label="Settings" aria-haspopup="true">
+                <span class="material-symbols-outlined text-[15px] sm:text-[17px]">settings</span>
+            </button>
+            <div id="header-settings-menu" class="hidden absolute right-0 mt-2 w-52 rounded-2xl glass-card bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200 dark:border-slate-800 shadow-2xl p-1.5 z-[10080] space-y-1 text-xs">
+                <button type="button" onclick="document.getElementById('header-settings-menu').classList.add('hidden'); if (window.navigateTo) navigateTo('dashboard');" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold transition-all cursor-pointer text-left">
+                    <span class="material-symbols-outlined text-[17px] text-primary">manage_accounts</span>
+                    <span>Account &amp; Settings</span>
+                </button>
+                <button type="button" onclick="document.getElementById('header-settings-menu').classList.add('hidden'); const lm = document.getElementById('logout-confirm-modal'); if (lm) { lm.classList.remove('hidden'); lm.classList.add('flex'); }" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-red-50 dark:hover:bg-red-950/40 text-red-600 dark:text-red-400 font-semibold transition-all cursor-pointer text-left">
+                    <span class="material-symbols-outlined text-[17px]">logout</span>
+                    <span>Log Out</span>
+                </button>
+            </div>
+        </div>
+        <script>
+            document.addEventListener('click', function(e) {
+                var container = document.getElementById('header-settings-dropdown-container');
+                var menu = document.getElementById('header-settings-menu');
+                if (menu && container && !container.contains(e.target)) {
+                    menu.classList.add('hidden');
+                }
+            });
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    var menu = document.getElementById('header-settings-menu');
+                    if (menu) menu.classList.add('hidden');
+                }
+            });
+        </script>
 
         <!-- Cloud Sync Status Indicator -->
         <div id="cloud-sync-indicator" class="hidden md:flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 text-slate-500 dark:text-slate-400 text-xs font-semibold cursor-default transition-all duration-300 shadow-sm shrink-0" title="Progress is saved locally in your browser.">
@@ -488,33 +456,6 @@
     <main class="px-3 sm:px-4 md:px-6 lg:px-8 xl:px-12 pt-20 pb-28 flex flex-col gap-stack-lg w-full max-w-xl md:max-w-4xl lg:max-w-[96vw] xl:max-w-[94vw] 2xl:max-w-[1650px] mx-auto overflow-x-hidden">
         <section id="dashboard" class="page active">
             
-<!-- Hero Greeting (B-1: Animated gradient bg) -->
-<section class="mt-4">
-<div class="dashboard-hero-bg relative p-6 sm:p-8 rounded-3xl bg-white/70 dark:bg-[#1A120B]/80 backdrop-blur-2xl border border-slate-200/80 dark:border-[#F59E0B]/30 shadow-[0_15px_40px_rgba(26,18,11,0.15)] overflow-hidden">
-<div class="absolute -top-24 -right-24 w-72 h-72 bg-gradient-to-br from-amber-500/20 via-orange-500/15 to-pink-500/10 blur-[100px] pointer-events-none"></div>
-<div class="flex items-center justify-between mb-stack-sm relative z-10">
-    <p id="user-greeting" class="font-label-caps text-label-caps text-[#F59E0B] dark:text-[#FBBF24] font-bold uppercase tracking-widest">Welcome back, Alex</p>
-    <div class="flex items-center gap-2">
-        <span id="dashboard-milestone-badge" class="hidden text-[10px] font-bold text-slate-950 bg-gradient-to-r from-amber-400 to-amber-500 px-3 py-1 rounded-full uppercase tracking-tighter shadow-md animate-pulse">Exam Ready Student</span>
-        <button onclick="shareApp()" class="flex items-center gap-1.5 px-3.5 py-1.5 bg-amber-500/10 hover:bg-amber-500/20 dark:bg-[#2E1E12] rounded-full border border-[#FF006E]/30 transition-all text-[11px] font-bold text-amber-700 dark:text-amber-300 shadow-sm group cursor-pointer">
-            <span class="material-symbols-outlined text-[14px] text-[#F59E0B] group-hover:scale-110 transition-transform">group_add</span>
-            <span class="hidden sm:inline uppercase tracking-widest">Invite Study Group</span>
-            <span class="sm:hidden uppercase tracking-widest">Invite</span>
-        </button>
-    </div>
-</div>
-<h1 class="font-display-lg text-display-lg text-slate-900 dark:text-amber-50 leading-tight mb-6 relative z-10">Pass FE Exam with Confidence</h1>
-
-<!-- Global Deep Search Bar -->
-<div class="relative w-full z-10">
-    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-        <span class="material-symbols-outlined text-[#F59E0B]">search</span>
-    </div>
-    <input type="text" id="global-search-input" class="w-full pl-11 pr-4 py-3.5 bg-white/90 dark:bg-[#120A05]/90 backdrop-blur-xl border border-slate-200 dark:border-[#F59E0B]/40 rounded-2xl text-sm font-bold text-slate-800 dark:text-amber-50 placeholder-slate-400 dark:placeholder-amber-700/60 outline-none focus:ring-2 focus:ring-[#F59E0B] transition-all shadow-inner" placeholder="Search concepts, topics, or equations...">
-</div>
-
-</div>
-</section>
 <!-- Dashboard Segmented Sub-Navigation Bar -->
 <script>
 // Immediate inline tab switcher: ensures tabs switch immediately without waiting for external scripts
@@ -523,7 +464,6 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
     var pHistory = document.getElementById('dash-pane-history');
     if (pOverview) { pOverview.classList.remove('hidden'); pOverview.style.display = 'grid'; }
     if (pHistory) { pHistory.classList.remove('hidden'); pHistory.style.display = 'grid'; }
-    if (typeof window.renderStudyCalendar === 'function') window.renderStudyCalendar();
     if (typeof renderRecentActivity === 'function') renderRecentActivity();
 };
 </script>
@@ -534,50 +474,6 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
 <!-- ========================================== -->
 <div id="dash-pane-overview" class="dash-pane grid grid-cols-1 md:grid-cols-12 gap-6 w-full transition-opacity duration-200">
 
-<!-- Free Mentoring Spotlight Card (B-1 / Bento) -->
-<div class="col-span-1 md:col-span-12 lg:col-span-12 glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden group border border-[#FF006E]/30 hover:border-[#FF006E]/60 transition-all duration-300 shadow-[0_10px_40px_rgba(245,158,11,0.08)]">
-    <div class="absolute -top-20 -right-20 w-64 h-64 bg-gradient-to-br from-amber-500/20 to-pink-500/10 blur-[90px] pointer-events-none"></div>
-    <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div class="flex-1">
-            <div class="flex flex-wrap items-center gap-2 mb-2">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 dark:bg-amber-400/10 text-amber-600 dark:text-amber-400 text-xs font-black uppercase tracking-wider border border-[#FF006E]/20">
-                    <span class="material-symbols-outlined text-[15px]" style="font-variation-settings:'FILL' 1;">workspace_premium</span> 100% Free Mentoring
-                </span>
-                <span class="text-xs font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1">
-                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Experienced FE Mentor
-                </span>
-            </div>
-            <h2 class="text-xl sm:text-2xl font-bold font-display-lg text-slate-800 dark:text-white leading-tight mb-2">
-                Free 1-on-1 Mentoring & Strategy Session
-            </h2>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed mb-4">
-                Accelerate your preparation with personalized guidance on career roadmap, choosing between your Core Discipline vs. FE Other, and customized study strategy.
-            </p>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200 mb-2">
-                <div class="flex items-center gap-2 bg-white/60 dark:bg-slate-800/60 p-2.5 rounded-xl border border-slate-200/50 dark:border-slate-700/50">
-                    <span class="material-symbols-outlined text-[#FF006E] text-[18px]">trending_up</span>
-                    <span>Career & PE Value</span>
-                </div>
-                <div class="flex items-center gap-2 bg-white/60 dark:bg-slate-800/60 p-2.5 rounded-xl border border-slate-200/50 dark:border-slate-700/50">
-                    <span class="material-symbols-outlined text-pink-500 text-[18px]">alt_route</span>
-                    <span>Core vs FE-Other</span>
-                </div>
-                <div class="flex items-center gap-2 bg-white/60 dark:bg-slate-800/60 p-2.5 rounded-xl border border-slate-200/50 dark:border-slate-700/50">
-                    <span class="material-symbols-outlined text-cyan-500 text-[18px]">calendar_month</span>
-                    <span>Custom Study Plan</span>
-                </div>
-            </div>
-        </div>
-        <div class="flex flex-col sm:flex-row md:flex-col gap-3 w-full md:w-56 shrink-0">
-            <button onclick="window.openMentoringCalendly()" class="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold py-3.5 px-5 rounded-2xl shadow-lg shadow-amber-500/25 active:scale-95 transition-all text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer">
-                <span class="material-symbols-outlined text-[18px]">video_camera_front</span> Book 30-Min Call
-            </button>
-            <button onclick="navigateTo('mentoring-view')" class="w-full bg-white/80 dark:bg-slate-800/80 hover:bg-white dark:hover:bg-slate-800 text-slate-800 dark:text-white font-bold py-3.5 px-5 rounded-2xl border border-slate-200 dark:border-slate-700 active:scale-95 transition-all text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer">
-                <span class="material-symbols-outlined text-[18px]">forum</span> Ask a Question
-            </button>
-        </div>
-    </div>
-</div>
 
 <!-- Announcements Card (Active Broadcast) -->
 <div id="announcement-section" onclick="navigateTo('announcements-view')" class="col-span-1 md:col-span-12 lg:col-span-6 glass-card rounded-3xl p-6 cursor-pointer transition-all duration-300 hidden">
@@ -617,22 +513,6 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
   </div>
 </div>
 
-<!-- Admin Messages Widget -->
-<div id="admin-inbox-container" class="col-span-1 md:col-span-12 lg:col-span-6 glass-card rounded-3xl p-6 hidden shadow-lg shadow-pink-500/10 border border-secondary/20 relative overflow-hidden">
-    <div class="absolute top-0 right-0 w-32 h-32 bg-secondary/10 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
-    <div class="flex items-center justify-between mb-5 relative z-10">
-        <div class="flex items-center gap-3">
-            <div class="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center">
-                <span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings:'FILL' 1;">forum</span>
-            </div>
-            <span class="font-label-caps text-label-caps text-slate-800 dark:text-slate-100 uppercase tracking-widest">Inbox (Direct messages from Admin)</span>
-        </div>
-        <span id="admin-inbox-count" class="hidden bg-secondary text-white text-[9px] font-black px-2.5 py-1 rounded-full uppercase tracking-widest shadow-sm"></span>
-    </div>
-    <div id="admin-inbox-list" class="flex flex-col gap-3 relative z-10"></div>
-</div>
-
-
 <!-- ===== ACCOUNT INFORMATION & SETTINGS COCKPIT ===== -->
   <div class="col-span-1 md:col-span-12 glass-card rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm bg-gradient-to-br from-white/95 via-slate-50/50 to-indigo-50/30 dark:from-slate-900/90 dark:via-slate-900/60 dark:to-indigo-950/20 mt-2">
       <div class="flex flex-col md:flex-row items-center md:items-start justify-between gap-6 pb-6 border-b border-slate-200/60 dark:border-slate-800">
@@ -662,14 +542,52 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
                   <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Manage your student credentials, discipline, and study preferences</p>
               </div>
           </div>
-          <button id="btn-account-info" class="px-5 py-3 rounded-2xl bg-primary text-white font-bold text-xs uppercase tracking-wider flex items-center gap-2 shadow-md hover:bg-primary/90 active:scale-95 transition-all cursor-pointer shrink-0">
-              <span class="material-symbols-outlined text-[18px]">manage_accounts</span>
-              Manage Account Information
-          </button>
+      </div>
+
+      <!-- Account Info & Preferences Inline -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
+          <div class="p-4 rounded-2xl bg-white/70 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-between shadow-sm">
+              <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Discipline</span>
+              <span class="text-xs font-bold text-slate-800 dark:text-slate-100" id="user-discipline-display">Mechanical</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/70 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-between shadow-sm">
+              <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Date Joined</span>
+              <span class="text-xs font-bold text-slate-800 dark:text-slate-100" id="date-joined-display">April 26, 2026</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/70 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-between shadow-sm">
+              <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Account Tier</span>
+              <div class="flex items-center gap-1.5 bg-gradient-to-r from-amber-100 to-pink-100 dark:from-amber-900/30 dark:to-pink-900/30 px-2.5 py-1 rounded-xl border border-amber-200 dark:border-amber-800/50 shadow-sm">
+                  <span class="material-symbols-outlined text-[#FF006E] text-[14px]">stars</span>
+                  <span class="font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-pink-600 dark:from-amber-400 dark:to-pink-400 text-xs uppercase tracking-wide">ENGG+ Pro</span>
+              </div>
+          </div>
       </div>
 
       <!-- Settings & Preferences Row -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
+          <!-- Change Name -->
+          <div id="name-editor-section" class="p-4 rounded-2xl bg-white/70 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 shadow-sm">
+              <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Change Name</label>
+              <div class="flex gap-2">
+                  <input type="text" id="input-change-name" placeholder="Enter your name" class="flex-1 min-w-0 px-3 py-2 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-primary outline-none transition-all font-bold text-slate-800 dark:text-slate-100">
+                  <button id="btn-save-name" class="px-4 py-2 bg-primary hover:bg-pink-600 text-white font-bold rounded-xl transition-colors shadow-sm active:scale-95 uppercase tracking-widest text-[10px] cursor-pointer shrink-0">Save</button>
+              </div>
+          </div>
+
+          <!-- Change Discipline -->
+          <div id="admin-discipline-selector" class="p-4 rounded-2xl bg-white/70 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 shadow-sm">
+              <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Change Discipline</label>
+              <select id="select-discipline" class="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-accent-yellow outline-none transition-all font-bold text-slate-800 dark:text-slate-100">
+                  <option value="Mechanical">Mechanical</option>
+                  <option value="Civil">Civil</option>
+                  <option value="Chemical">Chemical</option>
+                  <option value="Environmental">Environmental</option>
+                  <option value="Industrial">Industrial</option>
+                  <option value="Electrical and Computer">Electrical and Computer</option>
+                  <option value="Other">Other</option>
+              </select>
+          </div>
+
           <!-- Dark Mode Card -->
           <div class="p-4 rounded-2xl bg-white/70 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-between shadow-sm">
               <div class="flex items-center gap-3">
@@ -686,63 +604,6 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
                   <div class="w-11 h-6 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
               </label>
           </div>
-
-          <!-- Advanced Mode Card -->
-          <div id="advanced-mode-settings-card" class="p-4 rounded-2xl bg-white/70 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-between shadow-sm">
-              <div class="flex items-center gap-3 min-w-0">
-                  <div class="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
-                      <span class="material-symbols-outlined text-[20px]">psychology</span>
-                  </div>
-                  <div class="min-w-0">
-                      <h4 class="text-xs font-bold text-slate-800 dark:text-white truncate">Advanced Mode</h4>
-                      <p id="advanced-mode-status-text" class="text-[10px] text-slate-400 truncate">Requires 250 points</p>
-                  </div>
-              </div>
-              <label class="relative inline-flex items-center cursor-pointer shrink-0">
-                  <input id="toggle-advanced-mode" class="sr-only peer" type="checkbox" value="" disabled />
-                  <div class="w-11 h-6 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary peer-disabled:opacity-50"></div>
-              </label>
-          </div>
-
-          <!-- Message Admin / Support -->
-          <div id="btn-support" class="p-4 rounded-2xl bg-white/70 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-between shadow-sm cursor-pointer hover:border-primary/50 transition-all group">
-              <div class="flex items-center gap-3">
-                  <div class="w-10 h-10 rounded-xl bg-pink-100 dark:bg-pink-900/30 text-[#FF006E] flex items-center justify-center">
-                      <span class="material-symbols-outlined text-[20px]">forum</span>
-                  </div>
-                  <div>
-                      <h4 class="text-xs font-bold text-slate-800 dark:text-white">Message Admin</h4>
-                      <p class="text-[11px] text-slate-400">Direct support line</p>
-                  </div>
-              </div>
-              <span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors text-[20px]">chevron_right</span>
-          </div>
-      </div>
-
-      <!-- Admin Tools (Hidden by default, shown to admin) -->
-      <div id="admin-tools-section" class="hidden mt-6 pt-6 border-t border-slate-200/60 dark:border-slate-800">
-          <h4 class="font-label-caps text-xs text-[#FF006E] mb-3 uppercase tracking-widest font-bold">Admin Console</h4>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-[#FF006E]/20 flex flex-col justify-between gap-3">
-                  <div>
-                      <h5 class="text-xs font-bold text-slate-800 dark:text-white">Purge Bot Accounts</h5>
-                      <p class="text-[11px] text-slate-400 mt-0.5">Delete empty or invalid accounts from Firestore</p>
-                  </div>
-                  <button id="btn-purge-bots" class="py-2.5 px-4 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer">
-                      <span class="material-symbols-outlined text-sm">cleaning_services</span>
-                      Start Purge
-                  </button>
-              </div>
-              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-[#FF006E]/20 flex flex-col gap-2">
-                  <h5 class="text-xs font-bold text-slate-800 dark:text-white">Direct Message to User</h5>
-                  <input id="admin-msg-recipient" type="text" placeholder="Username (e.g. sara)" class="w-full px-3 py-1.5 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl">
-                  <textarea id="admin-msg-body" rows="2" placeholder="Message..." class="w-full px-3 py-1.5 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl resize-none"></textarea>
-                  <button id="btn-send-admin-msg" class="py-2 px-4 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer">
-                      <span class="material-symbols-outlined text-sm">send</span>
-                      Send Message
-                  </button>
-              </div>
-          </div>
       </div>
 
       <!-- Bottom Account Actions: Danger Zone & Logout -->
@@ -758,179 +619,13 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
       </div>
   </div>
 
-<!-- Alumni Passer Spotlight Card (Discipline-Smart & Option B) -->
-<div id="alumni-spotlight-card" class="col-span-1 md:col-span-12 lg:col-span-12 glass-card rounded-3xl p-6 sm:p-7 relative overflow-hidden border border-emerald-500/25 shadow-[0_8px_30px_rgba(16,185,129,0.06)] group">
-    <!-- Ambient emerald glow -->
-    <div class="absolute -top-24 -right-24 w-60 h-60 bg-emerald-500/10 rounded-full blur-[90px] pointer-events-none group-hover:bg-emerald-500/20 transition-all duration-700"></div>
 
-    <div class="relative z-10">
-        <!-- Card Header -->
-        <div class="flex items-center justify-between gap-4 mb-5 pb-3 border-b border-slate-200/60 dark:border-slate-800">
-            <div class="flex items-center gap-2.5">
-                <div class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center border border-emerald-500/25 shadow-sm">
-                    <span class="material-symbols-outlined text-[18px]">verified</span>
-                </div>
-                <div>
-                    <h3 class="font-label-caps text-[10px] uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-bold">Engg.tv Alumni Spotlight</h3>
-                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Real candidates who used ENGG.tv to pass their exam</p>
-                </div>
-            </div>
-            <button id="btn-shuffle-alumni" class="p-1.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 hover:text-emerald-500 transition-all cursor-pointer flex items-center gap-1.5 text-xs font-semibold shrink-0" title="Next Success Story">
-                <span class="material-symbols-outlined text-[16px]">refresh</span>
-                <span class="hidden sm:inline text-[10px] uppercase font-bold tracking-wider">Shuffle Story</span>
-            </button>
-        </div>
-
-        <!-- Dynamic Content Body -->
-        <div id="alumni-content-container" class="flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-6 transition-all duration-300">
-            <!-- Left: Avatar Frame with Verified Badge -->
-            <div class="flex flex-col items-center shrink-0">
-                <div class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden shadow-md border-2 border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 to-teal-500/20">
-                    <img id="alumni-avatar-img" src="assets/avatars/sabrish.jpg" alt="Alumni Passer" class="w-full h-full object-cover">
-                    <div id="alumni-avatar-initials" class="hidden w-full h-full items-center justify-center font-bold text-emerald-600 dark:text-emerald-400 text-2xl font-mono">SM</div>
-                    <!-- Verified check badge -->
-                    <div class="absolute bottom-1 right-1 w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-md">
-                        <span class="material-symbols-outlined text-[13px] font-bold">check</span>
-                    </div>
-                </div>
-                <h4 id="alumni-name" class="font-bold text-sm sm:text-base text-slate-900 dark:text-white mt-2 text-center">Sabrish M.</h4>
-                <span id="alumni-discipline" class="text-[9px] font-black uppercase tracking-wider bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 px-2 py-0.5 rounded-full mt-0.5 text-center">FE Mechanical Passed</span>
-            </div>
-
-            <!-- Right: Quote & Takeaway Strategy -->
-            <div class="flex-1 flex flex-col justify-between self-stretch text-center sm:text-left">
-                <!-- Journey Quote -->
-                <div class="mb-4">
-                    <div class="text-emerald-500/40 dark:text-emerald-400/30 text-2xl font-serif leading-none select-none mb-1">“</div>
-                    <p id="alumni-quote" class="text-sm sm:text-base font-serif italic text-slate-800 dark:text-emerald-100/90 leading-relaxed -mt-2">
-                        “Focusing on timed drills for Thermodynamics and Fluid Mechanics gave me the exact pacing I needed on exam day. Trust the practice repetition.”
-                    </p>
-                </div>
-
-                <!-- Key Strategy Takeaway Pill -->
-                <div class="bg-slate-100/70 dark:bg-[#120A05]/80 rounded-2xl p-3 px-4 border border-slate-200/60 dark:border-emerald-500/20 flex items-center gap-2.5">
-                    <span class="material-symbols-outlined text-emerald-500 text-[18px] shrink-0">tips_and_updates</span>
-                    <div class="text-left">
-                        <span class="text-[9px] uppercase font-black tracking-wider text-emerald-600 dark:text-emerald-400 block">Exam Strategy Takeaway:</span>
-                        <p id="alumni-takeaway" class="text-xs text-slate-600 dark:text-slate-300 font-medium leading-snug">
-                            Practice timed quizzes daily to lock in your exam pacing.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
 </div>
 <!-- ========================================== -->
 <!-- END PANE 1: OVERVIEW                       -->
 <!-- ========================================== -->
 
 
-<!-- ========================================== -->
-
-<!-- ========================================== -->
-<!-- PANE 3: HISTORY                            -->
-<!-- ========================================== -->
-<div id="dash-pane-history" class="dash-pane grid grid-cols-1 md:grid-cols-12 gap-6 w-full mt-6">
-
-<!-- Study History Calendar Block -->
-<div id="study-calendar-card" class="col-span-1 md:col-span-12 lg:col-span-12 glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden border border-[#FF006E]/30 shadow-[0_10px_35px_rgba(245,158,11,0.06)]">
-    <!-- Ambient glow -->
-    <div class="absolute -top-24 -right-24 w-60 h-60 bg-amber-500/10 rounded-full blur-[90px] pointer-events-none"></div>
-
-    <div class="relative z-10">
-        <!-- Section Header -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 border border-[#FF006E]/25 shadow-sm">
-                    <span class="material-symbols-outlined text-2xl">calendar_month</span>
-                </div>
-                <div>
-                    <h3 class="font-headline-md text-base sm:text-lg font-bold text-slate-800 dark:text-amber-50">Study History Calendar</h3>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">Click any date to see what you studied and practiced that day</p>
-                </div>
-            </div>
-
-            <!-- Month Controls -->
-            <div class="flex items-center gap-2 self-start sm:self-auto bg-slate-100/80 dark:bg-slate-800/80 p-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-700/80">
-                <button id="cal-btn-prev" class="w-8 h-8 rounded-xl flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700 transition-all cursor-pointer" title="Previous Month">
-                    <span class="material-symbols-outlined text-lg">chevron_left</span>
-                </button>
-                <span id="cal-month-year" class="px-3 text-xs font-bold text-slate-800 dark:text-amber-50 min-w-[120px] text-center uppercase tracking-wider">September 2026</span>
-                <button id="cal-btn-next" class="w-8 h-8 rounded-xl flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700 transition-all cursor-pointer" title="Next Month">
-                    <span class="material-symbols-outlined text-lg">chevron_right</span>
-                </button>
-                <button id="cal-btn-today" class="ml-1 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider bg-amber-500/15 hover:bg-amber-500/25 text-amber-600 dark:text-amber-400 rounded-xl transition-all cursor-pointer">
-                    Today
-                </button>
-            </div>
-        </div>
-
-        <!-- 2-Column Grid: Left is Calendar, Right is Selected Day Summary -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            
-            <!-- Calendar Grid (Left Column: 6 cols on lg) -->
-            <div class="lg:col-span-6 bg-white/50 dark:bg-[#120A05]/60 rounded-2xl p-4 border border-slate-200/70 dark:border-[#FF006E]/20 shadow-inner">
-                <!-- Day of Week Headers -->
-                <div class="grid grid-cols-7 gap-1 text-center mb-2">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Mon</span>
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Tue</span>
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Wed</span>
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Thu</span>
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Fri</span>
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600/70 dark:text-amber-400/70 font-black">Sat</span>
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600/70 dark:text-amber-400/70 font-black">Sun</span>
-                </div>
-                <!-- Interactive Calendar Days Grid -->
-                <div id="cal-days-grid" class="grid grid-cols-7 gap-1.5">
-                    <!-- Populated dynamically by study-calendar.js -->
-                </div>
-                <!-- Legend -->
-                <div class="flex items-center justify-between mt-4 pt-3 border-t border-slate-200/60 dark:border-slate-800/80 text-[10px] text-slate-400 dark:text-slate-500 font-medium">
-                    <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500 shadow-[0_0_6px_#f59e0b]"></span> Study Session / Quiz</span>
-                    <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full border-2 border-[#FF006E]"></span> Today</span>
-                </div>
-            </div>
-
-            <!-- Selected Date History Details (Right Column: 6 cols on lg) -->
-            <div class="lg:col-span-6 flex flex-col gap-3">
-                <div class="flex items-center justify-between pb-2 border-b border-slate-200/60 dark:border-slate-800">
-                    <div class="flex items-center gap-2">
-                        <span class="material-symbols-outlined text-[#FF006E] text-lg">event</span>
-                        <h4 id="cal-selected-date-title" class="text-sm font-bold text-slate-800 dark:text-slate-100">Today</h4>
-                    </div>
-                    <span id="cal-activity-count-badge" class="text-[10px] font-black bg-slate-100 dark:bg-slate-800 text-slate-400 border border-slate-200 dark:border-slate-700 px-2.5 py-0.5 rounded-full uppercase tracking-wider">0 Sessions</span>
-                </div>
-
-                <!-- Daily Narrative Summary Container -->
-                <div id="cal-day-details" class="flex flex-col gap-2.5 max-h-[320px] overflow-y-auto pr-1">
-                    <!-- Injected dynamically by study-calendar.js -->
-                </div>
-            </div>
-
-        </div>
-    </div>
-</div>
-
-<!-- Recent Activity Section -->
-<div class="col-span-1 md:col-span-12 lg:col-span-12 flex flex-col gap-4">
-    <div class="flex justify-between items-center px-1">
-        <h3 class="font-headline-md text-title-sm text-on-surface dark:text-slate-100 uppercase tracking-widest">Recent Activity</h3>
-        <div class="flex items-center gap-4">
-            <button id="btn-clear-activity" class="text-slate-400 hover:text-red-500 font-label-caps text-[10px] uppercase tracking-widest transition-colors flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">delete</span> Clear</button>
-            <button class="text-secondary font-label-caps text-label-caps uppercase" onclick="navigateTo('study')">View All</button>
-        </div>
-    </div>
-    <div id="recent-activity-list" class="flex flex-col gap-4">
-        <!-- Populated dynamically by JS -->
-    </div>
-</div>
-
-</div>
-<!-- ========================================== -->
-<!-- END PANE 3: HISTORY                        -->
-<!-- ========================================== -->
 
         </section>
         
@@ -1289,8 +984,8 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
                 <!-- Empty State -->
                 <div id="tv-empty-state" class="hidden flex-col items-center justify-center p-12 text-center rounded-3xl border border-dashed border-slate-300 dark:border-slate-800 bg-white/40 dark:bg-slate-900/40">
                     <span class="material-symbols-outlined text-5xl text-slate-400 dark:text-slate-600 mb-3">search_off</span>
-                    <h3 class="text-base font-bold text-slate-800 dark:text-white">No concept videos found</h3>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 max-w-sm mt-1 mb-4">No videos match your current search or topic filter.</p>
+                    <h3 class="text-base font-bold text-slate-800 dark:text-white">No concept clips found</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 max-w-sm mt-1 mb-4">No clips match your current search or topic filter.</p>
                     <button onclick="window.clearTvSearch()" class="px-4 py-2 bg-primary text-white text-xs font-bold rounded-xl active:scale-95 transition-all cursor-pointer">
                         Clear Filters
                     </button>
@@ -1299,7 +994,7 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
                 <!-- Load More Button -->
                 <div class="flex justify-center mt-4">
                     <button id="tv-load-more-btn" onclick="window.loadMoreTvVideos()" class="hidden px-6 py-3 rounded-2xl bg-white hover:bg-slate-50 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 shadow-sm transition-all active:scale-95 cursor-pointer">
-                        Load More Videos
+                        Load More Clips
                     </button>
                 </div>
             </div>
@@ -1575,10 +1270,10 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
         <!-- ========================================== -->
         <!-- COURSES: FE MECHANICAL VIDEO COURSES       -->
         <!-- ========================================== -->
-        <section id="courses" class="page">
+        <section id="courses" class="page -mt-10 sm:-mt-8">
             <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start pb-24">
                 <!-- Left Column: Courses Master List (approx 38% on desktop) -->
-                <div class="lg:col-span-5 xl:col-span-4 glass-card rounded-3xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex flex-col gap-4 lg:sticky lg:top-20 lg:max-h-[calc(100vh-7.5rem)]">
+                <div class="lg:col-span-5 xl:col-span-4 glass-card rounded-3xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex flex-col gap-4 lg:sticky lg:top-14 lg:max-h-[calc(100vh-5.5rem)]">
                     <!-- Header + Search Toggle -->
                     <div class="flex items-center justify-between gap-2">
                         <div>
@@ -1701,95 +1396,11 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
         <!-- FEEDBACK & DIAGNOSTIC CENTER PAGE          -->
         <!-- ========================================== -->
         <section id="feedback" class="page">
-            <!-- Header Hero -->
-            <div class="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-white/90 via-rose-50/40 to-amber-50/30 dark:from-[#1A120B]/90 dark:via-rose-950/20 dark:to-slate-900/90 border border-rose-200/60 dark:border-rose-500/30 shadow-[0_10px_35px_rgba(244,63,94,0.06)] backdrop-blur-xl relative overflow-hidden">
-                <div class="absolute -top-24 -right-24 w-64 h-64 bg-gradient-to-br from-rose-500/15 via-orange-500/10 to-transparent blur-[80px] pointer-events-none"></div>
-                <div class="relative z-10">
-                    <div class="flex items-center gap-2 mb-2">
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/10 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400 text-xs font-black uppercase tracking-wider border border-rose-500/25">
-                            <span class="material-symbols-outlined text-[15px]" style="font-variation-settings:'FILL' 1;">insights</span>
-                            Performance Feedback
-                        </span>
-                        <span class="text-xs font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                            Continuous Diagnostics
-                        </span>
-                    </div>
-                    <h1 class="text-2xl sm:text-3xl font-black font-display-lg text-slate-900 dark:text-white leading-tight">
-                        Exam Feedback & Diagnostic Center
-                    </h1>
-                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl mt-1 leading-relaxed">
-                        Unvarnished feedback on your FE preparation: NCEES scaled performance benchmarks, AI reality check dossier, weakness analysis, and curated spaced repetition.
-                    </p>
-                </div>
-                <div class="flex items-center gap-2 relative z-10 shrink-0">
-                    </div>
-            </div>
-
             <!-- Feedback Grid: 12-col Bento Layout -->
             <div class="grid grid-cols-1 md:grid-cols-12 gap-6 w-full">
                 
-                <!-- 1. AI Reality Check / Diagnostic Dossier Hero Card -->
-                <div id="feedback-ai-reality-card" class="col-span-1 md:col-span-12 glass-card rounded-3xl p-6 sm:p-7 relative overflow-hidden group border border-rose-200/80 dark:border-rose-500/30 hover:border-rose-400 dark:hover:border-rose-500/60 transition-all duration-300 shadow-[0_10px_35px_rgba(244,63,94,0.08)] bg-gradient-to-br from-rose-50/90 via-white/95 to-amber-50/80 dark:from-rose-950/20 dark:via-slate-900/60 dark:to-amber-950/20 text-slate-900 dark:text-slate-100">
-                    <div class="absolute -top-24 -right-24 w-64 h-64 bg-gradient-to-br from-rose-500/15 via-orange-500/10 to-transparent dark:from-rose-500/25 dark:via-orange-500/15 blur-[90px] pointer-events-none group-hover:scale-110 transition-transform duration-700"></div>
-                    
-                    <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-                        <div class="flex-1">
-                            <div class="flex flex-wrap items-center gap-2 mb-2">
-                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/10 text-rose-600 dark:bg-rose-500/15 dark:text-rose-400 text-xs font-black uppercase tracking-wider border border-rose-500/20 dark:border-rose-500/30">
-                                    <span class="material-symbols-outlined text-[15px] animate-pulse">local_fire_department</span>
-                                    Full Diagnostic Dossier
-                                </span>
-                                <span class="text-xs font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1">
-                                    <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
-                                    5-Chapter Unvarnished Audit Report
-                                </span>
-                            </div>
-
-                            <h2 class="text-xl sm:text-2xl font-bold font-display-lg text-slate-900 dark:text-white leading-tight mb-2 flex items-center gap-2">
-                                <span>AI Performance Audit Report</span>
-                                <span class="text-xs font-mono font-normal px-2.5 py-0.5 rounded-md bg-slate-100 text-rose-700 border border-slate-200 dark:bg-white/10 dark:text-rose-300 dark:border-white/10">Comprehensive Report</span>
-                            </h2>
-
-                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed mb-4">
-                                A multi-screen deep dive into your actual exam preparedness: NCEES scaled pass probability, vanity streak forensics, cognitive comfort-zone traps, and a complete 48-hour recovery action plan.
-                            </p>
-
-                            <div class="flex flex-wrap items-center gap-3 text-xs font-semibold text-slate-700 dark:text-slate-300">
-                                <div class="flex items-center gap-1.5 bg-white/80 dark:bg-black/40 px-3 py-1.5 rounded-xl border border-slate-200/80 dark:border-white/10 shadow-sm">
-                                    <span class="material-symbols-outlined text-rose-500 dark:text-rose-400 text-[16px]">equalizer</span>
-                                    <span>Ch 1: Scaled Pass Analysis</span>
-                                </div>
-                                <div class="flex items-center gap-1.5 bg-white/80 dark:bg-black/40 px-3 py-1.5 rounded-xl border border-slate-200/80 dark:border-white/10 shadow-sm">
-                                    <span class="material-symbols-outlined text-amber-500 dark:text-amber-400 text-[16px]">timelapse</span>
-                                    <span>Ch 2: Habit Forensics</span>
-                                </div>
-                                <div class="flex items-center gap-1.5 bg-white/80 dark:bg-black/40 px-3 py-1.5 rounded-xl border border-slate-200/80 dark:border-white/10 shadow-sm">
-                                    <span class="material-symbols-outlined text-cyan-600 dark:text-cyan-400 text-[16px]">visibility_off</span>
-                                    <span>Ch 3: Blind Spot Matrix</span>
-                                </div>
-                                <div class="flex items-center gap-1.5 bg-white/80 dark:bg-black/40 px-3 py-1.5 rounded-xl border border-slate-200/80 dark:border-white/10 shadow-sm">
-                                    <span class="material-symbols-outlined text-emerald-600 dark:text-emerald-400 text-[16px]">medical_services</span>
-                                    <span>Ch 5: 48h Recovery Blueprint</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-col sm:flex-row md:flex-col gap-3 w-full md:w-56 shrink-0">
-                            <button onclick="window.openAIEvalModal && window.openAIEvalModal()" class="w-full bg-gradient-to-r from-rose-600 via-rose-500 to-amber-600 hover:brightness-110 text-white font-black py-4 px-5 rounded-2xl shadow-lg shadow-rose-600/30 active:scale-95 transition-all text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer border border-rose-400/40">
-                                <span class="material-symbols-outlined text-[18px]">menu_book</span>
-                                Open Full Audit Report
-                            </button>
-                            <button onclick="if(typeof window.openShareModal === 'function') window.openShareModal(); else if(typeof shareApp === 'function') shareApp();" class="w-full bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-300 font-bold py-2.5 px-4 rounded-xl border border-slate-200 dark:border-white/10 active:scale-95 transition-all text-[11px] uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer shadow-sm">
-                                <span class="material-symbols-outlined text-[15px]">share</span>
-                                Share Progress
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
                 <!-- Overall Progress Card (Mastery Overview - Moved from Settings) -->
-                <div id="overall-progress-card" class="col-span-1 md:col-span-12 lg:col-span-5 glass-card warm-glass-card rounded-3xl p-6 sm:p-7 relative overflow-hidden group flex flex-col justify-between border border-[#FF006E]/30 shadow-sm">
+                <div id="overall-progress-card" class="col-span-1 md:col-span-12 lg:col-span-12 glass-card warm-glass-card rounded-3xl p-6 sm:p-7 relative overflow-hidden group flex flex-col justify-between border border-[#FF006E]/30 shadow-sm">
                     <div class="absolute -top-24 -right-24 w-48 h-48 bg-amber-500/20 blur-[100px] group-hover:bg-amber-500/35 transition-all duration-700"></div>
                     <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-orange-500/15 blur-[100px] group-hover:bg-orange-500/25 transition-all duration-700"></div>
                     
@@ -1836,105 +1447,20 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
                     </div>
                 </div>
 
-                <!-- ===== EXAM COUNTDOWN CARD (Moved from Settings) ===== -->
-                <div id="exam-countdown-card" class="col-span-1 md:col-span-12 lg:col-span-7 glass-card rounded-3xl p-6 sm:p-7 relative overflow-hidden group cursor-pointer flex flex-col justify-between border border-rose-200/60 dark:border-rose-500/20 shadow-sm" onclick="document.getElementById('exam-date-modal').classList.remove('hidden')">
-                    <!-- Ambient glow -->
-                    <div class="absolute -top-16 -right-16 w-40 h-40 bg-primary/15 blur-[80px] group-hover:bg-primary/25 transition-all duration-700"></div>
-                    <div class="flex justify-between items-start relative z-10">
-                        <div>
-                            <span class="font-label-caps text-[10px] text-outline uppercase tracking-widest flex items-center gap-1.5 font-bold text-secondary">
-                                <span class="material-symbols-outlined text-secondary text-base" style="font-variation-settings:'FILL' 1;">event_upcoming</span>
-                                FE Exam Countdown
-                            </span>
-                            <p id="exam-date-label" class="font-body-sm text-[11px] text-slate-400 mt-0.5">Tap to set your exam date</p>
-                        </div>
-                        <div id="countdown-set-btn" class="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
-                            <span class="material-symbols-outlined text-sm">edit_calendar</span>
-                        </div>
-                    </div>
-                    <!-- Countdown display -->
-                    <div id="countdown-display" class="mt-4 relative z-10">
-                        <div id="countdown-no-date" class="flex items-center gap-3">
-                            <div class="flex-1 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                                <div class="h-full w-0 bg-gradient-to-r from-secondary to-primary rounded-full"></div>
-                            </div>
-                            <span class="text-xs text-slate-400 font-bold">Set a date to start tracking</span>
-                        </div>
-                        <div id="countdown-active" class="hidden">
-                            <div class="flex gap-3 mt-2">
-                                <div class="flex-1 text-center bg-secondary/10 dark:bg-secondary/20 rounded-2xl py-3">
-                                    <p id="cd-days" class="text-2xl font-black text-secondary">--</p>
-                                    <p class="text-[9px] font-bold uppercase tracking-widest text-slate-400">Days</p>
-                                </div>
-                                <div class="flex-1 text-center bg-slate-50 dark:bg-slate-800/60 rounded-2xl py-3">
-                                    <p id="cd-hours" class="text-2xl font-black text-on-surface dark:text-slate-100">--</p>
-                                    <p class="text-[9px] font-bold uppercase tracking-widest text-slate-400">Hours</p>
-                                </div>
-                                <div class="flex-1 text-center bg-slate-50 dark:bg-slate-800/60 rounded-2xl py-3">
-                                    <p id="cd-mins" class="text-2xl font-black text-on-surface dark:text-slate-100">--</p>
-                                    <p class="text-[9px] font-bold uppercase tracking-widest text-slate-400">Mins</p>
-                                </div>
-                            </div>
-                            <div class="mt-3 w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
-                                <div id="cd-progress-bar" class="h-full rounded-full bg-gradient-to-r from-secondary to-primary transition-all duration-1000" style="width:0%"></div>
-                            </div>
-                            <p id="cd-urgency-msg" class="text-[10px] text-slate-400 font-medium mt-1.5 text-right"></p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ===== DAILY QUESTS & MISSIONS (Moved from Settings) ===== -->
-                <div id="daily-quests-card" class="col-span-1 md:col-span-12 lg:col-span-12 glass-card rounded-3xl p-6 sm:p-7 relative overflow-hidden border border-amber-500/20 shadow-sm">
-                    <div class="absolute -right-6 -top-6 w-32 h-32 bg-amber-500/10 rounded-full blur-2xl pointer-events-none"></div>
-                    <div class="relative z-10">
-                        <div class="flex items-center justify-between mb-3">
-                            <div class="flex items-center gap-2">
-                                <span class="material-symbols-outlined text-[#FF006E] text-2xl" style="font-variation-settings:'FILL' 1;">military_tech</span>
-                                <div>
-                                    <h3 class="font-bold text-base text-slate-900 dark:text-white">Daily Quests to get bonus points</h3>
-                                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Complete daily learning challenges to supercharge retention & earn bonus XP</p>
-                                </div>
-                            </div>
-                            <span class="text-[10px] font-black bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-400 px-3 py-1 rounded-full uppercase tracking-widest border border-amber-300 dark:border-amber-700/50 shadow-sm">+BONUS XP</span>
-                        </div>
-                        <p class="text-xs text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
-                            <strong>Daily Quests</strong> are special bonus objectives. Simply take your regular quizzes from the <strong>Study Topics</strong> or <strong>Focus Zone</strong>, and your progress will automatically track here! Complete them to earn massive bonus points.
-                        </p>
-                        <div id="daily-quests-list">
-                            <!-- Loaded dynamically by js/daily-quests.js -->
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2. Gamification & Peer Benchmark Row: Global Standings + Total Points -->
+                <!-- 2. Gamification & Peer Benchmark Row: Global Standings -->
                 <!-- Global Standings Card -->
-                <div onclick="window.leaderboardPreviousPage = 'feedback'; navigateTo('leaderboard');" class="col-span-1 md:col-span-6 glass-card rounded-3xl p-6 flex items-center justify-between cursor-pointer hover:border-indigo-400/50 transition-all shadow-sm hover:shadow-md group bg-gradient-to-br from-indigo-50/40 via-white to-slate-50/30 dark:from-indigo-950/20 dark:via-slate-900/50 dark:to-slate-900/30">
+                <div onclick="window.leaderboardPreviousPage = 'feedback'; navigateTo('leaderboard');" class="col-span-1 md:col-span-12 glass-card rounded-3xl p-6 flex items-center justify-between cursor-pointer hover:border-indigo-400/50 transition-all shadow-sm hover:shadow-md group bg-gradient-to-br from-indigo-50/40 via-white to-slate-50/30 dark:from-indigo-950/20 dark:via-slate-900/50 dark:to-slate-900/30">
                     <div class="flex items-center gap-5 min-w-0">
                         <div class="w-14 h-14 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-2xl flex items-center justify-center shrink-0 border border-indigo-500/20 group-hover:scale-105 transition-transform shadow-sm">
                             <span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">leaderboard</span>
                         </div>
                         <div class="min-w-0">
                             <span class="font-label-caps text-[10px] text-slate-400 uppercase tracking-widest block font-bold">Peer Benchmarks</span>
-                            <h3 id="feedback-rank-display" class="text-xl font-bold text-slate-900 dark:text-white truncate">Global Standings</h3>
+                            <h3 id="feedback-rank-display" class="text-xl font-bold text-slate-900 dark:text-white truncate">0 Points - Worldwide Rank</h3>
                             <p class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">Rank against peers worldwide • Tap to view</p>
                         </div>
                     </div>
                     <span class="material-symbols-outlined text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 group-hover:translate-x-1 transition-all">chevron_right</span>
-                </div>
-
-                <!-- Total Points & Level Progression -->
-                <div onclick="navigateTo('achievements-view');" class="col-span-1 md:col-span-6 glass-card rounded-3xl p-6 flex items-center justify-between cursor-pointer hover:border-amber-400/50 transition-all shadow-sm hover:shadow-md group bg-gradient-to-br from-amber-50/40 via-white to-slate-50/30 dark:from-amber-950/20 dark:via-slate-900/50 dark:to-slate-900/30">
-                    <div class="flex items-center gap-5 min-w-0">
-                        <div class="w-14 h-14 bg-amber-500/10 text-amber-600 dark:text-amber-400 rounded-2xl flex items-center justify-center shrink-0 border border-amber-500/20 group-hover:scale-105 transition-transform shadow-sm">
-                            <span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">stars</span>
-                        </div>
-                        <div class="min-w-0">
-                            <span class="font-label-caps text-[10px] text-slate-400 uppercase tracking-widest block font-bold">Earned Feedback Points</span>
-                            <h3 id="feedback-points-display" class="text-xl font-bold text-slate-900 dark:text-white truncate">0 Points</h3>
-                            <p id="feedback-points-subtitle" class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">Solve quizzes to level up • Tap for badges</p>
-                        </div>
-                    </div>
-                    <span class="material-symbols-outlined text-slate-300 dark:text-slate-600 group-hover:text-amber-500 group-hover:translate-x-1 transition-all">chevron_right</span>
                 </div>
 
                 <!-- Study Intensity Analytics Card (Moved from Home) -->
@@ -1957,60 +1483,8 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
                     </div>
                 </div>
 
-                <!-- 3. Smart Performance Zone (Focus Zone) & Spaced Repetition Zone (SRS) -->
-                <!-- Smart Focus Zone (Weakness Analyzer) -->
-                <div id="focus-zone-card" class="col-span-1 md:col-span-12 lg:col-span-6 glass-card rounded-3xl p-6 flex flex-col justify-between border border-amber-500/20 shadow-sm relative overflow-hidden">
-                    <div class="relative z-10">
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="flex items-center gap-2">
-                                <span class="material-symbols-outlined text-amber-500" style="font-variation-settings:'FILL' 1;">psychology</span>
-                                <span class="font-label-caps text-label-caps text-outline uppercase tracking-widest font-bold">Smart Performance Zone</span>
-                            </div>
-                            <span class="text-[9px] font-black bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-400 px-2.5 py-0.5 rounded-full uppercase tracking-widest border border-amber-200 dark:border-amber-800">AI Weakness Analysis</span>
-                        </div>
-                        <p class="text-xs text-slate-600 dark:text-slate-300 mb-4">
-                            Algorithmic diagnosis of areas where your accuracy drops. Focus drills target these gaps first:
-                        </p>
-                        <div id="weak-topics-list" class="flex flex-col gap-2 mb-4"></div>
-                    </div>
-                    <button id="btn-start-focus-quiz" class="w-full py-3.5 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold rounded-2xl shadow-lg shadow-amber-500/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2 text-xs uppercase tracking-widest cursor-pointer">
-                        <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">target</span>
-                        Launch Targeted Focus Drill
-                    </button>
-                </div>
-
-                <!-- Spaced Repetition Zone (SRS) -->
-                <div id="srs-review-card" class="col-span-1 md:col-span-12 lg:col-span-6 glass-card rounded-3xl p-6 flex flex-col justify-between border border-emerald-500/20 shadow-sm relative overflow-hidden">
-                    <div class="relative z-10">
-                        <div class="flex items-center justify-between mb-4">
-                            <div class="flex items-center gap-2">
-                                <span class="material-symbols-outlined text-emerald-500" style="font-variation-settings:'FILL' 1;">cycle</span>
-                                <span class="font-label-caps text-label-caps text-outline uppercase tracking-widest font-bold">Spaced Repetition Zone</span>
-                            </div>
-                            <span id="srs-due-count" class="text-[9px] font-black bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-400 px-2.5 py-0.5 rounded-full uppercase tracking-widest border border-emerald-200 dark:border-emerald-800">0 DUE</span>
-                        </div>
-                        <p class="text-xs text-slate-600 dark:text-slate-300 mb-4">
-                            Past errors scheduled using the SM-2 mathematical decay curve to prevent forgetting:
-                        </p>
-                        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800 mb-4 flex items-center justify-between">
-                            <div class="flex items-center gap-3">
-                                <span class="material-symbols-outlined text-emerald-500 text-2xl">memory</span>
-                                <div>
-                                    <h4 class="text-xs font-bold text-slate-800 dark:text-slate-100">Active Recall Queue</h4>
-                                    <p class="text-[11px] text-slate-400">Questions reviewed at expanding intervals</p>
-                                </div>
-                            </div>
-                            <span class="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">Continuous Sync</span>
-                        </div>
-                    </div>
-                    <button id="btn-start-srs-quiz" class="w-full py-3.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold rounded-2xl shadow-lg shadow-emerald-500/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2 text-xs uppercase tracking-widest cursor-pointer">
-                        <span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL' 1;">play_arrow</span>
-                        Review Due Mistakes
-                    </button>
-                </div>
-
                 <!-- 4. Diagnostic Performance Report (NCEES Style) -->
-                <div id="diagnostic-report-card" class="col-span-1 md:col-span-12 glass-card rounded-3xl p-6 sm:p-7 overflow-hidden relative border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                <div id="diagnostic-report-card" class="col-span-1 md:col-span-12 min-w-0 w-full glass-card rounded-3xl p-4 sm:p-7 overflow-hidden relative border border-slate-200/80 dark:border-slate-800 shadow-sm">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-200/60 dark:border-slate-800">
                         <div>
                             <span class="font-label-caps text-label-caps text-outline uppercase tracking-widest flex items-center gap-2 font-bold text-[#FF006E]">
@@ -2027,18 +1501,18 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
                     </div>
                     
                     <div class="w-full overflow-x-auto">
-                        <table class="w-full text-left border-collapse table-fixed min-w-[580px]">
+                        <table class="w-full text-left border-collapse table-fixed md:min-w-[580px]">
                             <thead>
                                 <tr class="border-b border-slate-200 dark:border-slate-700/50">
-                                    <th class="py-3 px-2 text-[10px] sm:text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest w-[40%]">Knowledge Area</th>
-                                    <th class="py-3 px-2 text-[10px] sm:text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest text-center w-[15%]">Items</th>
-                                    <th class="py-3 px-2 text-[10px] sm:text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest w-[45%] relative">
+                                    <th class="py-3 px-1 sm:px-2 text-[10px] sm:text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest w-[38%] sm:w-[40%]">Knowledge Area</th>
+                                    <th class="py-3 px-1 sm:px-2 text-[10px] sm:text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest text-center w-[20%] sm:w-[15%]"><span class="hidden sm:inline">Percentage</span><span class="sm:hidden">%</span></th>
+                                    <th class="py-3 px-1 sm:px-2 text-[10px] sm:text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest w-[42%] sm:w-[45%] relative">
                                         <div class="flex justify-between w-full">
                                             <span>Performance</span>
                                         </div>
                                         <!-- Continuous Header Dashed Line -->
                                         <div class="absolute top-0 bottom-0 left-[70%] w-0 border-l-2 border-dashed border-slate-900 dark:border-white opacity-80 z-10"></div>
-                                        <span class="absolute top-1/2 -translate-y-1/2 left-[70%] -translate-x-1/2 text-[8px] sm:text-[10px] text-slate-900 dark:text-white font-black bg-white dark:bg-slate-900 px-1 z-20 shadow-sm rounded">Target (70%)</span>
+                                        <span class="absolute top-1/2 -translate-y-1/2 left-[70%] -translate-x-1/2 text-[8px] sm:text-[10px] text-slate-900 dark:text-white font-black bg-white dark:bg-slate-900 px-1 z-20 shadow-sm rounded whitespace-nowrap"><span class="hidden sm:inline">Target (70%)</span><span class="sm:hidden">70%</span></span>
                                     </th>
                                 </tr>
                             </thead>
@@ -2046,6 +1520,20 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
                                 <!-- Rows injected via JS -->
                             </tbody>
                         </table>
+                    </div>
+                </div>
+
+                <!-- Recent Activity Section -->
+                <div class="col-span-1 md:col-span-12 lg:col-span-12 w-full flex flex-col gap-4">
+                    <div class="flex justify-between items-center px-1">
+                        <h3 class="font-headline-md text-title-sm text-on-surface dark:text-slate-100 uppercase tracking-widest">Recent Activity</h3>
+                        <div class="flex items-center gap-4">
+                            <button id="btn-clear-activity" class="text-slate-400 hover:text-red-500 font-label-caps text-[10px] uppercase tracking-widest transition-colors flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">delete</span> Clear</button>
+                            <button class="text-secondary font-label-caps text-label-caps uppercase" onclick="navigateTo('study')">View All</button>
+                        </div>
+                    </div>
+                    <div id="recent-activity-list" class="flex flex-col gap-4">
+                        <!-- Populated dynamically by JS -->
                     </div>
                 </div>
 
@@ -2163,153 +1651,6 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
                         </div>
                     </div>
                 </section>
-            <section id="account-info-view" class="page">
-                    <div class="max-w-md mx-auto">
-                        <div class="flex items-center gap-4 mb-8">
-                            <button id="back-to-settings" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center active:scale-90 transition-all">
-                                <span class="material-symbols-outlined text-slate-600 dark:text-slate-300">chevron_left</span>
-                            </button>
-                            <h2 class="font-display-lg text-display-lg text-on-surface dark:text-slate-100">Account Info</h2>
-                        </div>
-
-                        <div class="glass-card tilt-card rounded-[32px] p-8 shadow-xl border border-slate-50 dark:border-slate-800">
-                            <div class="flex flex-col items-center mb-8">
-                                <div id="account-info-avatar-container" class="w-24 h-24 rounded-3xl bg-surface-container-highest flex items-center justify-center overflow-hidden card-shadow mb-4">
-                                    <img id="account-info-avatar-img" alt="Alex Riviera" class="w-full h-full object-cover" data-alt="Close-up profile photo of Alex Riviera, a professional young man, studio lighting, clear high quality aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5KvXfnOr12k5SzP6fbV0MWcvNYjQppUc89dWdHwtt0LrMrxWc1UtbF12daBvTIvDM4-Pbiso8pORGGDZgEp95bsmWYDbPdggsVh89FcxWsuzHhPxhY9KM5FxwbYYVVJlRdHw1eVngYCCJYLEwkE1OZnwygR0y-za4B_I1aACLrZJ5_SsP0Uundq_5ePMlIxpXJi2YoSsNZnCF4Mp0shocQ1xiC60lxWTjsK-CY3Md962fc6vAc6Csv8KEhV8gBTOGs4jAoTC5mKjN"/>
-                                </div>
-                                <h3 id="account-info-name" class="text-xl font-bold text-slate-800 dark:text-slate-100">Alex Riviera</h3>
-                                <p id="discipline-profile-display" class="text-slate-500 dark:text-slate-400">Civil Engineer</p>
-                            </div>
-
-                            <div class="space-y-6">
-                                <div>
-                                <div>
-                                    <div class="flex justify-between items-center px-1">
-                                        <span class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Discipline</span>
-                                        <span class="font-bold text-slate-800 dark:text-slate-100" id="user-discipline-display">Mechanical</span>
-                                    </div>
-                                </div>
-
-                                <div class="pt-6 border-t border-slate-50 dark:border-slate-800">
-                                    <div class="flex justify-between items-center px-1">
-                                        <span class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Date Joined</span>
-                                        <span class="font-bold text-slate-800 dark:text-slate-100" id="date-joined-display">April 26, 2026</span>
-                                    </div>
-                                </div>
-
-                                <!-- Commercial Premium Tag -->
-                                <div class="pt-6 border-t border-slate-50 dark:border-slate-800">
-                                    <div class="flex justify-between items-center px-1">
-                                        <span class="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Account Tier</span>
-                                        <div class="flex items-center gap-1.5 bg-gradient-to-r from-amber-100 to-pink-100 dark:from-amber-900/30 dark:to-pink-900/30 px-3 py-1.5 rounded-xl border border-amber-200 dark:border-amber-800/50 shadow-sm">
-                                            <span class="material-symbols-outlined text-[#FF006E] text-[16px]">stars</span>
-                                            <span class="font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-pink-600 dark:from-amber-400 dark:to-pink-400 text-sm uppercase tracking-wide">ENGG+ Pro</span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div id="name-editor-section" class="pt-6 border-t border-slate-50 dark:border-slate-800">
-                                    <label class="block text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2 ml-1">Change Name</label>
-                                    <div class="flex gap-2">
-                                        <input type="text" id="input-change-name" placeholder="Enter your name" class="flex-1 p-4 bg-slate-50 dark:bg-slate-800 border-none rounded-2xl focus:ring-2 focus:ring-primary outline-none transition-all font-bold text-slate-800 dark:text-slate-100 shadow-inner">
-                                        <button id="btn-save-name" class="px-6 bg-primary hover:bg-pink-600 text-white font-bold rounded-2xl transition-colors shadow-lg active:scale-95 uppercase tracking-widest text-xs">Save</button>
-                                    </div>
-                                </div>
-
-                                <div id="admin-discipline-selector" class="pt-6 border-t border-slate-50 dark:border-slate-800">
-                                    <label class="block text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2 ml-1">Change Discipline</label>
-                                    <select id="select-discipline" class="w-full p-4 bg-slate-50 dark:bg-slate-800 border-none rounded-2xl focus:ring-2 focus:ring-accent-yellow outline-none transition-all font-bold text-slate-800 dark:text-slate-100">
-                                        <option value="Mechanical">Mechanical</option>
-                                        <option value="Civil">Civil</option>
-                                        <option value="Chemical">Chemical</option>
-                                        <option value="Environmental">Environmental</option>
-                                        <option value="Industrial">Industrial</option>
-                                        <option value="Electrical and Computer">Electrical and Computer</option>
-                                        <option value="Other">Other</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <button onclick="navigateTo('settings')" class="w-full mt-10 py-4 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold rounded-2xl active:scale-[0.98] transition-all uppercase tracking-widest text-sm">
-                                Return to Settings
-                            </button>
-                        </div>
-                    </div>
-                </section>
-            <section id="support-view" class="page">
-                    <div class="max-w-md mx-auto">
-                        <div class="flex items-center gap-4 mb-6">
-                            <button id="back-from-support" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center active:scale-90 transition-all">
-                                <span class="material-symbols-outlined text-slate-600 dark:text-slate-300">chevron_left</span>
-                            </button>
-                            <h2 class="font-display-lg text-display-lg text-on-surface dark:text-slate-100">Message Admin</h2>
-                        </div>
-
-                        <div class="bg-white dark:bg-slate-900 rounded-[32px] p-6 shadow-xl border border-slate-50 dark:border-slate-800">
-                            <div class="flex flex-col items-center text-center mb-6">
-                                <div class="w-16 h-16 bg-secondary/10 text-secondary rounded-2xl flex items-center justify-center mb-4">
-                                    <span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">forum</span>
-                                </div>
-                                <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">Let us Know</h3>
-                                <p class="text-slate-500 dark:text-slate-400 text-sm">Have a question or feedback? Send us a message directly.</p>
-                            </div>
-                            
-                            <form id="contact-form" class="space-y-4">
-                                <div>
-                                    <label for="contact-name" class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-1 mb-1">Your Name</label>
-                                    <input id="contact-name" type="text" required placeholder="e.g. Alex Riviera" class="w-full p-4 bg-slate-50 dark:bg-slate-800 border-none rounded-2xl focus:ring-2 focus:ring-secondary outline-none transition-all text-slate-800 dark:text-slate-100">
-                                </div>
-
-                                <div>
-                                    <label for="contact-email" class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-1 mb-1">Email Address</label>
-                                    <input id="contact-email" type="email" placeholder="Optional, only if you want to hear back from us" class="w-full p-4 bg-slate-50 dark:bg-slate-800 border-none rounded-2xl focus:ring-2 focus:ring-secondary outline-none transition-all text-slate-800 dark:text-slate-100">
-                                </div>
-
-                                <div>
-                                    <label for="contact-subject" class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest ml-1 mb-1">Subject</label>
-                                    <select id="contact-subject" required class="w-full p-4 bg-slate-50 dark:bg-slate-800 border-none rounded-2xl focus:ring-2 focus:ring-secondary outline-none transition-all text-slate-800 dark:text-slate-100">
-                                        <option value="Technical Issue">Technical Issue</option>
-                                        <option value="Question Feedback">Question Feedback</option>
-                                        <option value="Billing/Account">Billing/Account</option>
-                                        <option value="Feature Suggestion">Feature Suggestion</option>
-                                        <option value="Other">Other</option>
-                                    </select>
-                                </div>
-                                
-                                <div>
-                                    <div class="flex justify-between items-center ml-1 mb-1">
-                                        <label for="contact-message" class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest">Your Message</label>
-                                        <span id="char-counter" class="text-[10px] text-slate-400">0 / 500</span>
-                                    </div>
-                                    <textarea id="contact-message" required rows="5" maxlength="500" placeholder="How can we help you today?" class="w-full p-4 bg-slate-50 dark:bg-slate-800 border-none rounded-2xl focus:ring-2 focus:ring-secondary outline-none transition-all text-slate-800 dark:text-slate-100 resize-none"></textarea>
-                                </div>
-
-                                <button type="submit" id="btn-send-message" class="w-full py-4 bg-secondary text-white font-bold rounded-2xl shadow-lg shadow-pink-500/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2 group disabled:opacity-60 disabled:cursor-not-allowed">
-                                    <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" id="send-btn-icon">send</span>
-                                    <span id="send-btn-text">Send Message</span>
-                                </button>
-                            </form>
-
-                            <div class="mt-8 pt-6 border-t border-slate-50 dark:border-slate-800 text-center">
-                                <p class="text-slate-500 dark:text-slate-400 text-xs mb-2">Or email us directly at</p>
-                                <a href="mailto:admin@engg.tv" class="text-secondary font-bold hover:underline">admin@engg.tv</a>
-                                <p class="text-[10px] text-slate-400 dark:text-slate-500 mt-4 uppercase tracking-widest font-bold">© 2026 Engg.tv. All rights reserved.</p>
-                            </div>
-                        </div>
-
-                        <!-- Admin Inbox - messages sent TO this user by admin -->
-                        <div id="admin-inbox-container" class="mt-6 hidden">
-                            <div class="flex items-center justify-between mb-3 px-1">
-                                <h3 class="font-label-caps text-label-caps text-slate-400 uppercase tracking-widest flex items-center gap-1">
-                                    <span class="material-symbols-outlined text-sm text-secondary" style="font-variation-settings:'FILL' 1;">mark_unread_chat_alt</span>
-                                    Messages from Admin
-                                </h3>
-                                <span id="admin-inbox-count" class="text-[10px] font-black bg-secondary text-white px-2 py-0.5 rounded-full hidden">0 new</span>
-                            </div>
-                            <div id="admin-inbox-list" class="space-y-3"></div>
-                        </div>
-                    </div>
-                </section>
 
             <section id="announcements-view" class="page">
                 <div class="max-w-[1000px] mx-auto px-4">
@@ -2405,252 +1746,6 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
                 </div>
             </section>
 
-            <!-- Free 1-on-1 Mentoring Hub Page -->
-            <section id="mentoring-view" class="page">
-                <div class="mb-stack-lg mt-2 min-w-0 pb-20">
-                    <!-- Back Navigation Button -->
-                    <button onclick="navigateTo('dashboard')" class="inline-flex items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-secondary mb-4 transition-colors group cursor-pointer">
-                        <span class="material-symbols-outlined text-[18px] group-hover:-translate-x-1 transition-transform">arrow_back</span>
-                        <span class="uppercase tracking-widest">Back to Dashboard</span>
-                    </button>
-                    
-                    <!-- Mentor Banner Header -->
-                    <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden border border-[#FF006E]/30 mb-8 bg-gradient-to-r from-amber-500/5 via-transparent to-pink-500/5">
-                        <div class="absolute -top-24 -right-24 w-56 h-56 bg-amber-500/10 blur-[80px] pointer-events-none"></div>
-                        <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-                            <div class="flex items-start gap-4">
-                                <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-500 to-pink-500 flex items-center justify-center text-white shadow-lg shrink-0">
-                                    <span class="material-symbols-outlined text-3xl" style="font-variation-settings:'FILL' 1;">person_pin</span>
-                                </div>
-                                <div>
-                                    <div class="flex items-center gap-2 mb-1">
-                                        <span class="px-2.5 py-0.5 rounded-full bg-amber-500/10 dark:bg-amber-400/10 text-amber-600 dark:text-amber-400 text-[10px] font-black uppercase tracking-wider border border-[#FF006E]/20">
-                                            100% Free Program
-                                        </span>
-                                        <span class="text-xs font-bold text-green-600 dark:text-green-400 flex items-center gap-1">
-                                            <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Experienced FE Mentor
-                                        </span>
-                                    </div>
-                                    <h1 class="text-2xl sm:text-3xl font-display-lg font-bold text-slate-800 dark:text-white leading-tight">
-                                        Free FE Mentoring & Strategy
-                                    </h1>
-                                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
-                                        Personalized 1-on-1 Guidance on Career Value, Discipline Selection & Study Plans
-                                    </p>
-                                </div>
-                            </div>
-                            
-                            <button onclick="window.openMentoringCalendly()" class="w-full md:w-auto bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold py-3.5 px-6 rounded-2xl shadow-lg shadow-amber-500/25 active:scale-95 transition-all text-xs uppercase tracking-widest flex items-center justify-center gap-2 shrink-0 cursor-pointer">
-                                <span class="material-symbols-outlined text-[20px]">calendar_today</span> Schedule 30-Min Call
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- 3 Core Guidance Tracks -->
-                    <div class="space-y-4 mb-10">
-                        <div class="flex justify-between items-center px-1">
-                            <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest">Core Mentoring Tracks</h3>
-                            <span class="text-[10px] font-bold text-[#FF006E] uppercase tracking-widest">3 Topics Covered</span>
-                        </div>
-
-                        <!-- Track 1: Career Importance & PE Roadmap -->
-                        <div class="glass-card rounded-2xl p-5 border border-slate-200/60 dark:border-slate-800 transition-all">
-                            <div class="flex items-start gap-4">
-                                <div class="w-11 h-11 rounded-xl bg-amber-500/10 dark:bg-amber-400/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
-                                    <span class="material-symbols-outlined text-2xl">trending_up</span>
-                                </div>
-                                <div class="flex-1">
-                                    <div class="flex items-center gap-2 mb-1">
-                                        <h4 class="text-base font-bold text-slate-800 dark:text-white">1. Importance of FE Exam & Career Growth</h4>
-                                        <span class="text-[9px] font-black bg-amber-500/10 text-amber-600 dark:text-amber-400 px-2 py-0.5 rounded-full uppercase">Pillar 1</span>
-                                    </div>
-                                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
-                                        The Fundamentals of Engineering (FE) exam is your required prerequisite toward earning your <strong>Professional Engineer (PE) License</strong>. Passing the FE grants you the official <strong>Engineer-in-Training (EIT)</strong> title, instantly validating your technical competency for top consulting firms, EPC contractors, and government roles.
-                                    </p>
-                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-50/80 dark:bg-slate-900/60 p-3.5 rounded-xl border border-slate-200/50 dark:border-slate-800">
-                                        <div class="flex items-start gap-2">
-                                            <span class="material-symbols-outlined text-green-500 text-sm mt-0.5 shrink-0">verified</span>
-                                            <div><strong class="text-slate-800 dark:text-slate-200">Higher Earning Potential:</strong> Licensed engineers command a 15%–25% salary premium and qualify for project sign-off responsibilities.</div>
-                                        </div>
-                                        <div class="flex items-start gap-2">
-                                            <span class="material-symbols-outlined text-green-500 text-sm mt-0.5 shrink-0">verified</span>
-                                            <div><strong class="text-slate-800 dark:text-slate-200">Pass Rate Timing:</strong> First-time pass rates are highest while course concepts are fresh in memory.</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Track 2: Core Discipline vs. FE Other -->
-                        <div class="glass-card rounded-2xl p-5 border border-slate-200/60 dark:border-slate-800 transition-all">
-                            <div class="flex items-start gap-4">
-                                <div class="w-11 h-11 rounded-xl bg-pink-500/10 dark:bg-pink-400/20 text-pink-600 dark:text-pink-400 flex items-center justify-center shrink-0">
-                                    <span class="material-symbols-outlined text-2xl">alt_route</span>
-                                </div>
-                                <div class="flex-1">
-                                    <div class="flex items-center gap-2 mb-1">
-                                        <h4 class="text-base font-bold text-slate-800 dark:text-white">2. Selection of Discipline (Core vs. "FE Other")</h4>
-                                        <span class="text-[9px] font-black bg-pink-500/10 text-pink-600 dark:text-pink-400 px-2 py-0.5 rounded-full uppercase">Pillar 2</span>
-                                    </div>
-                                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
-                                        Many candidates debate whether to register for their major discipline (e.g. Mechanical, Civil, Chemical, Electrical) or take <strong>FE Other Disciplines</strong>. State Licensing Boards award the identical EIT credential regardless of the exam track chosen.
-                                    </p>
-                                    <div class="overflow-x-auto bg-slate-50/80 dark:bg-slate-900/60 p-3.5 rounded-xl border border-slate-200/50 dark:border-slate-800">
-                                        <table class="w-full text-left text-xs border-collapse">
-                                            <thead>
-                                                <tr class="border-b border-slate-200 dark:border-slate-700 text-slate-400 font-bold uppercase">
-                                                    <th class="py-2 pr-3">Factor</th>
-                                                    <th class="py-2 pr-3 text-secondary">Core Discipline</th>
-                                                    <th class="py-2 text-pink-500">FE Other Disciplines</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody class="text-slate-600 dark:text-slate-300 divide-y divide-slate-100 dark:divide-slate-800/60">
-                                                <tr>
-                                                    <td class="py-2 font-semibold text-slate-800 dark:text-slate-200">Ideal Candidate</td>
-                                                    <td class="py-2">Strong in specialty courses (HVAC, Structures, Circuits, Unit Ops)</td>
-                                                    <td class="py-2">Strong in foundational math, physics, chemistry, statics & dynamics</td>
-                                                </tr>
-                                                <tr>
-                                                    <td class="py-2 font-semibold text-slate-800 dark:text-slate-200">Question Breadth</td>
-                                                    <td class="py-2">14 branch-specific chapters</td>
-                                                    <td class="py-2">Fundamental cross-engineering syllabus</td>
-                                                </tr>
-                                                <tr>
-                                                    <td class="py-2 font-semibold text-slate-800 dark:text-slate-200">Mentor Tip</td>
-                                                    <td class="py-2">Choose if you work daily in branch design</td>
-                                                    <td class="py-2">Great if you graduated years ago or prefer math & physics</td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Track 3: Customized Study Strategies -->
-                        <div class="glass-card rounded-2xl p-5 border border-slate-200/60 dark:border-slate-800 transition-all">
-                            <div class="flex items-start gap-4">
-                                <div class="w-11 h-11 rounded-xl bg-cyan-500/10 dark:bg-cyan-400/20 text-cyan-600 dark:text-cyan-400 flex items-center justify-center shrink-0">
-                                    <span class="material-symbols-outlined text-2xl">psychology</span>
-                                </div>
-                                <div class="flex-1">
-                                    <div class="flex items-center gap-2 mb-1">
-                                        <h4 class="text-base font-bold text-slate-800 dark:text-white">3. Customized Study Strategies & Exam Technique</h4>
-                                        <span class="text-[9px] font-black bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 px-2 py-0.5 rounded-full uppercase">Pillar 3</span>
-                                    </div>
-                                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
-                                        The FE Exam is an endurance and reference handbook navigation test. Success comes down to structured problem repetitions and strict time discipline.
-                                    </p>
-                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-                                        <div class="bg-white/70 dark:bg-slate-900/70 p-3 rounded-xl border border-slate-200/60 dark:border-slate-800 text-center">
-                                            <span class="font-black text-secondary text-sm block mb-1">3 Min / Question</span>
-                                            <span class="text-[11px] text-slate-500 dark:text-slate-400">Flag tough questions immediately. Never spend &gt;3 mins on first pass.</span>
-                                        </div>
-                                        <div class="bg-white/70 dark:bg-slate-900/70 p-3 rounded-xl border border-slate-200/60 dark:border-slate-800 text-center">
-                                            <span class="font-black text-pink-500 text-sm block mb-1">Search Keyword Skill</span>
-                                            <span class="text-[11px] text-slate-500 dark:text-slate-400">Master the searchable NCEES PDF handbook without manually browsing.</span>
-                                        </div>
-                                        <div class="bg-white/70 dark:bg-slate-900/70 p-3 rounded-xl border border-slate-200/60 dark:border-slate-800 text-center">
-                                            <span class="font-black text-cyan-500 text-sm block mb-1">Simulate 110Q Full Exam</span>
-                                            <span class="text-[11px] text-slate-500 dark:text-slate-400">Take at least 2 full 5-hour timed mock exams in our simulator before testing.</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Two-Way Action Hub -->
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
-                        <!-- Quick Question Form -->
-                        <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800">
-                            <div class="flex items-center gap-2 mb-2">
-                                <span class="material-symbols-outlined text-secondary">forum</span>
-                                <h3 class="text-lg font-bold text-slate-800 dark:text-white">Ask Your Mentor a Quick Question</h3>
-                            </div>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 mb-6">
-                                Send a specific question directly to your mentor (<span class="font-semibold text-secondary">admin@engg.tv</span>). You'll receive a detailed email response.
-                            </p>
-
-                            <form id="mentor-question-form" class="space-y-4">
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                    <div>
-                                        <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Your Name</label>
-                                        <input type="text" id="mentor-q-name" required placeholder="Alex Riviera" class="w-full px-4 py-3 bg-white/70 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-secondary">
-                                    </div>
-                                    <div>
-                                        <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Your Email</label>
-                                        <input type="email" id="mentor-q-email" required placeholder="alex@example.com" class="w-full px-4 py-3 bg-white/70 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-secondary">
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Mentoring Topic</label>
-                                    <select id="mentor-q-category" class="w-full px-4 py-3 bg-white/70 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-secondary">
-                                        <option value="Career & PE Roadmap">1. Career Importance & PE Roadmap</option>
-                                        <option value="Discipline Selection (Core vs Other)">2. Discipline Selection (Core vs FE-Other)</option>
-                                        <option value="Customized Study Strategy">3. Customized Study Strategy & Timeline</option>
-                                        <option value="FE Practice Problem Clarification">4. FE Practice Problem Clarification</option>
-                                        <option value="General Mentoring Inquiry">5. General Question</option>
-                                    </select>
-                                </div>
-
-                                <div>
-                                    <div class="flex justify-between items-center mb-1.5">
-                                        <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-widest">Your Question</label>
-                                        <span id="mentor-q-char-count" class="text-[10px] font-bold text-slate-400">0 / 600</span>
-                                    </div>
-                                    <textarea id="mentor-q-message" rows="4" maxlength="600" required placeholder="Ask about syllabus difficulty, study timetable, core vs other comparison, or career advice..." class="w-full px-4 py-3 bg-white/70 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-secondary resize-none"></textarea>
-                                </div>
-
-                                <button type="submit" id="btn-submit-mentor-q" class="w-full bg-secondary hover:brightness-110 active:scale-[0.98] text-white font-bold py-3.5 px-6 rounded-xl transition-all shadow-md text-xs uppercase tracking-widest flex items-center justify-center gap-2 cursor-pointer">
-                                    <span class="material-symbols-outlined text-[18px]" id="mentor-send-icon">send</span>
-                                    <span id="mentor-send-text">Send Question to Mentor</span>
-                                </button>
-                            </form>
-                        </div>
-
-                        <!-- Schedule 30-Min Call Card -->
-                        <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 border border-[#FF006E]/30 flex flex-col justify-between relative overflow-hidden bg-gradient-to-b from-amber-500/5 via-transparent to-pink-500/5">
-                            <div class="relative z-10">
-                                <div class="w-14 h-14 rounded-2xl bg-amber-500/10 dark:bg-amber-400/20 text-[#FF006E] flex items-center justify-center mb-4 border border-[#FF006E]/20">
-                                    <span class="material-symbols-outlined text-3xl">video_camera_front</span>
-                                </div>
-                                <span class="text-[10px] font-black text-amber-600 dark:text-amber-400 uppercase tracking-widest block mb-1">Live 1-on-1 Strategy</span>
-                                <h3 class="text-xl font-bold font-display-lg text-slate-800 dark:text-white mb-2">
-                                    Book a Free 30-Minute Video Consultation
-                                </h3>
-                                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
-                                    Prefer to discuss your situation face-to-face? Pick a convenient time slot via our Calendly scheduler on <strong>www.ENGG.tv</strong>.
-                                </p>
-
-                                <div class="space-y-3 mb-6 text-xs text-slate-700 dark:text-slate-300">
-                                    <div class="flex items-center gap-2.5">
-                                        <span class="material-symbols-outlined text-[#FF006E] text-base shrink-0">check_circle</span>
-                                        <span>Direct 1-on-1 with Experienced FE Mentor</span>
-                                    </div>
-                                    <div class="flex items-center gap-2.5">
-                                        <span class="material-symbols-outlined text-[#FF006E] text-base shrink-0">check_circle</span>
-                                        <span>Diagnostic audit of your prep baseline</span>
-                                    </div>
-                                    <div class="flex items-center gap-2.5">
-                                        <span class="material-symbols-outlined text-[#FF006E] text-base shrink-0">check_circle</span>
-                                        <span>Zero cost, 100% free community initiative</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="relative z-10 pt-4 border-t border-slate-200/50 dark:border-slate-800">
-                                <button onclick="window.openMentoringCalendly()" class="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold py-4 px-6 rounded-2xl shadow-lg shadow-amber-500/25 active:scale-95 transition-all text-xs uppercase tracking-widest flex items-center justify-center gap-2 cursor-pointer">
-                                    <span class="material-symbols-outlined text-[20px]">event_available</span>
-                                    <span>Schedule on Calendly</span>
-                                </button>
-                                <p class="text-center text-[10px] text-slate-400 mt-2">Available via ENGG.tv Meeting Portal</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
         </div>
     </main>
 
@@ -2664,17 +1759,17 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
         <span class="material-symbols-outlined text-2xl" data-icon="assignment">assignment</span>
         <span class="text-[10px] font-bold uppercase tracking-widest">Evaluate</span>
     </li>
-    <li data-page="feedback" class="flex flex-col items-center gap-1 cursor-pointer transition-all list-none group" title="Performance Feedback & AI Diagnostic Center">
-        <span class="material-symbols-outlined text-2xl" data-icon="insights">insights</span>
-        <span class="text-[10px] font-bold uppercase tracking-widest">Feedback</span>
+    <li data-page="tv" class="flex flex-col items-center gap-1 cursor-pointer transition-all list-none group" title="ENGG.tv Rapid Flashcards & Clips">
+        <span class="material-symbols-outlined text-2xl" data-icon="movie">movie</span>
+        <span class="text-[10px] font-bold uppercase tracking-widest">Clips</span>
     </li>
-    <li data-page="tv" class="flex flex-col items-center gap-1 cursor-pointer transition-all list-none group" title="ENGG.tv Rapid Flashcards & Video Studio">
+    <li id="bottom-nav-courses" data-page="courses" class="flex flex-col items-center gap-1 cursor-pointer transition-all list-none group hidden" title="ENGG.tv Video Courses">
         <span class="material-symbols-outlined text-2xl" data-icon="live_tv">live_tv</span>
         <span class="text-[10px] font-bold uppercase tracking-widest">TV</span>
     </li>
-    <li id="bottom-nav-courses" data-page="courses" class="flex flex-col items-center gap-1 cursor-pointer transition-all list-none group hidden" title="FE Mechanical Video Courses">
-        <span class="material-symbols-outlined text-2xl" data-icon="play_lesson">play_lesson</span>
-        <span class="text-[10px] font-bold uppercase tracking-widest">Courses</span>
+    <li data-page="feedback" class="flex flex-col items-center gap-1 cursor-pointer transition-all list-none group" title="Performance Feedback">
+        <span class="material-symbols-outlined text-2xl" data-icon="insights">insights</span>
+        <span class="text-[10px] font-bold uppercase tracking-widest">Feedback</span>
     </li>
     <li data-page="dashboard" class="flex flex-col items-center gap-1 cursor-pointer transition-all list-none group" title="Account Settings & Learning Cockpit">
         <span class="material-symbols-outlined text-2xl" data-icon="settings">settings</span>
@@ -2691,7 +1786,7 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
     <script src="js/questions-loader.js?v=4"></script>
     <script src="js/ingest-solved-problems.js?v=1"></script>
     <script src="js/notes-loader.js?v=2"></script>
-    <script src="advanced_questions.js?v=3" defer></script>
+
     <script src="exam_questions.js?v=3" defer></script>
     <script>
         // High-performance background idle loader for solved problems
@@ -2724,8 +1819,8 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
     <script src="js/global-search.js"></script>
     <script src="js/onboarding.js"></script>
     <script src="js/achievements.js"></script>
-    <script src="js/weakness-srs.js"></script>
-    <script src="js/daily-quests.js?v=2"></script>
+
+
 
 <div id="avatar-picker-modal" class="fixed inset-0 z-[10002] hidden flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-md">
   <div id="avatar-picker-sheet" class="glass-card w-full max-w-xl rounded-[40px] p-8 overflow-hidden shadow-2xl border border-white/20">
@@ -2969,27 +2064,6 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
         </div>
     </div>
 
-    <!-- ===== EXAM DATE SETTER MODAL ===== -->
-    <div id="exam-date-modal" class="fixed inset-0 z-[10003] hidden flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-md">
-        <div class="glass-card w-full max-w-sm rounded-[40px] overflow-hidden shadow-2xl border border-white/20 p-8">
-            <div class="flex items-center gap-4 mb-6">
-                <div class="w-12 h-12 rounded-2xl bg-secondary/10 flex items-center justify-center">
-                    <span class="material-symbols-outlined text-secondary text-2xl" style="font-variation-settings:'FILL' 1;">event_upcoming</span>
-                </div>
-                <div>
-                    <h3 class="font-display-lg text-xl text-on-surface dark:text-white">Set Exam Date</h3>
-                    <p class="text-xs text-outline dark:text-slate-400">Your countdown clock will appear on the dashboard</p>
-                </div>
-            </div>
-            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Your FE Exam Date</label>
-            <input id="exam-date-input" type="date" class="w-full p-4 bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-2xl focus:ring-2 focus:ring-secondary outline-none transition-all font-bold text-slate-800 dark:text-slate-100 mb-6">
-            <div class="flex gap-3">
-                <button onclick="document.getElementById('exam-date-modal').classList.add('hidden')" class="flex-1 py-3 rounded-2xl font-bold bg-slate-100 dark:bg-slate-800 text-outline hover:bg-slate-200 transition-all text-sm">Cancel</button>
-                <button id="btn-save-exam-date" class="flex-1 py-3 rounded-2xl font-bold bg-secondary text-white shadow-lg shadow-pink-500/20 active:scale-[0.98] transition-all text-sm">Save Date</button>
-            </div>
-            <button id="btn-clear-exam-date" class="w-full mt-3 text-xs text-slate-400 hover:text-red-400 transition-colors font-medium">Clear exam date</button>
-        </div>
-    </div>
 
     <!-- Logout Confirmation Modal -->
     <div id="logout-confirm-modal" class="fixed inset-0 z-[10002] hidden flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-md">
@@ -3084,89 +2158,7 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
         </button>
     </div>
 
-    <!-- MENTORING MODALS -->
-    <!-- 1. Mentoring Calendly Booking Modal -->
-    <div id="mentoring-calendly-modal" class="fixed inset-0 z-[10010] hidden flex items-center justify-center bg-slate-900/80 backdrop-blur-md p-4">
-        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 text-center relative overflow-hidden">
-            <div class="absolute -top-20 -right-20 w-48 h-48 bg-amber-500/10 blur-3xl pointer-events-none"></div>
-            
-            <div class="w-16 h-16 rounded-2xl bg-amber-500/10 dark:bg-amber-400/20 text-[#FF006E] flex items-center justify-center mx-auto mb-4 border border-[#FF006E]/20">
-                <span class="material-symbols-outlined text-3xl">video_camera_front</span>
-            </div>
-            
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 text-[10px] font-black uppercase tracking-wider mb-2">
-                100% Free 1-on-1 Session
-            </div>
-            
-            <h3 class="text-xl sm:text-2xl font-bold font-display-lg text-slate-800 dark:text-white mb-2">
-                Schedule 30-Minute Mentoring
-            </h3>
-            
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">
-                Connect directly with an <strong>Experienced FE Mentor</strong> to review your exam discipline choice, career roadmap, and customized study strategy.
-            </p>
-            
-            <div class="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200/60 dark:border-slate-700/60 text-left text-xs text-slate-600 dark:text-slate-300 space-y-2 mb-6">
-                <div class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-green-500 text-sm shrink-0">check_circle</span>
-                    <span>30 Minutes dedicated video call via Google Meet / Zoom</span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-green-500 text-sm shrink-0">check_circle</span>
-                    <span>Book directly on the Calendly schedule on www.ENGG.tv</span>
-                </div>
-            </div>
 
-            <div class="flex flex-col gap-3">
-                <button onclick="window.proceedToCalendlyBooking()" class="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold py-4 px-6 rounded-2xl shadow-lg shadow-amber-500/25 active:scale-95 transition-all text-xs uppercase tracking-widest flex items-center justify-center gap-2 cursor-pointer">
-                    <span class="material-symbols-outlined text-[18px]">open_in_new</span>
-                    <span>Open ENGG.tv Meeting Scheduler</span>
-                </button>
-                <button onclick="window.closeMentoringCalendly()" class="w-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold py-3 px-6 rounded-2xl transition-all text-xs uppercase tracking-widest cursor-pointer">
-                    Close
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- 2. Mentoring Question Success & Calendly Prompt Modal -->
-    <div id="mentoring-question-success-modal" class="fixed inset-0 z-[10010] hidden flex items-center justify-center bg-slate-900/80 backdrop-blur-md p-4">
-        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 text-center relative overflow-hidden">
-            <div class="w-16 h-16 rounded-full bg-green-500/10 text-green-500 flex items-center justify-center mx-auto mb-4 border border-green-500/20">
-                <span class="material-symbols-outlined text-3xl">mark_email_read</span>
-            </div>
-            
-            <h3 class="text-xl sm:text-2xl font-bold font-display-lg text-slate-800 dark:text-white mb-2">
-                Question Sent to Mentor! ✉️
-            </h3>
-            
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">
-                Your question has been dispatched to <strong class="text-secondary">admin@engg.tv</strong>. Your mentor will reply to your email as soon as possible.
-            </p>
-
-            <div class="bg-amber-500/10 dark:bg-amber-400/10 border border-[#FF006E]/30 p-5 rounded-2xl text-left mb-6">
-                <div class="flex items-center gap-2 mb-1.5">
-                    <span class="material-symbols-outlined text-[#FF006E] text-lg">calendar_month</span>
-                    <span class="text-xs font-bold text-amber-800 dark:text-amber-300 uppercase tracking-wider">Need Faster or Deeper Guidance?</span>
-                </div>
-                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                    Would you like to schedule a free <strong>30-minute 1-on-1 strategy meeting</strong> on Calendly right now?
-                </p>
-            </div>
-
-            <div class="flex flex-col gap-3">
-                <button onclick="window.openMentoringCalendlyFromSuccess()" class="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold py-4 px-6 rounded-2xl shadow-lg shadow-amber-500/25 active:scale-95 transition-all text-xs uppercase tracking-widest flex items-center justify-center gap-2 cursor-pointer">
-                    <span class="material-symbols-outlined text-[18px]">video_camera_front</span>
-                    <span>Schedule 30-Min Meeting on Calendly</span>
-                </button>
-                <button onclick="window.closeMentoringSuccessModal()" class="w-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold py-3 px-6 rounded-2xl transition-all text-xs uppercase tracking-widest cursor-pointer">
-                    Done & Return to Dashboard
-                </button>
-            </div>
-        </div>
-    </div>
-
-    
     <!-- ===== SIMPLISTIC STUDY MODE MODAL (ZEN FOCUS) ===== -->
     <div id="simplistic-study-modal" class="fixed inset-0 z-[10010] hidden flex items-center justify-center p-3 sm:p-6 bg-slate-950/80 backdrop-blur-xl transition-opacity duration-300 opacity-0">
         <div id="zen-modal-card" class="w-full max-w-3xl max-h-[92vh] flex flex-col bg-slate-900/95 dark:bg-[#0B0F19]/95 text-slate-100 rounded-3xl border border-indigo-500/30 shadow-[0_25px_70px_rgba(0,0,0,0.85)] overflow-hidden transition-all duration-300 transform scale-95 opacity-0">
@@ -3633,7 +2625,7 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
 
     <script src="js/fe-simulator.js?v=5"></script>
     <script src="js/tv-hub.js?v=7"></script>
-    <script src="js/ai-evaluator.js?v=2"></script>
+
 </body>
 
 </html>
