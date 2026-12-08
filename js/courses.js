@@ -646,24 +646,31 @@
                     const isPlaying = video.id === state.selectedVideoId;
                     const isWatched = !!state.watchedMap[video.id];
                     const isInstructor = isInstructorVideo(video);
-                    const tileColor = LECTURE_TILE_COLORS[(chIdx + vIdx) % LECTURE_TILE_COLORS.length];
+                    const tileColor = isInstructor
+                        ? 'bg-gradient-to-br from-amber-500 to-orange-600 text-white ring-2 ring-amber-400/50'
+                        : LECTURE_TILE_COLORS[(chIdx + vIdx) % LECTURE_TILE_COLORS.length];
+                    const tileIcon = isPlaying ? 'equalizer' : (isInstructor ? 'school' : 'smart_display');
                     const cardClasses = isPlaying
-                        ? `bg-primary/5 dark:bg-primary/15 border-primary shadow-sm${isInstructor ? ' border-l-4 border-l-amber-500' : ''}`
+                        ? `bg-primary/5 dark:bg-primary/15 border-primary shadow-sm${isInstructor ? ' border-l-4 border-l-amber-500 ring-1 ring-amber-400/70 shadow-[0_0_16px_rgba(245,158,11,0.18)]' : ''}`
                         : isInstructor
-                            ? 'bg-amber-50/75 dark:bg-amber-950/25 border-amber-200/80 dark:border-amber-800/50 border-l-4 border-l-amber-500 hover:border-amber-400/70 hover:bg-amber-50 dark:hover:bg-amber-950/40'
+                            ? 'bg-amber-50/75 dark:bg-amber-950/25 border-amber-300/90 dark:border-amber-700/70 border-l-4 border-l-amber-500 ring-1 ring-amber-400/70 shadow-[0_0_16px_rgba(245,158,11,0.18)] hover:border-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/40'
                             : 'bg-white dark:bg-slate-900/70 border-slate-200/80 dark:border-slate-800 hover:border-primary/40 hover:bg-slate-50/80 dark:hover:bg-slate-800/70';
 
                     const instructorPill = isInstructor
                         ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-[10px] font-bold leading-none shrink-0"><span class="material-symbols-outlined text-[12px]" style="font-variation-settings:'FILL' 1;">person</span>Instructor</span>`
                         : '';
 
+                    const thumbContent = isInstructor
+                        ? `<img src="assets/avatars/instructor.jpg" alt="Instructor" class="w-full h-full object-cover object-center">${isPlaying ? '<span class="absolute inset-0 bg-black/45 flex items-center justify-center text-white"><span class="material-symbols-outlined text-2xl">equalizer</span></span>' : ''}`
+                        : `<span class="material-symbols-outlined text-2xl">${tileIcon}</span>`;
+
                     return `
                         <div data-video-id="${video.id}"
                             class="course-lecture-item flex items-center gap-3.5 p-2.5 sm:p-3 rounded-2xl border transition-all cursor-pointer ${cardClasses}">
                             <!-- Left Colored Thumbnail Block -->
-                            <div class="w-16 h-12 sm:w-20 sm:h-14 rounded-xl ${tileColor} flex items-center justify-center shrink-0 shadow-sm relative">
-                                <span class="material-symbols-outlined text-2xl">${isPlaying ? 'equalizer' : 'smart_display'}</span>
-                                ${isWatched ? `<span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow"><span class="material-symbols-outlined text-[11px]">check</span></span>` : ''}
+                            <div class="w-16 h-12 sm:w-20 sm:h-14 rounded-xl ${tileColor} flex items-center justify-center shrink-0 shadow-sm relative overflow-hidden">
+                                ${thumbContent}
+                                ${isWatched ? `<span class="absolute top-1 right-1 w-4 h-4 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow"><span class="material-symbols-outlined text-[11px]">check</span></span>` : ''}
                             </div>
 
                             <!-- Middle Title & Chapter -->
