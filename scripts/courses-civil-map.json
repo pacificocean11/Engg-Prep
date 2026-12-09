@@ -1,0 +1,50 @@
+[
+  {
+    "number": 1,
+    "cleanTitle": "Mathematics",
+    "sourceFolder": "1. Math"
+  },
+  {
+    "number": 2,
+    "cleanTitle": "Probability and Statistics",
+    "sourceFolder": "2. Probability and Statistics"
+  },
+  {
+    "number": 3,
+    "cleanTitle": "Ethics and Professional Practice",
+    "sourceFolder": "3. Ethics and Professional Practice"
+  },
+  {
+    "number": 4,
+    "cleanTitle": "Engineering Economics",
+    "sourceFolder": "4. Engineering Economics"
+  },
+  {
+    "number": 5,
+    "cleanTitle": "Statics",
+    "sourceFolder": "6. Statics"
+  },
+  {
+    "number": 6,
+    "cleanTitle": "Dynamics, Kinematics and Vibrations",
+    "sourceFolder": "7. Dynamics, Kinematics and Vibrations"
+  },
+  {
+    "number": 7,
+    "cleanTitle": "Mechanics of Materials",
+    "sourceFolder": "8. Mechanics of Materials"
+  },
+  {
+    "number": 8,
+    "cleanTitle": "Fluid Mechanics",
+    "sourceFolder": "10. Fluid Mechanics"
+  },
+  {
+    "number": 9,
+    "cleanTitle": "Surveying"
+  },
+  {
+    "number": 10,
+    "cleanTitle": "Construction Engineering"
+  }
+]
