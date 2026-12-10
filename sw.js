@@ -1,4 +1,4 @@
-const CACHE_NAME = 'engg-prep-cache-v326';
+const CACHE_NAME = 'engg-prep-cache-v327';
 const APP_SHELL = [
   './',
   './index.html',
@@ -11,7 +11,6 @@ const APP_SHELL = [
   './questions_common.js',
   './js/questions-loader.js',
   './app.js',
-  './js/fe-theorems-data.js',
   './js/tv-hub.js',
   './js/particles.js',
   './js/scratchpad.js',

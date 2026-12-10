@@ -1789,9 +1789,11 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
 
     <script src="exam_questions.js?v=3" defer></script>
     <script>
-        // High-performance background idle loader for solved problems
-        window.loadSolvedProblemsData = function() {
-            if (window.__spLoaded || window.__spLoading) return;
+        // On-demand lazy loaders for large static datasets (keeps initial boot fast)
+        window.loadSolvedProblemsData = function(cb) {
+            if (window.__spLoaded) { if (typeof cb === 'function') cb(); return; }
+            if (cb) (window.__spCbs = window.__spCbs || []).push(cb);
+            if (window.__spLoading) return;
             window.__spLoading = true;
             const s = document.createElement('script');
             s.src = 'js/solved-problems-data.js?v=4';
@@ -1802,20 +1804,44 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
                 if (typeof window.ingestSolvedProblems === 'function') {
                     window.ingestSolvedProblems();
                 }
+                (window.__spCbs || []).splice(0).forEach(fn => { try { fn(); } catch(e) {} });
             };
             document.head.appendChild(s);
         };
-        if ('requestIdleCallback' in window) {
-            requestIdleCallback(() => setTimeout(window.loadSolvedProblemsData, 600), { timeout: 2500 });
-        } else {
-            setTimeout(window.loadSolvedProblemsData, 1000);
-        }
+
+        window.ensureCoursesDataLoaded = function(cb) {
+            if (window.LONG_VIDEOS_COURSES) { if (typeof cb === 'function') cb(); return; }
+            if (cb) (window.__coursesCbs = window.__coursesCbs || []).push(cb);
+            if (window.__coursesLoading) return;
+            window.__coursesLoading = true;
+            const s = document.createElement('script');
+            s.src = 'js/courses-data.js?v=12';
+            s.async = true;
+            s.onload = () => {
+                delete window.__coursesLoading;
+                (window.__coursesCbs || []).splice(0).forEach(fn => { try { fn(); } catch(e) {} });
+            };
+            document.head.appendChild(s);
+        };
+
+        window.ensureTheoremsDataLoaded = function(cb) {
+            if (window.THEOREMS_BY_DISCIPLINE) { if (typeof cb === 'function') cb(); return; }
+            if (cb) (window.__theoremsCbs = window.__theoremsCbs || []).push(cb);
+            if (window.__theoremsLoading) return;
+            window.__theoremsLoading = true;
+            const s = document.createElement('script');
+            s.src = 'js/fe-theorems-data.js?v=6';
+            s.async = true;
+            s.onload = () => {
+                delete window.__theoremsLoading;
+                (window.__theoremsCbs || []).splice(0).forEach(fn => { try { fn(); } catch(e) {} });
+            };
+            document.head.appendChild(s);
+        };
     </script>
     <script src="js/particles.js" defer></script>
-    <script src="js/fe-theorems-data.js?v=6" defer></script>
-    <script src="js/courses-data.js?v=12" defer></script>
-    <script src="js/courses.js?v=1" defer></script>
-    <script src="app.js?v=179" defer></script>
+    <script src="js/courses.js?v=2" defer></script>
+    <script src="app.js?v=180" defer></script>
     <script src="js/global-search.js" defer></script>
     <script src="js/onboarding.js" defer></script>
     <script src="js/achievements.js" defer></script>
