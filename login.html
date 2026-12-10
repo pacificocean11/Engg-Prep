@@ -1060,10 +1060,7 @@
                 window.location.href = 'index.html';
             };
 
-            const isGitHubPages = typeof window !== 'undefined' && window.location.hostname.endsWith('github.io');
-            const introSrc = isGitHubPages
-                ? 'https://raw.githubusercontent.com/pacificocean11/Engg-Prep/main/engg%20tv%20intro%20animation.mp4'
-                : 'engg%20tv%20intro%20animation.mp4';
+            const introSrc = 'engg%20tv%20intro%20animation.mp4';
 
             splash.className = 'fixed inset-0 z-[999999] w-screen h-screen bg-white flex items-center justify-center p-0 m-0 overflow-hidden cursor-pointer select-none';
             splash.style.position = 'fixed';
@@ -1426,7 +1423,7 @@
         function resolveHeroClipUrl(url) {
             if (!url) return '';
             if (typeof window !== 'undefined' && window.location.hostname.endsWith('github.io') && !/^https?:\/\//i.test(url)) {
-                return 'https://raw.githubusercontent.com/pacificocean11/Engg-Prep/main/' + url.replace(/^\/+/, '');
+                return 'https://cdn.jsdelivr.net/gh/pacificocean11/Engg-Prep@main/' + url.replace(/^\/+/, '');
             }
             return url;
         }
@@ -1570,26 +1567,19 @@
 
             videoEl.preload = 'auto';
             videoEl.load();
-            const startPlay = () => {
-                const playPromise = videoEl.play();
-                if (playPromise !== undefined) {
-                    playPromise.then(() => {
+            const playPromise = videoEl.play();
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    window.updateHeroPlayUi(false);
+                }).catch((err) => {
+                    console.warn('Autoplay prevented or interrupted, retrying muted:', err);
+                    videoEl.muted = true;
+                    videoEl.play().then(() => {
                         window.updateHeroPlayUi(false);
-                    }).catch((err) => {
-                        console.warn('Autoplay prevented or interrupted, retrying muted:', err);
-                        videoEl.muted = true;
-                        videoEl.play().then(() => {
-                            window.updateHeroPlayUi(false);
-                        }).catch(() => {
-                            window.updateHeroPlayUi(true);
-                        });
+                    }).catch(() => {
+                        window.updateHeroPlayUi(true);
                     });
-                }
-            };
-            if (videoEl.readyState >= 3) {
-                startPlay();
-            } else {
-                videoEl.addEventListener('canplay', startPlay, { once: true });
+                });
             }
 
             if (titleEl) titleEl.innerText = current.title;
