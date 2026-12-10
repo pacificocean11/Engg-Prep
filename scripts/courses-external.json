@@ -177,11 +177,19 @@
   },
   {
     "subjectName": "Surveying",
-    "chapterName": "Area and Volume Computations",
+    "chapterName": "9B. Area computations",
     "title": "Area and Volume Computations",
     "type": "youtube",
     "videoId": "ksFzdjZFT94",
     "src": "https://youtu.be/ksFzdjZFT94"
+  },
+  {
+    "subjectName": "Surveying",
+    "chapterName": "9D. Coordinate systems (e.g., state plane, latitude/longitude)",
+    "title": "Coordinate Systems",
+    "fileName": "Coordinate Systems.mp4",
+    "type": "local",
+    "src": "Long%20Videos/Civil/9.%20Surveying/Coordinate%20Systems/Coordinate%20Systems.mp4"
   },
   {
     "subjectName": "Construction Engineering",
@@ -198,5 +206,30 @@
     "type": "youtube",
     "videoId": "alHq5YHRZcg",
     "src": "https://youtu.be/alHq5YHRZcg"
+  },
+  {
+    "subjectName": "9. Material Properties and Processing",
+    "chapterName": "9B. Stress-Strain Diagrams",
+    "title": "Stress and Strain",
+    "type": "youtube",
+    "videoId": "cSx-_YUJitM",
+    "src": "https://youtu.be/cSx-_YUJitM"
+  },
+  {
+    "subjectName": "7. Dynamics, Kinematics and Vibrations",
+    "chapterName": "7C. Newtons Second Law for Particles",
+    "title": "Kinetics of Particles",
+    "type": "youtube",
+    "videoId": "8DS16HKLJrQ",
+    "src": "https://youtu.be/8DS16HKLJrQ"
+  },
+  {
+    "subjectName": "Chemistry",
+    "chapterName": "Chemistry",
+    "title": "Chemistry",
+    "type": "youtube",
+    "videoId": "nWgyuNYKFV4",
+    "src": "https://youtu.be/nWgyuNYKFV4",
+    "avatar": "assets/avatars/chemistry_instructor.jpg"
   }
 ]
