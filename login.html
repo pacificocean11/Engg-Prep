@@ -1047,24 +1047,6 @@
         }
 
         function showSketchLoginSplash(userData) {
-            const rawDiscipline = (userData && userData.discipline && userData.discipline !== 'undefined') ? userData.discipline : (localStorage.getItem('enggtv_discipline') || 'Mechanical');
-            const discipline = normalizeDiscipline(rawDiscipline);
-
-            const matching = SKETCHES_DATA.filter(s => s.disciplines.includes(discipline));
-            const pool = matching.length > 0 ? matching : SKETCHES_DATA;
-            const sketch = pool[Math.floor(Math.random() * pool.length)];
-
-            try {
-                localStorage.setItem('enggtv_session_sketch', JSON.stringify({
-                    title: sketch.title,
-                    file: sketch.file,
-                    topic: sketch.topic,
-                    formula: sketch.formula,
-                    discipline: discipline,
-                    timestamp: Date.now()
-                }));
-            } catch(e) {}
-
             let splash = document.getElementById('login-sketch-splash');
             if (!splash) {
                 splash = document.createElement('div');
@@ -1079,6 +1061,11 @@
                 window.location.href = 'index.html';
             };
 
+            const isGitHubPages = typeof window !== 'undefined' && window.location.hostname.endsWith('github.io');
+            const introSrc = isGitHubPages
+                ? 'https://raw.githubusercontent.com/pacificocean11/Engg-Prep/main/engg%20tv%20intro%20animation.mp4'
+                : 'engg%20tv%20intro%20animation.mp4';
+
             splash.className = 'fixed inset-0 z-[999999] w-screen h-screen bg-white flex items-center justify-center p-0 m-0 overflow-hidden cursor-pointer select-none';
             splash.style.position = 'fixed';
             splash.style.top = '0';
@@ -1089,31 +1076,31 @@
             splash.style.backgroundColor = '#ffffff';
             splash.onclick = window.enterStudyHub;
             splash.innerHTML = `
-                <img src="Sketches/${encodeURI(sketch.file)}" 
-                     alt="${sketch.title}" 
-                     class="w-full h-full max-w-full max-h-full object-contain block m-auto p-0 pointer-events-none select-none"
-                     onerror="this.onerror=null; this.src='www/Sketches/${encodeURI(sketch.file)}';">
-                
-                <div id="splash-engg-logo" 
-                     class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-none opacity-0 scale-50"
-                     style="transition: all 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);">
-                    <img src="engg_tv_logo.png" 
-                         alt="ENGG.tv" 
-                         class="h-16 sm:h-24 md:h-32 w-auto object-contain filter drop-shadow-[0_0_25px_rgba(255,255,255,0.95)] drop-shadow-[0_15px_30px_rgba(0,0,0,0.25)]"
+                <video id="splash-intro-video"
+                       src="${introSrc}"
+                       autoplay
+                       muted
+                       playsinline
+                       preload="auto"
+                       class="w-full h-full max-w-full max-h-full object-contain block m-auto p-0 pointer-events-none select-none"></video>
+
+                <div id="splash-engg-logo"
+                     class="fixed top-5 right-6 z-20 pointer-events-none opacity-90">
+                    <img src="engg_tv_logo.png"
+                         alt="ENGG.tv"
+                         class="h-10 sm:h-12 w-auto object-contain drop-shadow-md"
                          onerror="this.onerror=null; this.src='www/engg_tv_logo.png';">
                 </div>
             `;
 
-            // Animate ENGG.tv logo entry for the last 2 seconds
-            setTimeout(() => {
-                const logo = document.getElementById('splash-engg-logo');
-                if (logo) {
-                    logo.classList.remove('opacity-0', 'scale-50');
-                    logo.classList.add('opacity-100', 'scale-100');
-                }
-            }, 2200);
+            const vid = document.getElementById('splash-intro-video');
+            if (vid) {
+                vid.onended = window.enterStudyHub;
+                vid.onerror = () => setTimeout(window.enterStudyHub, 1500);
+                vid.play().catch(() => {});
+            }
 
-            setTimeout(window.enterStudyHub, 4200);
+            setTimeout(window.enterStudyHub, 5300);
         }
 
 
@@ -1185,115 +1172,327 @@
         // WITH INTERACTIVE STATIC THUMBNAIL PREVIEWS
         // =========================================================================
         const HERO_VIDEOS = [
-            { subject: "Fluid Mechanics", title: "Orifice", url: "assets/videos/Orifice.mp4", thumb: "assets/thumbnails/Orifice.jpg" },
-            { subject: "Fluid Mechanics", title: "Orifice", url: "assets/videos/Orifice.mp4", thumb: "assets/thumbnails/Orifice.jpg" },
-            { subject: "Fluid Mechanics", title: "Pitot Tube", url: "assets/videos/Pitot_Tube.mp4", thumb: "assets/thumbnails/Pitot_Tube.jpg" },
-            { subject: "Fluid Mechanics", title: "Venturi Meter", url: "assets/videos/Venturi_Meter.mp4", thumb: "assets/thumbnails/Venturi_Meter.jpg" },
-            { subject: "Fluid Mechanics", title: "Specific Gravity", url: "assets/videos/Specific_Gravity.mp4", thumb: "assets/thumbnails/Specific_Gravity.jpg" },
-            { subject: "Thermodynamics", title: "Le Chateliers Principle", url: "assets/videos/Le_Chateliers_Principle_and_Standard_Free_Energy.mp4", thumb: "assets/thumbnails/Le_Chateliers_Principle_and_Standard_Free_Energy.jpg" },
-            { subject: "Thermodynamics", title: "Mayer's Formula for Specific Heats (cp - cv = R)", url: "assets/videos/Meyers_formula_for_specific_heats.mp4", thumb: "assets/thumbnails/Meyers_formula_for_specific_heats.jpg" },
-            { subject: "Thermodynamics", title: "Cyclic Process", url: "assets/videos/Cyclic_Process.mp4", thumb: "assets/thumbnails/Cyclic_Process.jpg" },
-            { subject: "Thermodynamics", title: "First Law of Thermodynamics", url: "assets/videos/First_Law_of_Thermodynamics.mp4", thumb: "assets/thumbnails/First_Law_of_Thermodynamics.jpg" },
-            { subject: "Thermodynamics", title: "Carnot Cycle", url: "assets/videos/Carnot_Cycle.mp4", thumb: "assets/thumbnails/Carnot_Cycle.jpg" },
-            { subject: "Heat Transfer", title: "Heat Transfer Through Composite Plane Wall", url: "assets/videos/Heat_transfer_through_Composite_Plane_Wall.mp4", thumb: "assets/thumbnails/Heat_transfer_through_Composite_Plane_Wall.jpg" },
-            { subject: "Heat Transfer", title: "Conduction through a Cylindrical Wall", url: "assets/videos/Conduction_Through_a_Cylindrical_Wall.mp4", thumb: "assets/thumbnails/Conduction_Through_a_Cylindrical_Wall.jpg" },
-            { subject: "Heat Transfer", title: "Heat Transfer Through Fins (Extended Surfaces)", url: "assets/videos/Heat_transfer_through_Fins.mp4", thumb: "assets/thumbnails/Heat_transfer_through_Fins.jpg" },
-            { subject: "Heat Transfer", title: "Biot Number for Transient Conduction", url: "assets/videos/Biot_Number_for_Transient_Conduction.mp4", thumb: "assets/thumbnails/Biot_Number_for_Transient_Conduction.jpg" },
-            { subject: "Heat Transfer", title: "Thermal Resistance of an Object", url: "assets/videos/Thermal_Resistance_of_an_Object.mp4", thumb: "assets/thumbnails/Thermal_Resistance_of_an_Object.jpg" },
-            { subject: "Statics", title: "First Angle vs. Third Angle Orthographic Projection", url: "assets/videos/First_Angle_vs_Third_Angle_Projection.mp4", thumb: "assets/thumbnails/First_Angle_vs_Third_Angle_Projection.jpg" },
-            { subject: "Statics", title: "Belt Friction", url: "assets/videos/Flat_Belt_Friction_Equation_Capstan_Formula.mp4", thumb: "assets/thumbnails/Flat_Belt_Friction_Equation_Capstan_Formula.jpg" },
-            { subject: "Statics", title: "Centroid of Composite Planar Areas", url: "assets/videos/Centroid_of_Composite_Planar_Areas.mp4", thumb: "assets/thumbnails/Centroid_of_Composite_Planar_Areas.jpg" },
-            { subject: "Statics", title: "Concurrent Forces", url: "assets/videos/Lami's Theorem for Concurrent Forces.mp4", thumb: "assets/thumbnails/Lami's Theorem for Concurrent Forces.jpg" },
-            { subject: "Statics", title: "Two-Force and Three-Force Members", url: "assets/videos/2 to 1 Stress Distribution Method for Deep Loads.mp4", thumb: "assets/thumbnails/2 to 1 Stress Distribution Method for Deep Loads.jpg" },
-            { subject: "Dynamics & Vibrations", title: "Elastic vs. Inelastic Collisions", url: "assets/videos/Elastic_vs_inelastic_collision.mp4", thumb: "assets/thumbnails/Elastic_vs_inelastic_collision.jpg" },
-            { subject: "Dynamics & Vibrations", title: "Principle of Angular Impulse and Momentum", url: "assets/videos/Angular_Impulse_and_Momentum_Principle.mp4", thumb: "assets/thumbnails/Angular_Impulse_and_Momentum_Principle.jpg" },
-            { subject: "Dynamics & Vibrations", title: "Constant Acceleration Motion", url: "assets/videos/Constant_Acceleration_Motion.mp4", thumb: "assets/thumbnails/Constant_Acceleration_Motion.jpg" },
-            { subject: "Dynamics & Vibrations", title: "Instantaneous Velocity and Acceleration", url: "assets/videos/Instantaneous_Velocity_and_Acceleration.mp4", thumb: "assets/thumbnails/Instantaneous_Velocity_and_Acceleration.jpg" },
-            { subject: "Dynamics & Vibrations", title: "Projectile Motion", url: "assets/videos/Projectile_Motion.mp4", thumb: "assets/thumbnails/Projectile_Motion.jpg" },
-            { subject: "Mechanics of Materials", title: "Generalized Hooke’s Law", url: "assets/videos/Generalized_Hookes_Law_3D_Elastic_Stress_Strain.mp4", thumb: "assets/thumbnails/Generalized_Hookes_Law_3D_Elastic_Stress_Strain.jpg" },
-            { subject: "Mechanics of Materials", title: "Poisson's Ratio and Lateral Strain Contraction", url: "assets/videos/Poisson’s Ratio and Lateral Strain Contraction.mp4", thumb: "assets/thumbnails/Poisson’s Ratio and Lateral Strain Contraction.jpg" },
-            { subject: "Mechanics of Materials", title: "Bending Formula", url: "assets/videos/Bending_Formula.mp4", thumb: "assets/thumbnails/Bending_Formula.jpg" },
-            { subject: "Mechanics of Materials", title: "Torsion Formula", url: "assets/videos/Torsion_Formula.mp4", thumb: "assets/thumbnails/Torsion_Formula.jpg" },
-            { subject: "Mechanics of Materials", title: "Euler’s Critical Buckling Load", url: "assets/videos/Eulers_Critical_Buckling_Load.mp4", thumb: "assets/thumbnails/Eulers_Critical_Buckling_Load.jpg" },
-            { subject: "Materials Science", title: "Ceramics (Structure, Properties, and Processing)", url: "assets/videos/Ceramics.mp4", thumb: "assets/thumbnails/Ceramics.jpg" },
-            { subject: "Materials Science", title: "Electrical Properties of Material", url: "assets/videos/Electrical_Properties_of_Material.mp4", thumb: "assets/thumbnails/Electrical_Properties_of_Material.jpg" },
-            { subject: "Materials Science", title: "Hardness of a Material", url: "assets/videos/Hardness_of_a_Material.mp4", thumb: "assets/thumbnails/Hardness_of_a_Material.jpg" },
-            { subject: "Materials Science", title: "Malleability and Ductility", url: "assets/videos/Malleability_and_Ductility.mp4", thumb: "assets/thumbnails/Malleability_and_Ductility.jpg" },
-            { subject: "Materials Science", title: "Stainless Steel", url: "assets/videos/Stainless_Steel.mp4", thumb: "assets/thumbnails/Stainless_Steel.jpg" },
-            { subject: "Machine Design", title: "Equivalent Spring Constant", url: "assets/videos/Springs_in_series_and_springs_in_parallel.mp4", thumb: "assets/thumbnails/Springs_in_series_and_springs_in_parallel.jpg" },
-            { subject: "Machine Design", title: "Types of Springs", url: "assets/videos/Types_of_Springs.mp4", thumb: "assets/thumbnails/Types_of_Springs.jpg" },
-            { subject: "Machine Design", title: "Types of Bearings", url: "assets/videos/Types_of_bearings.mp4", thumb: "assets/thumbnails/Types_of_bearings.jpg" },
-            { subject: "Machine Design", title: "Rolling Element Bearing Rated Life L10", url: "assets/videos/Rolling_Element_Bearing_Rated_Life_L10.mp4", thumb: "assets/thumbnails/Rolling_Element_Bearing_Rated_Life_L10.jpg" },
-            { subject: "Machine Design", title: "Power Screws Lifting Torque and Efficiency", url: "assets/videos/Power_Screws_Lifting_Torque_and_Efficiency.mp4", thumb: "assets/thumbnails/Power_Screws_Lifting_Torque_and_Efficiency.jpg" },
-            { subject: "Electrical & Circuits", title: "Thevenin Theorem", url: "assets/videos/Thevenin_Theorem.mp4", thumb: "assets/thumbnails/Thevenin_Theorem.jpg" },
-            { subject: "Electrical & Circuits", title: "Coulomb’s Law of Electrostatic Force and Field Intensity", url: "assets/videos/Coulombs_Law_in_electrostatics.mp4", thumb: "assets/thumbnails/Coulombs_Law_in_electrostatics.jpg" },
-            { subject: "Electrical & Circuits", title: "Biot-Savart Law for Magnetic Fields", url: "assets/videos/Biot_Savart_Law_for_Magnetic_Fields.mp4", thumb: "assets/thumbnails/Biot_Savart_Law_for_Magnetic_Fields.jpg" },
-            { subject: "Electrical & Circuits", title: "Ohm's Law", url: "assets/videos/Ohms_Law.mp4", thumb: "assets/thumbnails/Ohms_Law.jpg" },
-            { subject: "Electrical & Circuits", title: "Specific Resistance of a Conductor (Resistivity)", url: "assets/videos/Specific_Resistance_of_a_Conductor.mp4", thumb: "assets/thumbnails/Specific_Resistance_of_a_Conductor.jpg" },
-            { subject: "Instrumentation & Controls", title: "Fourier series", url: "assets/videos/Fourier_Series.mp4", thumb: "assets/thumbnails/Fourier_Series.jpg" },
-            { subject: "Instrumentation & Controls", title: "Control Systems", url: "assets/videos/Control_Systems.mp4", thumb: "assets/thumbnails/Control_Systems.jpg" },
-            { subject: "Instrumentation & Controls", title: "Nyquist Theorem", url: "assets/videos/Nyquist_Theorem.mp4", thumb: "assets/thumbnails/Nyquist_Theorem.jpg" },
-            { subject: "Instrumentation & Controls", title: "LVDT", url: "assets/videos/LVDT.mp4", thumb: "assets/thumbnails/LVDT.jpg" },
-            { subject: "Instrumentation & Controls", title: "Piezoelectric Effect", url: "assets/videos/Piezoelectric_effect.mp4", thumb: "assets/thumbnails/Piezoelectric_effect.jpg" },
-            { subject: "Chemical Engineering", title: "Components of a Pneumatic System", url: "assets/videos/Components_of_a_Pneumatic_System.mp4", thumb: "assets/thumbnails/Components_of_a_Pneumatic_System.jpg" },
-            { subject: "Civil & Geotechnical", title: "Volumes of Basic Shapes", url: "assets/videos/Volumes of basic shapes Cylinder cube cone sphere.mp4", thumb: "assets/thumbnails/Volumes of basic shapes Cylinder cube cone sphere.jpg" },
-            { subject: "Civil & Geotechnical", title: "Compass Rule for Closed Traverse Balancing", url: "assets/videos/Compass_Rule_for_Closed_Traverse_Balancing.mp4", thumb: "assets/thumbnails/Compass_Rule_for_Closed_Traverse_Balancing.jpg" },
-            { subject: "Civil & Geotechnical", title: "Stopping Sight Distance (SSD)", url: "assets/videos/Stopping_Sight_Distance.mp4", thumb: "assets/thumbnails/Stopping_Sight_Distance.jpg" },
-            { subject: "Industrial & Operations", title: "Little's Law for Queueing and Work-in-Progress", url: "assets/videos/Littles_Law_for_Queueing_and_Work_in_Progress.mp4", thumb: "assets/thumbnails/Littles_Law_for_Queueing_and_Work_in_Progress.jpg" },
-            { subject: "Industrial & Operations", title: "Work Sampling", url: "assets/videos/Work Sampling Required Observations Sample Size.mp4", thumb: "assets/thumbnails/Work Sampling Required Observations Sample Size.jpg" },
-            { subject: "Environmental Engineering", title: "Carcinogens", url: "assets/videos/Carcinogens.mp4", thumb: "assets/thumbnails/Carcinogens.jpg" },
-            { subject: "Environmental Engineering", title: "Industrial Hygiene Exposure Limits (PEL/TLV)", url: "assets/videos/Exposure_Limits.mp4", thumb: "assets/thumbnails/Exposure_Limits.jpg" },
-            { subject: "Engineering Economics", title: "Capitalized Cost for Infinite Project Life", url: "assets/videos/Capitalized_Cost_for_Infinite_Project_Life.mp4", thumb: "assets/thumbnails/Capitalized_Cost_for_Infinite_Project_Life.jpg" },
-            { subject: "Engineering Economics", title: "Sunk Costs", url: "assets/videos/Sunk_Costs.mp4", thumb: "assets/thumbnails/Sunk_Costs.jpg" },
-            { subject: "Engineering Economics", title: "Benefit-Cost Ratio (B/C) Decision Criterion", url: "assets/videos/Benefit_Cost_Ratio_Decision_Criterion_BC.mp4", thumb: "assets/thumbnails/Benefit_Cost_Ratio_Decision_Criterion_BC.jpg" },
-            { subject: "Engineering Economics", title: "Overhead Analysis", url: "assets/videos/Overhead_Analysis.mp4", thumb: "assets/thumbnails/Overhead_Analysis.jpg" },
-            { subject: "Engineering Economics", title: "Simple Payback Period", url: "assets/videos/Simple_Payback_Period.mp4", thumb: "assets/thumbnails/Simple_Payback_Period.jpg" },
-            { subject: "Ethics & Practice", title: "Ethical and Legal Considerations in Engineering Practice", url: "assets/videos/Ethical_and_Legal_Considerations.mp4", thumb: "assets/thumbnails/Ethical_and_Legal_Considerations.jpg" },
-            { subject: "Ethics & Practice", title: "NCEES Model Rules of Professional Conduct", url: "assets/videos/NCEES_Model_Rules_of_Professional_Conduct.mp4", thumb: "assets/thumbnails/NCEES_Model_Rules_of_Professional_Conduct.jpg" },
-            { subject: "Ethics & Practice", title: "Professional and Technical Societies", url: "assets/videos/Professional_and_Technical_Societies.mp4", thumb: "assets/thumbnails/Professional_and_Technical_Societies.jpg" },
-            { subject: "Ethics & Practice", title: "Whistleblowing and Public Safety Escalation Protocol", url: "assets/videos/Whistleblowing_and_Public_Safety_Escalation_Protocol.mp4", thumb: "assets/thumbnails/Whistleblowing_and_Public_Safety_Escalation_Protocol.jpg" },
-            { subject: "Ethics & Practice", title: "Design Patent vs. Utility Patent", url: "assets/videos/Design_patent_vs_utility_patent.mp4", thumb: "assets/thumbnails/Design_patent_vs_utility_patent.jpg" },
-            { subject: "Mathematics", title: "Straight Lines Slope-Point Form", url: "assets/videos/Straight_Lines_Slope_Point_Form.mp4", thumb: "assets/thumbnails/Straight_Lines_Slope_Point_Form.jpg" },
-            { subject: "Mathematics", title: "Slope Intercept Form", url: "assets/videos/Slope_Intercept_Form.mp4", thumb: "assets/thumbnails/Slope_Intercept_Form.jpg" },
-            { subject: "Mathematics", title: "Parallel and Perpendicular Lines", url: "assets/videos/Parallel_and_Perpendicular_Lines.mp4", thumb: "assets/thumbnails/Parallel_and_Perpendicular_Lines.jpg" },
-            { subject: "Mathematics", title: "Angle Between Lines with Slopes m1 and m2", url: "assets/videos/The_Angle_Between_Lines_with_Slopes_m1_and_m2.mp4", thumb: "assets/thumbnails/The_Angle_Between_Lines_with_Slopes_m1_and_m2.jpg" },
-            { subject: "Mathematics", title: "Distance Formula", url: "assets/videos/Distance_Formula.mp4", thumb: "assets/thumbnails/Distance_Formula.jpg" },
-            { subject: "Probability & Statistics", title: "Surface Areas of Basic Shapes: Cylinder, Cube, Cone, Sphere", url: "assets/videos/Surface_Areas_of_Basic_Shapes_Cylinder_Cube_Cone_Sphere.mp4", thumb: "assets/thumbnails/Surface_Areas_of_Basic_Shapes_Cylinder_Cube_Cone_Sphere.jpg" },
-            { subject: "Probability & Statistics", title: "Logarithmic Identities", url: "assets/videos/Logarithmic_Identities.mp4", thumb: "assets/thumbnails/Logarithmic_Identities.jpg" },
-            { subject: "Probability & Statistics", title: "Concept of Complex Numbers Explainer", url: "assets/videos/Concept_of_Complex_Numbers.mp4", thumb: "assets/thumbnails/Concept_of_Complex_Numbers.jpg" },
-            { subject: "Probability & Statistics", title: "Trigonometric Addition and Subtraction Formulas", url: "assets/videos/Trigonometric_Addition_Formulas.mp4", thumb: "assets/thumbnails/Trigonometric_Addition_Formulas.jpg" },
-            { subject: "Probability & Statistics", title: "Law of Sines", url: "assets/videos/Law_of_Sines.mp4", thumb: "assets/thumbnails/Law_of_Sines.jpg" },
-            { subject: "Chemical Engineering", title: "Kremser Equation & Absorption Factor", url: "assets/videos/Absorption_and_Stripping_Factors_and_Kremser_Equation.mp4", thumb: "assets/thumbnails/Absorption_and_Stripping_Factors_and_Kremser_Equation.jpg" },
-            { subject: "Chemical Engineering", title: "Arrhenius Reaction Kinetics & Rate Constants", url: "assets/videos/Arrhenius_Temperature_Dependency_of_Rate_Constants.mp4", thumb: "assets/thumbnails/Arrhenius_Temperature_Dependency_of_Rate_Constants.jpg" },
-            { subject: "Chemical Engineering", title: "Batch Chemical Reactor Reaction Time", url: "assets/videos/Batch_Chemical_Reactor_Reaction_Time_Integral.mp4", thumb: "assets/thumbnails/Batch_Chemical_Reactor_Reaction_Time_Integral.jpg" },
-            { subject: "Chemical Engineering", title: "Binary Phase Diagram & Lever Rule", url: "assets/videos/Binary_Phase_Diagram_Lever_Rule.mp4", thumb: "assets/thumbnails/Binary_Phase_Diagram_Lever_Rule.jpg" },
-            { subject: "Chemical Engineering", title: "Van der Waals Equation for Real Gases", url: "assets/videos/Van_der_Waals_Equation_of_State_for_Real_Gases.mp4", thumb: "assets/thumbnails/Van_der_Waals_Equation_of_State_for_Real_Gases.jpg" },
-            { subject: "Civil & Geotechnical", title: "Atterberg Limits & Plasticity Index", url: "assets/videos/Atterberg_Limits_and_Plasticity_Index.mp4", thumb: "assets/thumbnails/Atterberg_Limits_and_Plasticity_Index.jpg" },
-            { subject: "Civil & Geotechnical", title: "USCS Soil Classification Criteria", url: "assets/videos/Unified_Soil_Classification_System_USCS_Grain_Size_Criteria.mp4", thumb: "assets/thumbnails/Unified_Soil_Classification_System_USCS_Grain_Size_Criteria.jpg" },
-            { subject: "Civil & Geotechnical", title: "Flow Nets & 2D Seepage Analysis", url: "assets/videos/Two_Dimensional_Seepage_through_Flow_Nets.mp4", thumb: "assets/thumbnails/Two_Dimensional_Seepage_through_Flow_Nets.jpg" },
-            { subject: "Civil & Geotechnical", title: "Triaxial Shear Tests (CD vs. CU vs. UU)", url: "assets/videos/Triaxial_Shear_Tests_CD_vs_CU_vs_UU_Test_Distinctions.mp4", thumb: "assets/thumbnails/Triaxial_Shear_Tests_CD_vs_CU_vs_UU_Test_Distinctions.jpg" },
-            { subject: "Civil & Geotechnical", title: "AASHTO Flexible Pavement Structural Number", url: "assets/videos/AASHTO_Flexible_Pavement_Structural_Number_SN_Equation.mp4", thumb: "assets/thumbnails/AASHTO_Flexible_Pavement_Structural_Number_SN_Equation.jpg" },
-            { subject: "Environmental Engineering", title: "Activated Sludge Mean Cell Residence Time", url: "assets/videos/Activated_Sludge_Mean_Cell_Residence_Time.mp4", thumb: "assets/thumbnails/Activated_Sludge_Mean_Cell_Residence_Time.jpg" },
-            { subject: "Environmental Engineering", title: "Breakpoint Chlorination Curve & Residuals", url: "assets/videos/Water_Chlorination_Breakpoint_Curve_and_Free_vs_Combined_Residuals.mp4", thumb: "assets/thumbnails/Water_Chlorination_Breakpoint_Curve_and_Free_vs_Combined_Residuals.jpg" },
-            { subject: "Environmental Engineering", title: "Atmospheric Lapse Rates & Plume Behavior", url: "assets/videos/Atmospheric_Lapse_Rates_and_Plume_Behavior.mp4", thumb: "assets/thumbnails/Atmospheric_Lapse_Rates_and_Plume_Behavior.jpg" },
-            { subject: "Environmental Engineering", title: "Aquifer Transmissivity & Storage Coefficient", url: "assets/videos/Aquifer_Transmissivity_and_Storage_Coefficient.mp4", thumb: "assets/thumbnails/Aquifer_Transmissivity_and_Storage_Coefficient.jpg" },
-            { subject: "Environmental Engineering", title: "Air Pollutant Unit Conversion (ppm to ug/m3)", url: "assets/videos/Air_Pollutant_Concentration_Conversion_ppm_to_ug_m3.mp4", thumb: "assets/thumbnails/Air_Pollutant_Concentration_Conversion_ppm_to_ug_m3.jpg" },
-            { subject: "Industrial Engineering", title: "Assembly Line Balancing & Balance Delay", url: "assets/videos/Assembly_Line_Balancing_Efficiency_Balance_Delay.mp4", thumb: "assets/thumbnails/Assembly_Line_Balancing_Efficiency_Balance_Delay.jpg" },
-            { subject: "Industrial Engineering", title: "Anthropometric Principles for Ergonomics", url: "assets/videos/Anthropometric_Design_Principles_for_Ergonomics.mp4", thumb: "assets/thumbnails/Anthropometric_Design_Principles_for_Ergonomics.jpg" },
-            { subject: "Industrial Engineering", title: "5S Lean Workplace Methodology", url: "assets/videos/5S_Lean_Methodology_Sort_Set_in_Order_Shine_Standardize_Sustain.mp4", thumb: "assets/thumbnails/5S_Lean_Methodology_Sort_Set_in_Order_Shine_Standardize_Sustain.jpg" },
-            { subject: "Industrial Engineering", title: "Wright's Learning Curve Model", url: "assets/videos/Wrights_Learning_Curve_Model.mp4", thumb: "assets/thumbnails/Wrights_Learning_Curve_Model.jpg" },
-            { subject: "Industrial Engineering", title: "Work Sampling Required Observations", url: "assets/videos/Work_Sampling_Required_Observations_Sample_Size.mp4", thumb: "assets/thumbnails/Work_Sampling_Required_Observations_Sample_Size.jpg" }
+            {"subject":"Mechanical","title":"Universal vs. Specific Gas Constant","url":"assets/videos/Universal_vs_Specific_Gas_Constant.mp4","thumb":"assets/thumbnails/Universal_vs_Specific_Gas_Constant.jpg"},
+            {"subject":"Mechanical","title":"Elastic Strain Energy","url":"assets/videos/Elastic_Strain_Energy_in_Axial_Bending_and_Torsional_Loading.mp4","thumb":"assets/thumbnails/Elastic_Strain_Energy_in_Axial_Bending_and_Torsional_Loading.jpg"},
+            {"subject":"Mechanical","title":"Theoretical Effective-Length Factors for Column Buckling","url":"assets/videos/Eulers_Critical_Buckling_Load.mp4","thumb":"assets/thumbnails/Eulers_Critical_Buckling_Load.jpg"},
+            {"subject":"Mechanical","title":"Peritectic vs. Peritectoid Reaction","url":"assets/videos/Peritectic_vs_Peritectoid_Reaction.mp4","thumb":"assets/thumbnails/Peritectic_vs_Peritectoid_Reaction.jpg"},
+            {"subject":"Mechanical","title":"Thermoplastics vs. Thermosetting Plastics","url":"assets/videos/Thermoplastics_vs_Thermosetting_Plastics.mp4","thumb":"assets/thumbnails/Thermoplastics_vs_Thermosetting_Plastics.jpg"},
+            {"subject":"Mechanical","title":"Hardness of a Material (Brinell, Rockwell, Vickers, Knoop)","url":"assets/videos/Hardness_of_a_Material.mp4","thumb":"assets/thumbnails/Hardness_of_a_Material.jpg"},
+            {"subject":"Mechanical","title":"Failure by Creep","url":"assets/videos/Failure_by_Creep.mp4","thumb":"assets/thumbnails/Failure_by_Creep.jpg"},
+            {"subject":"Mechanical","title":"Failure by Fatigue","url":"assets/videos/S-N%20Fatigue%20Curve%20and%20Ferrous%20Endurance%20Limit.mp4","thumb":"assets/thumbnails/S-N%20Fatigue%20Curve%20and%20Ferrous%20Endurance%20Limit.jpg"},
+            {"subject":"Mechanical","title":"Specific Resistance of a Conductor (Resistivity)","url":"assets/videos/Specific_Resistance_of_a_Conductor.mp4","thumb":"assets/thumbnails/Specific_Resistance_of_a_Conductor.jpg"},
+            {"subject":"Mechanical","title":"Malleability and Ductility","url":"assets/videos/Malleability_and_Ductility.mp4","thumb":"assets/thumbnails/Malleability_and_Ductility.jpg"},
+            {"subject":"Mechanical","title":"Volumes of Basic Shapes (Cylinder, Cube, Cone, Sphere)","url":"assets/videos/Volumes%20of%20basic%20shapes%20Cylinder%20cube%20cone%20sphere.mp4","thumb":"assets/thumbnails/Volumes%20of%20basic%20shapes%20Cylinder%20cube%20cone%20sphere.jpg"},
+            {"subject":"Mechanical","title":"Curvature of Any Curve in Terms of Derivatives","url":"assets/videos/Curvature_of_any_Curve_in_Terms_of_Derivatives.mp4","thumb":"assets/thumbnails/Curvature_of_any_Curve_in_Terms_of_Derivatives.jpg"},
+            {"subject":"Mechanical","title":"Properties of Identity Matrix","url":"assets/videos/Properties_of_Identity_Matrix.mp4","thumb":"assets/thumbnails/Properties_of_Identity_Matrix.jpg"},
+            {"subject":"Mechanical","title":"Complementary Function and Particular Integral of a Differential Equat","url":"assets/videos/Complementary_Function_and_Particular_Integral_of_a_Differential_Equation.mp4","thumb":"assets/thumbnails/Complementary_Function_and_Particular_Integral_of_a_Differential_Equation.jpg"},
+            {"subject":"Mechanical","title":"Straight Lines: Slope-Point Form","url":"assets/videos/Straight_Lines_Slope_Point_Form.mp4","thumb":"assets/thumbnails/Straight_Lines_Slope_Point_Form.jpg"},
+            {"subject":"Mechanical","title":"Logarithmic Identities","url":"assets/videos/Logarithmic_Identities.mp4","thumb":"assets/thumbnails/Logarithmic_Identities.jpg"},
+            {"subject":"Mechanical","title":"Distance Formula","url":"assets/videos/Distance_Formula.mp4","thumb":"assets/thumbnails/Distance_Formula.jpg"},
+            {"subject":"Mechanical","title":"Angle between Two Non-Vertical Lines","url":"assets/videos/The_Angle_Between_Lines_with_Slopes_m1_and_m2.mp4","thumb":"assets/thumbnails/The_Angle_Between_Lines_with_Slopes_m1_and_m2.jpg"},
+            {"subject":"Mechanical","title":"Slope-Intercept Form of a Linear Equation","url":"assets/videos/Slope_Intercept_Form.mp4","thumb":"assets/thumbnails/Slope_Intercept_Form.jpg"},
+            {"subject":"Mechanical","title":"Eccentricity Classification of Conic Sections","url":"assets/videos/Eccentricities_of_Conic_Sections.mp4","thumb":"assets/thumbnails/Eccentricities_of_Conic_Sections.jpg"},
+            {"subject":"Mechanical","title":"Taylor and Maclaurin Series Expansion","url":"assets/videos/Taylor_and_Maclaurin_Series_Expansion.mp4","thumb":"assets/thumbnails/Taylor_and_Maclaurin_Series_Expansion.jpg"},
+            {"subject":"Mechanical","title":"Gradient Vector and Directional Derivative","url":"assets/videos/Gradient_Vector_and_Directional_Derivative.mp4","thumb":"assets/thumbnails/Gradient_Vector_and_Directional_Derivative.jpg"},
+            {"subject":"Mechanical","title":"Chain Rule for Differentiation","url":"assets/videos/Chain_Rule_for_Differentiation.mp4","thumb":"assets/thumbnails/Chain_Rule_for_Differentiation.jpg"},
+            {"subject":"Mechanical","title":"Product and Quotient Rules for Derivatives","url":"assets/videos/Product_and_Quotient_Rules_for_Derivatives.mp4","thumb":"assets/thumbnails/Product_and_Quotient_Rules_for_Derivatives.jpg"},
+            {"subject":"Mechanical","title":"Order and Degree of Differential Equations","url":"assets/videos/Degree_and_Order_of_Differential_Equation.mp4","thumb":"assets/thumbnails/Degree_and_Order_of_Differential_Equation.jpg"},
+            {"subject":"Mechanical","title":"Curl of a Vector Field and Irrotational Fields","url":"assets/videos/Curl_of_a_Vector_Field_and_Irrotational_Fields.mp4","thumb":"assets/thumbnails/Curl_of_a_Vector_Field_and_Irrotational_Fields.jpg"},
+            {"subject":"Mechanical","title":"Vector Dot Product and Orthogonality Condition","url":"assets/videos/Vector_Dot_Product_and_Orthogonality_Condition.mp4","thumb":"assets/thumbnails/Vector_Dot_Product_and_Orthogonality_Condition.jpg"},
+            {"subject":"Mechanical","title":"Matrix Multiplication and Dimension Compatibility","url":"assets/videos/Matrix_Multiplication_and_Dimension_Compatibility.mp4","thumb":"assets/thumbnails/Matrix_Multiplication_and_Dimension_Compatibility.jpg"},
+            {"subject":"Mechanical","title":"Inverse of a Square Matrix and Adjugate Formula","url":"assets/videos/Inverse_of_a_Matrix.mp4","thumb":"assets/thumbnails/Inverse_of_a_Matrix.jpg"},
+            {"subject":"Mechanical","title":"Properties of Dot Product","url":"assets/videos/Properties_of_Dot_Product.mp4","thumb":"assets/thumbnails/Properties_of_Dot_Product.jpg"},
+            {"subject":"Mechanical","title":"Properties of Cross Product","url":"assets/videos/Properties_of_Cross_Product.mp4","thumb":"assets/thumbnails/Properties_of_Cross_Product.jpg"},
+            {"subject":"Mechanical","title":"Divergence of a Vector Field","url":"assets/videos/Divergence_of_a_Vector_Field.mp4","thumb":"assets/thumbnails/Divergence_of_a_Vector_Field.jpg"},
+            {"subject":"Mechanical","title":"Newton-Raphson Method for Numerical Root Finding","url":"assets/videos/Newton_s_Method_for_Root_Extraction.mp4","thumb":"assets/thumbnails/Newton_s_Method_for_Root_Extraction.jpg"},
+            {"subject":"Mechanical","title":"Concept of Complex Numbers","url":"assets/videos/Concept_of_Complex_Numbers.mp4","thumb":"assets/thumbnails/Concept_of_Complex_Numbers.jpg"},
+            {"subject":"Mechanical","title":"Law of Sines for Oblique Triangles","url":"assets/videos/Law_of_Sines.mp4","thumb":"assets/thumbnails/Law_of_Sines.jpg"},
+            {"subject":"Mechanical","title":"Double-Angle Trigonometric Identities","url":"assets/videos/Trigonometric_Ratios_of_Double_Angles.mp4","thumb":"assets/thumbnails/Trigonometric_Ratios_of_Double_Angles.jpg"},
+            {"subject":"Mechanical","title":"Standard Normal Distribution $Z$-Transformation","url":"assets/videos/Standard_Normal_Distribution_Z_Transformation.mp4","thumb":"assets/thumbnails/Standard_Normal_Distribution_Z_Transformation.jpg"},
+            {"subject":"Mechanical","title":"Probability Density Function","url":"assets/videos/Probability_Density_Function.mp4","thumb":"assets/thumbnails/Probability_Density_Function.jpg"},
+            {"subject":"Mechanical","title":"Cumulative Distribution Functions","url":"assets/videos/Cumulative_Distribution_Functions.mp4","thumb":"assets/thumbnails/Cumulative_Distribution_Functions.jpg"},
+            {"subject":"Mechanical","title":"Binomial Distribution","url":"assets/videos/Binomial_Distribution.mp4","thumb":"assets/thumbnails/Binomial_Distribution.jpg"},
+            {"subject":"Mechanical","title":"Student’s $t$-Confidence Interval for Unknown Variance","url":"assets/videos/Students_t_Confidence_Interval_for_Unknown_Variance.mp4","thumb":"assets/thumbnails/Students_t_Confidence_Interval_for_Unknown_Variance.jpg"},
+            {"subject":"Mechanical","title":"Median of a sample for odd and even number of observations","url":"assets/videos/Median_of_a_sample_for_odd_and_even_number_of_observations.mp4","thumb":"assets/thumbnails/Median_of_a_sample_for_odd_and_even_number_of_observations.jpg"},
+            {"subject":"Mechanical","title":"Mode of a sample","url":"assets/videos/Mode_of_a_sample.mp4","thumb":"assets/thumbnails/Mode_of_a_sample.jpg"},
+            {"subject":"Mechanical","title":"Variance and Standard Deviation","url":"assets/videos/Variance_and_Standard_Deviation.mp4","thumb":"assets/thumbnails/Variance_and_Standard_Deviation.jpg"},
+            {"subject":"Mechanical","title":"Expected Values","url":"assets/videos/Expected_Values.mp4","thumb":"assets/thumbnails/Expected_Values.jpg"},
+            {"subject":"Mechanical","title":"Null Hypothesis","url":"assets/videos/Null_Hypothesis.mp4","thumb":"assets/thumbnails/Null_Hypothesis.jpg"},
+            {"subject":"Mechanical","title":"Parallel System Reliability Formulation","url":"assets/videos/Parallel_System_Reliability_Formulation.mp4","thumb":"assets/thumbnails/Parallel_System_Reliability_Formulation.jpg"},
+            {"subject":"Mechanical","title":"Intellectual Property: Patents vs. Trade Secrets vs. Copyrights","url":"assets/videos/Intellectual_Property_Patents_vs_Trade_Secrets_vs_Copyrights.mp4","thumb":"assets/thumbnails/Intellectual_Property_Patents_vs_Trade_Secrets_vs_Copyrights.jpg"},
+            {"subject":"Mechanical","title":"Conflicts of Interest and Mandatory Disclosure","url":"assets/videos/Conflicts_of_Interest_and_Mandatory_Disclosure.mp4","thumb":"assets/thumbnails/Conflicts_of_Interest_and_Mandatory_Disclosure.jpg"},
+            {"subject":"Mechanical","title":"Whistleblowing and Public Safety Escalation Protocol","url":"assets/videos/Whistleblowing_and_Public_Safety_Escalation_Protocol.mp4","thumb":"assets/thumbnails/Whistleblowing_and_Public_Safety_Escalation_Protocol.jpg"},
+            {"subject":"Mechanical","title":"Engineering Economics Compound Interest Formula","url":"assets/videos/Compound_Interest_Formula.mp4","thumb":"assets/thumbnails/Compound_Interest_Formula.jpg"},
+            {"subject":"Mechanical","title":"Capitalized Cost for Infinite Project Life","url":"assets/videos/Capitalized_Cost_for_Infinite_Project_Life.mp4","thumb":"assets/thumbnails/Capitalized_Cost_for_Infinite_Project_Life.jpg"},
+            {"subject":"Mechanical","title":"Nominal vs. Effective Annual Interest Rate","url":"assets/videos/Nominal_vs_Effective_Annual_Interest_Rate.mp4","thumb":"assets/thumbnails/Nominal_vs_Effective_Annual_Interest_Rate.jpg"},
+            {"subject":"Mechanical","title":"Straight-Line Depreciation Method","url":"assets/videos/Straight_Line_Depreciation_Method.mp4","thumb":"assets/thumbnails/Straight_Line_Depreciation_Method.jpg"},
+            {"subject":"Mechanical","title":"Modified Accelerated Cost Recovery System (MACRS) Depreciation","url":"assets/videos/MACRS_Depreciation.mp4","thumb":"assets/thumbnails/MACRS_Depreciation.jpg"},
+            {"subject":"Mechanical","title":"Benefit-Cost Ratio Decision Criterion (B/C)","url":"assets/videos/Benefit_Cost_Ratio_Decision_Criterion_BC.mp4","thumb":"assets/thumbnails/Benefit_Cost_Ratio_Decision_Criterion_BC.jpg"},
+            {"subject":"Mechanical","title":"Break-Even Production Volume","url":"assets/videos/Break_Even_Production_Volume.mp4","thumb":"assets/thumbnails/Break_Even_Production_Volume.jpg"},
+            {"subject":"Mechanical","title":"Simple Payback Period","url":"assets/videos/Simple_Payback_Period.mp4","thumb":"assets/thumbnails/Simple_Payback_Period.jpg"},
+            {"subject":"Mechanical","title":"Ohm’s Law and Joule Heating Law","url":"assets/videos/Ohms_Law.mp4","thumb":"assets/thumbnails/Ohms_Law.jpg"},
+            {"subject":"Mechanical","title":"Kirchhoff’s Current and Voltage Laws (KCL & KVL)","url":"assets/videos/Kirchhoffs_Current_and_Voltage_Laws.mp4","thumb":"assets/thumbnails/Kirchhoffs_Current_and_Voltage_Laws.jpg"},
+            {"subject":"Mechanical","title":"Wheatstone Bridge Null Balance Condition","url":"assets/videos/Wheatstone_Bridge_Circuit_Null_Balance_Condition.mp4","thumb":"assets/thumbnails/Wheatstone_Bridge_Circuit_Null_Balance_Condition.jpg"},
+            {"subject":"Mechanical","title":"Equivalent Resistance in Series and Parallel Networks","url":"assets/videos/Equivalent_Resistance_in_Series_and_Parallel_Networks.mp4","thumb":"assets/thumbnails/Equivalent_Resistance_in_Series_and_Parallel_Networks.jpg"},
+            {"subject":"Mechanical","title":"AC Power Triangle: Real, Reactive, Apparent Power and Power Factor","url":"assets/videos/AC_Power_Triangle_Real_Reactive_Apparent_Power_and_Power_Factor.mp4","thumb":"assets/thumbnails/AC_Power_Triangle_Real_Reactive_Apparent_Power_and_Power_Factor.jpg"},
+            {"subject":"Mechanical","title":"Ideal Transformer Voltage, Current, and Impedance Turns Ratios","url":"assets/videos/Ideal_Transformer_Voltage_Current_and_Impedance_Turns_Ratios.mp4","thumb":"assets/thumbnails/Ideal_Transformer_Voltage_Current_and_Impedance_Turns_Ratios.jpg"},
+            {"subject":"Mechanical","title":"Three-Phase Induction Motor Slip and Synchronous Speed","url":"assets/videos/Three_Phase_Induction_Motor_Slip_and_Synchronous_Speed.mp4","thumb":"assets/thumbnails/Three_Phase_Induction_Motor_Slip_and_Synchronous_Speed.jpg"},
+            {"subject":"Mechanical","title":"Synchronous Machine Rotor Speed and Frequency Relation","url":"assets/videos/Synchronous_Speed_of_an_AC_motor.mp4","thumb":"assets/thumbnails/Synchronous_Speed_of_an_AC_motor.jpg"},
+            {"subject":"Mechanical","title":"DC Shunt Motor Torque-Speed Characteristic and Speed Regulation","url":"assets/videos/DC_Shunt_Motor_Torque_Speed_Characteristic_and_Speed_Regulation.mp4","thumb":"assets/thumbnails/DC_Shunt_Motor_Torque_Speed_Characteristic_and_Speed_Regulation.jpg"},
+            {"subject":"Mechanical","title":"Resolution of a Force","url":"assets/videos/Resolution_of_a_Force.mp4","thumb":"assets/thumbnails/Resolution_of_a_Force.jpg"},
+            {"subject":"Mechanical","title":"2D Static Equilibrium Equations","url":"assets/videos/2D_Static_Equilibrium_Equations.mp4","thumb":"assets/thumbnails/2D_Static_Equilibrium_Equations.jpg"},
+            {"subject":"Mechanical","title":"Moments (Couples)","url":"assets/videos/Moments_(Couples).mp4","thumb":"assets/thumbnails/Moments_(Couples).jpg"},
+            {"subject":"Mechanical","title":"Truss Zero-Force Member Inspection Rules","url":"assets/videos/Truss_Zero_Force_Member_Inspection_Rules.mp4","thumb":"assets/thumbnails/Truss_Zero_Force_Member_Inspection_Rules.jpg"},
+            {"subject":"Mechanical","title":"Method of Joints","url":"assets/videos/Method_of_Joints.mp4","thumb":"assets/thumbnails/Method_of_Joints.jpg"},
+            {"subject":"Mechanical","title":"Method of Sections","url":"assets/videos/Truss_Method_of_Sections.mp4","thumb":"assets/thumbnails/Truss_Method_of_Sections.jpg"},
+            {"subject":"Mechanical","title":"Centroid of Composite Planar Areas","url":"assets/videos/Centroid_of_Composite_Planar_Areas.mp4","thumb":"assets/thumbnails/Centroid_of_Composite_Planar_Areas.jpg"},
+            {"subject":"Mechanical","title":"Area Moment of Inertia","url":"assets/videos/Area_Moment_of_Inertia.mp4","thumb":"assets/thumbnails/Area_Moment_of_Inertia.jpg"},
+            {"subject":"Mechanical","title":"Radius of Gyration","url":"assets/videos/Radius_of_Gyration.mp4","thumb":"assets/thumbnails/Radius_of_Gyration.jpg"},
+            {"subject":"Mechanical","title":"Product of Inertia","url":"assets/videos/Product_of_Inertia.mp4","thumb":"assets/thumbnails/Product_of_Inertia.jpg"},
+            {"subject":"Mechanical","title":"Limiting friction","url":"assets/videos/Limiting_friction.mp4","thumb":"assets/thumbnails/Limiting_friction.jpg"},
+            {"subject":"Mechanical","title":"Normal and Tangential Acceleration in Curvilinear Motion","url":"assets/videos/Normal_and_Tangential_Acceleration_in_Curvilinear_Motion.mp4","thumb":"assets/thumbnails/Normal_and_Tangential_Acceleration_in_Curvilinear_Motion.jpg"},
+            {"subject":"Mechanical","title":"Rectilinear Kinematics Constant Acceleration Equations","url":"assets/videos/Constant_Acceleration_Motion.mp4","thumb":"assets/thumbnails/Constant_Acceleration_Motion.jpg"},
+            {"subject":"Mechanical","title":"Variable Acceleration Motion","url":"assets/videos/Variable_Acceleration_Motion.mp4","thumb":"assets/thumbnails/Variable_Acceleration_Motion.jpg"},
+            {"subject":"Mechanical","title":"Relative Motion","url":"assets/videos/Relative_Motion.mp4","thumb":"assets/thumbnails/Relative_Motion.jpg"},
+            {"subject":"Mechanical","title":"Projectile Motion","url":"assets/videos/Projectile_Motion.mp4","thumb":"assets/thumbnails/Projectile_Motion.jpg"},
+            {"subject":"Mechanical","title":"Uniform Circular Motion (Centripetal Acceleration and Force)","url":"assets/videos/Uniform%20Circular%20Motion%20(Centripetal%20Acceleration%20and%20Force).mp4","thumb":"assets/thumbnails/Uniform%20Circular%20Motion%20(Centripetal%20Acceleration%20and%20Force).jpg"},
+            {"subject":"Mechanical","title":"Kinetic Energy","url":"assets/videos/Kinetic_Energy.mp4","thumb":"assets/thumbnails/Kinetic_Energy.jpg"},
+            {"subject":"Mechanical","title":"Linear Impulse and Momentum Theorem (Impact & Jet Forces)","url":"assets/videos/Impulse_Momentum_Principle.mp4","thumb":"assets/thumbnails/Impulse_Momentum_Principle.jpg"},
+            {"subject":"Mechanical","title":"Coefficient of Restitution for Direct Central Impact","url":"assets/videos/Coefficient_of_Restitution_for_Direct_Central_Impact.mp4","thumb":"assets/thumbnails/Coefficient_of_Restitution_for_Direct_Central_Impact.jpg"},
+            {"subject":"Mechanical","title":"Instantaneous Center of Rotation","url":"assets/videos/Instantaneous_Center_of_Rotation.mp4","thumb":"assets/thumbnails/Instantaneous_Center_of_Rotation.jpg"},
+            {"subject":"Mechanical","title":"Kennedy's Rule","url":"assets/videos/Kennedy's%20Rule.mp4","thumb":"assets/thumbnails/Kennedy's%20Rule.jpg"},
+            {"subject":"Mechanical","title":"Work-Energy Principle (Rigid Body Dynamics)","url":"assets/videos/Work_Energy_Principle_Rigid_Body_Dynamics.mp4","thumb":"assets/thumbnails/Work_Energy_Principle_Rigid_Body_Dynamics.jpg"},
+            {"subject":"Mechanical","title":"Angular Impulse and Momentum Principle","url":"assets/videos/Angular_Impulse_and_Momentum_Principle.mp4","thumb":"assets/thumbnails/Angular_Impulse_and_Momentum_Principle.jpg"},
+            {"subject":"Mechanical","title":"Mohr’s Circle for Plane Stress","url":"assets/videos/Mohr_s_Circle.mp4","thumb":"assets/thumbnails/Mohr_s_Circle.jpg"},
+            {"subject":"Mechanical","title":"Generalized Hooke’s Law (3D Elastic Stress-Strain)","url":"assets/videos/Generalized_Hookes_Law_3D_Elastic_Stress_Strain.mp4","thumb":"assets/thumbnails/Generalized_Hookes_Law_3D_Elastic_Stress_Strain.jpg"},
+            {"subject":"Mechanical","title":"Axial Stress and Elongation of Prismatic and Non-Prismatic Bars","url":"assets/videos/Axial_Stress_and_Elongation_of_Prismatic_and_Non_Prismatic_Bars.mp4","thumb":"assets/thumbnails/Axial_Stress_and_Elongation_of_Prismatic_and_Non_Prismatic_Bars.jpg"},
+            {"subject":"Mechanical","title":"Poisson’s Ratio and Lateral Strain Contraction","url":"assets/videos/Poisson%E2%80%99s%20Ratio%20and%20Lateral%20Strain%20Contraction.mp4","thumb":"assets/thumbnails/Poisson%E2%80%99s%20Ratio%20and%20Lateral%20Strain%20Contraction.jpg"},
+            {"subject":"Mechanical","title":"Triaxial Shear Tests: CD vs. CU vs. UU Test Distinctions","url":"assets/videos/Triaxial_Shear_Tests_CD_vs_CU_vs_UU_Test_Distinctions.mp4","thumb":"assets/thumbnails/Triaxial_Shear_Tests_CD_vs_CU_vs_UU_Test_Distinctions.jpg"},
+            {"subject":"Mechanical","title":"Elastic Flexure Formula (Beam Bending Stress)","url":"assets/videos/Bending_Formula.mp4","thumb":"assets/thumbnails/Bending_Formula.jpg"},
+            {"subject":"Mechanical","title":"Torsion Formula (Shaft Shear Stress & Twist)","url":"assets/videos/Torsion_Formula.mp4","thumb":"assets/thumbnails/Torsion_Formula.jpg"},
+            {"subject":"Mechanical","title":"Polar moment of inertia","url":"assets/videos/Polar_Moment_of_Inertia.mp4","thumb":"assets/thumbnails/Polar_Moment_of_Inertia.jpg"},
+            {"subject":"Mechanical","title":"Slenderness Ratio for Steel Compression Members","url":"assets/videos/Slenderness_Ratio.mp4","thumb":"assets/thumbnails/Slenderness_Ratio.jpg"},
+            {"subject":"Mechanical","title":"Thin-Walled Pressure Vessel (Hoop vs Longitudinal Stress)","url":"assets/videos/Pressure_Vessels.mp4","thumb":"assets/thumbnails/Pressure_Vessels.jpg"},
+            {"subject":"Mechanical","title":"Binary Phase Diagram Lever Rule","url":"assets/videos/Binary_Phase_Diagram_Lever_Rule.mp4","thumb":"assets/thumbnails/Binary_Phase_Diagram_Lever_Rule.jpg"},
+            {"subject":"Mechanical","title":"Iron-Carbon Microstructures (Ferrite, Austenite, Cementite, Pearlite, ","url":"assets/videos/Iron-Carbon%20Microstructures%20(Ferrite,%20Austenite,%20Cementite,%20Pearlite,%20Martensite).mp4","thumb":"assets/thumbnails/Iron-Carbon%20Microstructures%20(Ferrite,%20Austenite,%20Cementite,%20Pearlite,%20Martensite).jpg"},
+            {"subject":"Mechanical","title":"Newton's Law of Viscosity","url":"assets/videos/Newton_s_Law_of_Viscosity.mp4","thumb":"assets/thumbnails/Newton_s_Law_of_Viscosity.jpg"},
+            {"subject":"Mechanical","title":"Newtonian vs Non-Newtonian Fluid","url":"assets/videos/Newtonian_vs_Non_Newtonian_Fluid.mp4","thumb":"assets/thumbnails/Newtonian_vs_Non_Newtonian_Fluid.jpg"},
+            {"subject":"Mechanical","title":"Surface Tension","url":"assets/videos/Surface_Tension.mp4","thumb":"assets/thumbnails/Surface_Tension.jpg"},
+            {"subject":"Mechanical","title":"Capillarity","url":"assets/videos/Capillarity.mp4","thumb":"assets/thumbnails/Capillarity.jpg"},
+            {"subject":"Mechanical","title":"Archimedes’ Principle of Buoyancy","url":"assets/videos/Archimedes_Principle_of_Buoyancy.mp4","thumb":"assets/thumbnails/Archimedes_Principle_of_Buoyancy.jpg"},
+            {"subject":"Mechanical","title":"Manometers","url":"assets/videos/Manometers.mp4","thumb":"assets/thumbnails/Manometers.jpg"},
+            {"subject":"Mechanical","title":"Bernoulli’s Principle","url":"assets/videos/Bernoullis_Principle.mp4","thumb":"assets/thumbnails/Bernoullis_Principle.jpg"},
+            {"subject":"Mechanical","title":"Continuity Equation (Conservation of Mass)","url":"assets/videos/Continuity_Equation.mp4","thumb":"assets/thumbnails/Continuity_Equation.jpg"},
+            {"subject":"Mechanical","title":"Darcy-Weisbach Equation (Friction Head Loss)","url":"assets/videos/Darcy_Weisbach_Equation.mp4","thumb":"assets/thumbnails/Darcy_Weisbach_Equation.jpg"},
+            {"subject":"Mechanical","title":"Reynolds Number (Dynamic Similarity & Flow Regime)","url":"assets/videos/Reynolds_Number.mp4","thumb":"assets/thumbnails/Reynolds_Number.jpg"},
+            {"subject":"Mechanical","title":"Minor Head Losses in Pipe Networks","url":"assets/videos/Minor_Head_Loss_in_Piping_Systems.mp4","thumb":"assets/thumbnails/Minor_Head_Loss_in_Piping_Systems.jpg"},
+            {"subject":"Mechanical","title":"Boundary Layer Displacement and Momentum Thickness","url":"assets/videos/Boundary_Layer_Displacement_and_Momentum_Thickness.mp4","thumb":"assets/thumbnails/Boundary_Layer_Displacement_and_Momentum_Thickness.jpg"},
+            {"subject":"Mechanical","title":"Speed of Sound & Mach Number (Compressible Flow)","url":"assets/videos/Speed_of_Sound_and_Mach_Number.mp4","thumb":"assets/thumbnails/Speed_of_Sound_and_Mach_Number.jpg"},
+            {"subject":"Mechanical","title":"Stagnation Temperature","url":"assets/videos/Stagnation_Temperature.mp4","thumb":"assets/thumbnails/Stagnation_Temperature.jpg"},
+            {"subject":"Mechanical","title":"Net Positive Suction Head Available (NPSHA)","url":"assets/videos/Net_Positive_Suction_Head.mp4","thumb":"assets/thumbnails/Net_Positive_Suction_Head.jpg"},
+            {"subject":"Mechanical","title":"Pitot Tube","url":"assets/videos/Pitot_Tube.mp4","thumb":"assets/thumbnails/Pitot_Tube.jpg"},
+            {"subject":"Mechanical","title":"Venturi Meter","url":"assets/videos/Venturi_Meter.mp4","thumb":"assets/thumbnails/Venturi_Meter.jpg"},
+            {"subject":"Mechanical","title":"Van der Waals Equation of State for Real Gases","url":"assets/videos/Van_der_Waals_Equation_of_State_for_Real_Gases.mp4","thumb":"assets/thumbnails/Van_der_Waals_Equation_of_State_for_Real_Gases.jpg"},
+            {"subject":"Mechanical","title":"Zeroth law of thermodynamics","url":"assets/videos/Zeroth_Law_of_Thermodynamics.mp4","thumb":"assets/thumbnails/Zeroth_Law_of_Thermodynamics.jpg"},
+            {"subject":"Mechanical","title":"First Law of Thermodynamics (Closed System)","url":"assets/videos/First_Law_of_Thermodynamics.mp4","thumb":"assets/thumbnails/First_Law_of_Thermodynamics.jpg"},
+            {"subject":"Mechanical","title":"Carnot Thermal Efficiency (Maximum Limit)","url":"assets/videos/Carnot_Cycle.mp4","thumb":"assets/thumbnails/Carnot_Cycle.jpg"},
+            {"subject":"Mechanical","title":"Entropy","url":"assets/videos/Entropy.mp4","thumb":"assets/thumbnails/Entropy.jpg"},
+            {"subject":"Mechanical","title":"Le Chatelier’s Principle & Standard Free Energy","url":"assets/videos/Le_Chateliers_Principle_and_Standard_Free_Energy.mp4","thumb":"assets/thumbnails/Le_Chateliers_Principle_and_Standard_Free_Energy.jpg"},
+            {"subject":"Mechanical","title":"Ideal Rankine Cycle Thermal Efficiency (Vapor Power)","url":"assets/videos/Rankine_Cycle.mp4","thumb":"assets/thumbnails/Rankine_Cycle.jpg"},
+            {"subject":"Mechanical","title":"Ideal Otto Cycle Efficiency (Internal Combustion)","url":"assets/videos/Otto_Cycle.mp4","thumb":"assets/thumbnails/Otto_Cycle.jpg"},
+            {"subject":"Mechanical","title":"Ideal Diesel Cycle Thermal Efficiency","url":"assets/videos/Ideal_Diesel_Cycle_Thermal_Efficiency.mp4","thumb":"assets/thumbnails/Ideal_Diesel_Cycle_Thermal_Efficiency.jpg"},
+            {"subject":"Mechanical","title":"Vapor-Compression Refrigeration Cycle COP","url":"assets/videos/Vapor_Compression_Refrigeration_Cycle_COP.mp4","thumb":"assets/thumbnails/Vapor_Compression_Refrigeration_Cycle_COP.jpg"},
+            {"subject":"Mechanical","title":"Refrigeration Cycles","url":"assets/videos/Refrigeration_Cycle.mp4","thumb":"assets/thumbnails/Refrigeration_Cycle.jpg"},
+            {"subject":"Mechanical","title":"Coefficient of Performance (COP)","url":"assets/videos/Coefficient%20of%20Performance%20(COP).mp4","thumb":"assets/thumbnails/Coefficient%20of%20Performance%20(COP).jpg"},
+            {"subject":"Mechanical","title":"Psychrometric Humidity Ratio and Relative Humidity","url":"assets/videos/Absolute_Humidity_vs_Relative_Humidity.mp4","thumb":"assets/thumbnails/Absolute_Humidity_vs_Relative_Humidity.jpg"},
+            {"subject":"Mechanical","title":"Psychrometric Chart","url":"assets/videos/Psychrometric_Chart.mp4","thumb":"assets/thumbnails/Psychrometric_Chart.jpg"},
+            {"subject":"Mechanical","title":"Dry-bulb, Wet-bulb and dew-point temperature","url":"assets/videos/Dry_Bulb_Wet_Bulb_and_Dew_Point_Temperature.mp4","thumb":"assets/thumbnails/Dry_Bulb_Wet_Bulb_and_Dew_Point_Temperature.jpg"},
+            {"subject":"Mechanical","title":"HVAC Processes","url":"assets/videos/HVAC_Processes.mp4","thumb":"assets/thumbnails/HVAC_Processes.jpg"},
+            {"subject":"Mechanical","title":"Conduction Through a Cylindrical Wall","url":"assets/videos/Conduction_Through_a_Cylindrical_Wall.mp4","thumb":"assets/thumbnails/Conduction_Through_a_Cylindrical_Wall.jpg"},
+            {"subject":"Mechanical","title":"Thermal resistance of an object","url":"assets/videos/Thermal_Resistance_of_an_Object.mp4","thumb":"assets/thumbnails/Thermal_Resistance_of_an_Object.jpg"},
+            {"subject":"Mechanical","title":"Newton’s Law of Cooling (Convective Heat Transfer)","url":"assets/videos/Newtons_Law_of_Cooling.mp4","thumb":"assets/thumbnails/Newtons_Law_of_Cooling.jpg"},
+            {"subject":"Mechanical","title":"Stefan-Boltzmann Law of Thermal Radiation","url":"assets/videos/Stefan_Boltzmann_Law.mp4","thumb":"assets/thumbnails/Stefan_Boltzmann_Law.jpg"},
+            {"subject":"Mechanical","title":"Radiation View Factor Reciprocity Relation","url":"assets/videos/Radiation_View_Factor_Reciprocity_Relation.mp4","thumb":"assets/thumbnails/Radiation_View_Factor_Reciprocity_Relation.jpg"},
+            {"subject":"Mechanical","title":"Black Body vs. Grey Body vs. Opaque Body","url":"assets/videos/Black_Body_vs_Grey_Body_vs_Opaque_Body.mp4","thumb":"assets/thumbnails/Black_Body_vs_Grey_Body_vs_Opaque_Body.jpg"},
+            {"subject":"Mechanical","title":"Net Energy Exchange by Radiation between Two Bodies","url":"assets/videos/Net_Energy_Exchange_by_Radiation_between_Two_Bodies.mp4","thumb":"assets/thumbnails/Net_Energy_Exchange_by_Radiation_between_Two_Bodies.jpg"},
+            {"subject":"Mechanical","title":"Biot Number for Transient Conduction","url":"assets/videos/Biot_Number_for_Transient_Conduction.mp4","thumb":"assets/thumbnails/Biot_Number_for_Transient_Conduction.jpg"},
+            {"subject":"Mechanical","title":"Log Mean Temperature Difference (LMTD Heat Exchangers)","url":"assets/videos/LMTD.mp4","thumb":"assets/thumbnails/LMTD.jpg"},
+            {"subject":"Mechanical","title":"Effectiveness-NTU Method for Heat Exchangers","url":"assets/videos/Effectiveness_NTU_Method_for_Heat_Exchangers.mp4","thumb":"assets/thumbnails/Effectiveness_NTU_Method_for_Heat_Exchangers.jpg"},
+            {"subject":"Mechanical","title":"Strain Gauge Gauge Factor Equation","url":"assets/videos/Strain_Gauge_Gauge_Factor_Equation.mp4","thumb":"assets/thumbnails/Strain_Gauge_Gauge_Factor_Equation.jpg"},
+            {"subject":"Mechanical","title":"Temperature Sensors: Thermocouple vs. RTD vs. Thermistor","url":"assets/videos/Temperature_Sensors_Thermocouple_vs_RTD_vs_Thermistor.mp4","thumb":"assets/thumbnails/Temperature_Sensors_Thermocouple_vs_RTD_vs_Thermistor.jpg"},
+            {"subject":"Mechanical","title":"First-Order Sensor Dynamic Step Response","url":"assets/videos/First_Order_Sensor_Dynamic_Step_Response.mp4","thumb":"assets/thumbnails/First_Order_Sensor_Dynamic_Step_Response.jpg"},
+            {"subject":"Mechanical","title":"Control Systems (Closed-Loop Transfer Function and Block Diagrams)","url":"assets/videos/Control_Systems.mp4","thumb":"assets/thumbnails/Control_Systems.jpg"},
+            {"subject":"Mechanical","title":"Modified Goodman Fatigue Criterion (Fluctuating Stresses)","url":"assets/videos/Modified_Goodman_Fatigue_Failure_Criterion.mp4","thumb":"assets/thumbnails/Modified_Goodman_Fatigue_Failure_Criterion.jpg"},
+            {"subject":"Mechanical","title":"Soderberg Theory","url":"assets/videos/Soderberg_Theory.mp4","thumb":"assets/thumbnails/Soderberg_Theory.jpg"},
+            {"subject":"Mechanical","title":"Distortion Energy Theory (von Mises Yield Criterion for Ductile Metals","url":"assets/videos/Distortion%20Energy%20Theory%20(von%20Mises%20Yield%20Criterion%20for%20Ductile%20Metals).mp4","thumb":"assets/thumbnails/Distortion%20Energy%20Theory%20(von%20Mises%20Yield%20Criterion%20for%20Ductile%20Metals).jpg"},
+            {"subject":"Mechanical","title":"Equivalent Spring Stiffness for Springs in Parallel and Series","url":"assets/videos/Springs_in_series_and_springs_in_parallel.mp4","thumb":"assets/thumbnails/Springs_in_series_and_springs_in_parallel.jpg"},
+            {"subject":"Mechanical","title":"Rolling Element Bearing Rated Life ($L_{10}$)","url":"assets/videos/Rolling_Element_Bearing_Rated_Life_L10.mp4","thumb":"assets/thumbnails/Rolling_Element_Bearing_Rated_Life_L10.jpg"},
+            {"subject":"Mechanical","title":"Power Screws Lifting Torque and Efficiency","url":"assets/videos/Power_Screws_Lifting_Torque_and_Efficiency.mp4","thumb":"assets/thumbnails/Power_Screws_Lifting_Torque_and_Efficiency.jpg"},
+            {"subject":"Mechanical","title":"Flat Belt Friction Equation (Capstan Formula)","url":"assets/videos/Flat_Belt_Friction_Equation_Capstan_Formula.mp4","thumb":"assets/thumbnails/Flat_Belt_Friction_Equation_Capstan_Formula.jpg"},
+            {"subject":"Mechanical","title":"First Angle vs. Third Angle Projection","url":"assets/videos/First_Angle_vs_Third_Angle_Projection.mp4","thumb":"assets/thumbnails/First_Angle_vs_Third_Angle_Projection.jpg"},
+            {"subject":"Mechanical","title":"Properties of Normal Distribution","url":"assets/videos/Properties_of_Normal_Distribution.mp4","thumb":"assets/thumbnails/Properties_of_Normal_Distribution.jpg"},
+            {"subject":"Mechanical","title":"When to Use Normal Distribution vs. Student's t-Distribution","url":"assets/videos/When%20to%20use%20Normal%20distribution%20vs%20t-distribution.mp4","thumb":"assets/thumbnails/When%20to%20use%20Normal%20distribution%20vs%20t-distribution.jpg"},
+            {"subject":"Mechanical","title":"Constant Acceleration Rotational Motion Equations","url":"assets/videos/Constant_Acceleration_Rotational_Motion_Equations.mp4","thumb":"assets/thumbnails/Constant_Acceleration_Rotational_Motion_Equations.jpg"},
+            {"subject":"Mechanical","title":"Instantaneous Centers of Various Types of Links","url":"assets/videos/Instantaneous_Centers_of_Various_Types_of_Links.mp4","thumb":"assets/thumbnails/Instantaneous_Centers_of_Various_Types_of_Links.jpg"},
+            {"subject":"Mechanical","title":"Expected Value and Variance of a Linear Combination of Variables","url":"assets/videos/Expected_Value_and_Variance_of_a_Linear_Combination_of_Variables.mp4","thumb":"assets/thumbnails/Expected_Value_and_Variance_of_a_Linear_Combination_of_Variables.jpg"},
+            {"subject":"Mechanical","title":"Slip of an Induction Machine","url":"assets/videos/Slip_of_an_induction_machine.mp4","thumb":"assets/thumbnails/Slip_of_an_induction_machine.jpg"},
+            {"subject":"Mechanical","title":"Fundamental Trigonometric Identities","url":"assets/videos/Trigonometric_identities.mp4","thumb":"assets/thumbnails/Trigonometric_identities.jpg"},
+            {"subject":"Mechanical","title":"Important Points and Properties of an Ellipse","url":"assets/videos/Important_Points_of_an_Ellipse.mp4","thumb":"assets/thumbnails/Important_Points_of_an_Ellipse.jpg"},
+            {"subject":"Mechanical","title":"Basic Rules of Derivatives (Differential Calculus)","url":"assets/videos/Basic_rules_of_derivatives.mp4","thumb":"assets/thumbnails/Basic_rules_of_derivatives.jpg"},
+            {"subject":"Mechanical","title":"Instantaneous Velocity and Acceleration","url":"assets/videos/Instantaneous_Velocity_and_Acceleration.mp4","thumb":"assets/thumbnails/Instantaneous_Velocity_and_Acceleration.jpg"},
+            {"subject":"Mechanical","title":"Radius of Curvature Formula in Terms of First and Second Derivatives","url":"assets/videos/Radius_of_Curvature_Formula_in_Terms_of_First_and_Second_Derivatives.mp4","thumb":"assets/thumbnails/Radius_of_Curvature_Formula_in_Terms_of_First_and_Second_Derivatives.jpg"},
+            {"subject":"Mechanical","title":"Newton's Second Law for a Particle","url":"assets/videos/Newton_s_Second_Law_for_a_Particle.mp4","thumb":"assets/thumbnails/Newton_s_Second_Law_for_a_Particle.jpg"},
+            {"subject":"Mechanical","title":"Corrosion Terminology","url":"assets/videos/Corrosion_Terminology.mp4","thumb":"assets/thumbnails/Corrosion_Terminology.jpg"},
+            {"subject":"Mechanical","title":"Difference between Quenching and Annealing","url":"assets/videos/Difference_between_quenching_and_annealing.mp4","thumb":"assets/thumbnails/Difference_between_quenching_and_annealing.jpg"},
+            {"subject":"Mechanical","title":"Specific Gravity (Relative Density)","url":"assets/videos/Specific_Gravity.mp4","thumb":"assets/thumbnails/Specific_Gravity.jpg"},
+            {"subject":"Mechanical","title":"Design Patent vs. Utility Patent","url":"assets/videos/Design_patent_vs_utility_patent.mp4","thumb":"assets/thumbnails/Design_patent_vs_utility_patent.jpg"},
+            {"subject":"Mechanical","title":"Capacitance of a Parallel Plate Capacitor","url":"assets/videos/Capacitance_of_a_parallel_plate_capacitor.mp4","thumb":"assets/thumbnails/Capacitance_of_a_parallel_plate_capacitor.jpg"},
+            {"subject":"Mechanical","title":"Piezoelectric Effect","url":"assets/videos/Piezoelectric_effect.mp4","thumb":"assets/thumbnails/Piezoelectric_effect.jpg"},
+            {"subject":"Mechanical","title":"Fourier Series: Trigonometric and Compact Harmonic Forms","url":"assets/videos/Fourier_Series.mp4","thumb":"assets/thumbnails/Fourier_Series.jpg"},
+            {"subject":"Mechanical","title":"Trigonometric Addition and Subtraction Formulas","url":"assets/videos/Trigonometric_Addition_Formulas.mp4","thumb":"assets/thumbnails/Trigonometric_Addition_Formulas.jpg"},
+            {"subject":"Mechanical","title":"Law of Cosines for General Triangles","url":"assets/videos/Law_of_Cosines.mp4","thumb":"assets/thumbnails/Law_of_Cosines.jpg"},
+            {"subject":"Mechanical","title":"Trigonometric Ratios of Negative Angles (Odd-Even Identities)","url":"assets/videos/Trigonometric_Ratios_of_Negative_Angles.mp4","thumb":"assets/thumbnails/Trigonometric_Ratios_of_Negative_Angles.jpg"},
+            {"subject":"Mechanical","title":"Geometric Mean and Compounded Growth Rates","url":"assets/videos/Geometric_Mean.mp4","thumb":"assets/thumbnails/Geometric_Mean.jpg"},
+            {"subject":"Mechanical","title":"Sunk Costs Principle in Engineering Economic Analysis","url":"assets/videos/Sunk_Costs.mp4","thumb":"assets/thumbnails/Sunk_Costs.jpg"},
+            {"subject":"Mechanical","title":"Overhead Rate Allocation and Indirect Cost Analysis","url":"assets/videos/Overhead_Analysis.mp4","thumb":"assets/thumbnails/Overhead_Analysis.jpg"},
+            {"subject":"Mechanical","title":"Coulomb’s Law of Electrostatic Force and Field Intensity","url":"assets/videos/Coulombs_Law_in_electrostatics.mp4","thumb":"assets/thumbnails/Coulombs_Law_in_electrostatics.jpg"},
+            {"subject":"Mechanical","title":"Incremental Costs and Differential Economic Analysis","url":"assets/videos/Incremental_Costs.mp4","thumb":"assets/thumbnails/Incremental_Costs.jpg"},
+            {"subject":"Mechanical","title":"Ethical and Legal Considerations in Engineering Practice","url":"assets/videos/Ethical_and_Legal_Considerations.mp4","thumb":"assets/thumbnails/Ethical_and_Legal_Considerations.jpg"},
+            {"subject":"Mechanical","title":"Professional and Technical Societies in Engineering","url":"assets/videos/Professional_and_Technical_Societies.mp4","thumb":"assets/thumbnails/Professional_and_Technical_Societies.jpg"},
+            {"subject":"Mechanical","title":"Elastomers and Fibres (Polymeric Materials)","url":"assets/videos/Elastomers_and_Fibres.mp4","thumb":"assets/thumbnails/Elastomers_and_Fibres.jpg"},
+            {"subject":"Mechanical","title":"Stainless Steel Metallurgy and Passivation","url":"assets/videos/Stainless_Steel.mp4","thumb":"assets/thumbnails/Stainless_Steel.jpg"},
+            {"subject":"Mechanical","title":"Cast Iron Microstructures and Graphite Morphology","url":"assets/videos/Cast_Iron.mp4","thumb":"assets/thumbnails/Cast_Iron.jpg"},
+            {"subject":"Mechanical","title":"Kinematic Inversion of Mechanisms and Grashof Criterion","url":"assets/videos/Inversion_of_a_Mechanism.mp4","thumb":"assets/thumbnails/Inversion_of_a_Mechanism.jpg"},
+            {"subject":"Mechanical","title":"Ceramics (Structure, Properties, and Processing)","url":"assets/videos/Ceramics.mp4","thumb":"assets/thumbnails/Ceramics.jpg"},
+            {"subject":"Mechanical","title":"Heat Transfer Through Composite Plane Wall","url":"assets/videos/Heat_transfer_through_Composite_Plane_Wall.mp4","thumb":"assets/thumbnails/Heat_transfer_through_Composite_Plane_Wall.jpg"},
+            {"subject":"Mechanical","title":"Heat Transfer Through Fins (Extended Surfaces)","url":"assets/videos/Heat_transfer_through_Fins.mp4","thumb":"assets/thumbnails/Heat_transfer_through_Fins.jpg"},
+            {"subject":"Mechanical","title":"Inflation: Fisher’s Equation","url":"assets/videos/Inflation_Fishers_equation.mp4","thumb":"assets/thumbnails/Inflation_Fishers_equation.jpg"},
+            {"subject":"Mechanical","title":"Dimensionless Numbers in Fluid Mechanics and Heat Transfer","url":"assets/videos/Dimensionless_numbers.mp4","thumb":"assets/thumbnails/Dimensionless_numbers.jpg"},
+            {"subject":"Mechanical","title":"Types of Convection (Natural, Forced, and Phase Change)","url":"assets/videos/Types_of_convection.mp4","thumb":"assets/thumbnails/Types_of_convection.jpg"},
+            {"subject":"Mechanical","title":"Static vs. Kinetic Friction (Coulomb Friction Laws)","url":"assets/videos/Static_vs_kinetic_friction.mp4","thumb":"assets/thumbnails/Static_vs_kinetic_friction.jpg"},
+            {"subject":"Mechanical","title":"Elastic vs. Inelastic Collisions","url":"assets/videos/Elastic_vs_inelastic_collision.mp4","thumb":"assets/thumbnails/Elastic_vs_inelastic_collision.jpg"},
+            {"subject":"Mechanical","title":"Damped Free Vibrations (SDOF System Response)","url":"assets/videos/Damped_Free_Vibrations.mp4","thumb":"assets/thumbnails/Damped_Free_Vibrations.jpg"},
+            {"subject":"Mechanical","title":"Third Law of Thermodynamics (Absolute Entropy and Absolute Zero)","url":"assets/videos/Third_Law_of_Thermodynamics.mp4","thumb":"assets/thumbnails/Third_Law_of_Thermodynamics.jpg"},
+            {"subject":"Mechanical","title":"Second Law of Thermodynamics (Clausius, Kelvin-Planck, and Entropy)","url":"assets/videos/Second_Law_of_Thermodynamics.mp4","thumb":"assets/thumbnails/Second_Law_of_Thermodynamics.jpg"},
+            {"subject":"Mechanical","title":"Mayer’s Formula for Specific Heats ($c_p - c_v = R$)","url":"assets/videos/Meyers_formula_for_specific_heats.mp4","thumb":"assets/thumbnails/Meyers_formula_for_specific_heats.jpg"},
+            {"subject":"Mechanical","title":"Permutations with Repetition (Multinomial Permutations)","url":"assets/videos/Permutations_with_Repetition.mp4","thumb":"assets/thumbnails/Permutations_with_Repetition.jpg"},
+            {"subject":"Mechanical","title":"Flowchart Symbols (Algorithms and Logic Development)","url":"assets/videos/Flowchart_Symbols.mp4","thumb":"assets/thumbnails/Flowchart_Symbols.jpg"},
+            {"subject":"Mechanical","title":"Methods for Controlling Corrosion","url":"assets/videos/Methods_for_Controlling_Corrosion.mp4","thumb":"assets/thumbnails/Methods_for_Controlling_Corrosion.jpg"},
+            {"subject":"Mechanical","title":"Feature Control Frame in Manufacturing (GD&T)","url":"assets/videos/Feature_Control_Frame_in_Manufacturing.mp4","thumb":"assets/thumbnails/Feature_Control_Frame_in_Manufacturing.jpg"},
+            {"subject":"Mechanical","title":"Pseudocode (Algorithm Specification and Control Flow)","url":"assets/videos/Pseudocode.mp4","thumb":"assets/thumbnails/Pseudocode.jpg"},
+            {"subject":"Mechanical","title":"Trademarks and Service Marks in Intellectual Property","url":"assets/videos/Trademarks.mp4","thumb":"assets/thumbnails/Trademarks.jpg"},
+            {"subject":"Mechanical","title":"Derivative of Logarithmic Functions (Differential Calculus)","url":"assets/videos/Derivative_of_Logarithmic_Functions.mp4","thumb":"assets/thumbnails/Derivative_of_Logarithmic_Functions.jpg"},
+            {"subject":"Mechanical","title":"Indefinite Integrals (Antiderivatives and Integration Constants)","url":"assets/videos/Indefinite_Integrals.mp4","thumb":"assets/thumbnails/Indefinite_Integrals.jpg"},
+            {"subject":"Mechanical","title":"Components of a Pneumatic System (Compressor, FRL, Valves, and Actuato","url":"assets/videos/Components_of_a_Pneumatic_System.mp4","thumb":"assets/thumbnails/Components_of_a_Pneumatic_System.jpg"},
+            {"subject":"Mechanical","title":"Components of a Hydraulic System (Reservoir, Pump, Relief Valve, Direc","url":"assets/videos/Components_of_a_Hydraulic_System.mp4","thumb":"assets/thumbnails/Components_of_a_Hydraulic_System.jpg"},
+            {"subject":"Mechanical","title":"Applying Boundary Conditions in Differential Equations (Initial vs Bou","url":"assets/videos/Applying_Boundary_Conditions_in_Differential_Equations.mp4","thumb":"assets/thumbnails/Applying_Boundary_Conditions_in_Differential_Equations.jpg"},
+            {"subject":"Mechanical","title":"Sustainability and Environmental Stewardship in Engineering Ethics","url":"assets/videos/Sustainability.mp4","thumb":"assets/thumbnails/Sustainability.jpg"},
+            {"subject":"Mechanical","title":"Depreciation Methods, Book Value, and Tax Deductions (SL, MACRS, and D","url":"assets/videos/Depreciation.mp4","thumb":"assets/thumbnails/Depreciation.jpg"},
+            {"subject":"Mechanical","title":"Types of Cash Flows (Single Amounts, Uniform Series, and Gradient Seri","url":"assets/videos/Types_of_Cash_Flows.mp4","thumb":"assets/thumbnails/Types_of_Cash_Flows.jpg"},
+            {"subject":"Mechanical","title":"Types of Springs (Helical Compression, Extension, Torsion, Belleville,","url":"assets/videos/Types_of_Springs.mp4","thumb":"assets/thumbnails/Types_of_Springs.jpg"},
+            {"subject":"Mechanical","title":"Valves in Fluid Power Systems (Directional, Flow, Relief, and Logic Co","url":"assets/videos/Valves.mp4","thumb":"assets/thumbnails/Valves.jpg"},
+            {"subject":"Mechanical","title":"Powder Metallurgy (Blending, Compaction, Sintering, and Secondary Sizi","url":"assets/videos/Powder_Metallurgy.mp4","thumb":"assets/thumbnails/Powder_Metallurgy.jpg"},
+            {"subject":"Mechanical","title":"Electrical Properties of Materials (Resistivity, Conductivity, Tempera","url":"assets/videos/Electrical_Properties_of_Material.mp4","thumb":"assets/thumbnails/Electrical_Properties_of_Material.jpg"},
+            {"subject":"Mechanical","title":"Non-Traditional Machining Processes (EDM, ECM, LBM, USM, and AJM)","url":"assets/videos/Non_Traditional_Machining_Processes.mp4","thumb":"assets/thumbnails/Non_Traditional_Machining_Processes.jpg"},
+            {"subject":"Mechanical","title":"Incomplete Combustion (Carbon Monoxide Formation, Air-Fuel Ratio, and ","url":"assets/videos/Incomplete_Combustion.mp4","thumb":"assets/thumbnails/Incomplete_Combustion.jpg"},
+            {"subject":"Mechanical","title":"Computer Numerical Control (CNC Machine Tool Architecture, G-Codes, M-","url":"assets/videos/CNC.mp4","thumb":"assets/thumbnails/CNC.jpg"},
+            {"subject":"Mechanical","title":"Material Selection Factors (Ashby Charts, Performance Indices, Cost-We","url":"assets/videos/Material_Selection_Factors.mp4","thumb":"assets/thumbnails/Material_Selection_Factors.jpg"},
+            {"subject":"Mechanical","title":"Limit Gauges (Taylor's Principle of Gauging, Go and No-Go Limit Gauges","url":"assets/videos/Limit_Gauges.mp4","thumb":"assets/thumbnails/Limit_Gauges.jpg"},
+            {"subject":"Mechanical","title":"Riveted Joints (Shear Failure, Bearing Crushing, Tensile Tearing, and ","url":"assets/videos/Riveted_Joints.mp4","thumb":"assets/thumbnails/Riveted_Joints.jpg"},
+            {"subject":"Mechanical","title":"Linear Variable Differential Transformer (LVDT Architecture, Working P","url":"assets/videos/LVDT.mp4","thumb":"assets/thumbnails/LVDT.jpg"},
+            {"subject":"Mechanical","title":"Cyclic Process in Thermodynamics (First Law of Thermodynamics for a Cy","url":"assets/videos/Cyclic_Process.mp4","thumb":"assets/thumbnails/Cyclic_Process.jpg"},
+            {"subject":"Mechanical","title":"Balanced Three-Phase Voltage Relations","url":"assets/videos/Balanced_Three_Phase_Voltage_Relations.mp4","thumb":"assets/thumbnails/Balanced_Three_Phase_Voltage_Relations.jpg"},
+            {"subject":"Civil","title":"Atterberg Limits and Plasticity Index","url":"assets/videos/Atterberg_Limits_and_Plasticity_Index.mp4","thumb":"assets/thumbnails/Atterberg_Limits_and_Plasticity_Index.jpg"},
+            {"subject":"Civil","title":"Compass Rule for Closed Traverse Balancing","url":"assets/videos/Compass_Rule_for_Closed_Traverse_Balancing.mp4","thumb":"assets/thumbnails/Compass_Rule_for_Closed_Traverse_Balancing.jpg"},
+            {"subject":"Civil","title":"Manning’s Equation for Open Channel Flow","url":"assets/videos/Mannings_Equation.mp4","thumb":"assets/thumbnails/Mannings_Equation.jpg"},
+            {"subject":"Civil","title":"Activated Sludge Mean Cell Residence Time (MCRT / $\\theta_c$)","url":"assets/videos/Activated_Sludge_Mean_Cell_Residence_Time.mp4","thumb":"assets/thumbnails/Activated_Sludge_Mean_Cell_Residence_Time.jpg"},
+            {"subject":"Civil","title":"Two-Dimensional Seepage through Flow Nets","url":"assets/videos/Two_Dimensional_Seepage_through_Flow_Nets.mp4","thumb":"assets/thumbnails/Two_Dimensional_Seepage_through_Flow_Nets.jpg"},
+            {"subject":"Civil","title":"2:1 Stress Distribution Method for Deep Loads","url":"assets/videos/2%20to%201%20Stress%20Distribution%20Method%20for%20Deep%20Loads.mp4","thumb":"assets/thumbnails/2%20to%201%20Stress%20Distribution%20Method%20for%20Deep%20Loads.jpg"},
+            {"subject":"Civil","title":"Stopping Sight Distance (SSD)","url":"assets/videos/Stopping_Sight_Distance.mp4","thumb":"assets/thumbnails/Stopping_Sight_Distance.jpg"},
+            {"subject":"Civil","title":"Water Chlorination Breakpoint Curve and Free vs. Combined Residuals","url":"assets/videos/Water_Chlorination_Breakpoint_Curve_and_Free_vs_Combined_Residuals.mp4","thumb":"assets/thumbnails/Water_Chlorination_Breakpoint_Curve_and_Free_vs_Combined_Residuals.jpg"},
+            {"subject":"Electrical and Computer","title":"Thevenin’s Equivalent Circuit Theorem","url":"assets/videos/Thevenin_Theorem.mp4","thumb":"assets/thumbnails/Thevenin_Theorem.jpg"},
+            {"subject":"Electrical and Computer","title":"Nyquist-Shannon Sampling Theorem","url":"assets/videos/Nyquist_Theorem.mp4","thumb":"assets/thumbnails/Nyquist_Theorem.jpg"},
+            {"subject":"Electrical and Computer","title":"Biot-Savart Law for Magnetic Fields","url":"assets/videos/Biot_Savart_Law_for_Magnetic_Fields.mp4","thumb":"assets/thumbnails/Biot_Savart_Law_for_Magnetic_Fields.jpg"},
+            {"subject":"Electrical and Computer","title":"Matrix of Relation (Zero-One Matrix of a Binary Relation)","url":"assets/videos/Matrix_of_Relation.mp4","thumb":"assets/thumbnails/Matrix_of_Relation.jpg"},
+            {"subject":"Chemical","title":"Exposure Limits","url":"assets/videos/Exposure_Limits.mp4","thumb":"assets/thumbnails/Exposure_Limits.jpg"},
+            {"subject":"Chemical","title":"Absorption and Stripping Factors and Kremser Equation","url":"assets/videos/Absorption_and_Stripping_Factors_and_Kremser_Equation.mp4","thumb":"assets/thumbnails/Absorption_and_Stripping_Factors_and_Kremser_Equation.jpg"},
+            {"subject":"Chemical","title":"Arrhenius Temperature Dependency of Rate Constants","url":"assets/videos/Arrhenius_Temperature_Dependency_of_Rate_Constants.mp4","thumb":"assets/thumbnails/Arrhenius_Temperature_Dependency_of_Rate_Constants.jpg"},
+            {"subject":"Chemical","title":"Batch Chemical Reactor Reaction Time Integral","url":"assets/videos/Batch_Chemical_Reactor_Reaction_Time_Integral.mp4","thumb":"assets/thumbnails/Batch_Chemical_Reactor_Reaction_Time_Integral.jpg"},
+            {"subject":"Chemical","title":"Carcinogens","url":"assets/videos/Carcinogens.mp4","thumb":"assets/thumbnails/Carcinogens.jpg"},
+            {"subject":"Industrial","title":"Little’s Law for Queueing & Work-in-Progress","url":"assets/videos/Littles_Law_for_Queueing_and_Work_in_Progress.mp4","thumb":"assets/thumbnails/Littles_Law_for_Queueing_and_Work_in_Progress.jpg"},
+            {"subject":"Industrial","title":"Assembly Line Balancing Efficiency & Balance Delay","url":"assets/videos/Assembly_Line_Balancing_Efficiency_Balance_Delay.mp4","thumb":"assets/thumbnails/Assembly_Line_Balancing_Efficiency_Balance_Delay.jpg"},
+            {"subject":"Industrial","title":"Anthropometric Design Principles for Ergonomics","url":"assets/videos/Anthropometric_Design_Principles_for_Ergonomics.mp4","thumb":"assets/thumbnails/Anthropometric_Design_Principles_for_Ergonomics.jpg"},
+            {"subject":"Industrial","title":"Work Sampling Required Observations Sample Size","url":"assets/videos/Work_Sampling_Required_Observations_Sample_Size.mp4","thumb":"assets/thumbnails/Work_Sampling_Required_Observations_Sample_Size.jpg"},
+            {"subject":"Industrial","title":"Wright’s Learning Curve Model","url":"assets/videos/Wrights_Learning_Curve_Model.mp4","thumb":"assets/thumbnails/Wrights_Learning_Curve_Model.jpg"},
+            {"subject":"Industrial","title":"Series System Reliability Modeling","url":"assets/videos/Series_System_Reliability_Modeling.mp4","thumb":"assets/thumbnails/Series_System_Reliability_Modeling.jpg"},
+            {"subject":"Environmental","title":"Atmospheric Lapse Rates and Plume Behavior","url":"assets/videos/Atmospheric_Lapse_Rates_and_Plume_Behavior.mp4","thumb":"assets/thumbnails/Atmospheric_Lapse_Rates_and_Plume_Behavior.jpg"},
+            {"subject":"Environmental","title":"Aquifer Transmissivity and Storage Coefficient","url":"assets/videos/Aquifer_Transmissivity_and_Storage_Coefficient.mp4","thumb":"assets/thumbnails/Aquifer_Transmissivity_and_Storage_Coefficient.jpg"},
+            {"subject":"Other","title":"Zero-Force Members in Trusses","url":"assets/videos/Truss%20Zero-Force%20Member%20Inspection%20Rules.mp4","thumb":"assets/thumbnails/Truss%20Zero-Force%20Member%20Inspection%20Rules.jpg"},
+            {"subject":"Other","title":"Orifice","url":"assets/videos/Orifice.mp4","thumb":"assets/thumbnails/Orifice.jpg"},
+            {"subject":"Engineering","title":"5S Lean Methodology Sort Set in Order Shine Standardize Sustain","url":"assets/videos/5S_Lean_Methodology_Sort_Set_in_Order_Shine_Standardize_Sustain.mp4","thumb":"assets/thumbnails/5S_Lean_Methodology_Sort_Set_in_Order_Shine_Standardize_Sustain.jpg"},
+            {"subject":"Engineering","title":"AASHTO Flexible Pavement Structural Number SN Equation","url":"assets/videos/AASHTO_Flexible_Pavement_Structural_Number_SN_Equation.mp4","thumb":"assets/thumbnails/AASHTO_Flexible_Pavement_Structural_Number_SN_Equation.jpg"},
+            {"subject":"Engineering","title":"Air Pollutant Concentration Conversion ppm to ug m3","url":"assets/videos/Air_Pollutant_Concentration_Conversion_ppm_to_ug_m3.mp4","thumb":"assets/thumbnails/Air_Pollutant_Concentration_Conversion_ppm_to_ug_m3.jpg"},
+            {"subject":"Engineering","title":"De Moivers Theorem","url":"assets/videos/De_Moivers_Theorem.mp4","thumb":"assets/thumbnails/De_Moivers_Theorem.jpg"},
+            {"subject":"Engineering","title":"Expected Value","url":"assets/videos/Expected_Value.mp4","thumb":"assets/thumbnails/Expected_Value.jpg"},
+            {"subject":"Engineering","title":"Intellectual Property","url":"assets/videos/Intellectual%20Property.mp4","thumb":"assets/thumbnails/Intellectual%20Property.jpg"},
+            {"subject":"Engineering","title":"Intellectual Property","url":"assets/videos/Intellectual_Property.mp4","thumb":"assets/thumbnails/Intellectual_Property.jpg"},
+            {"subject":"Engineering","title":"Lami's Theorem for Concurrent Forces","url":"assets/videos/Lami's%20Theorem%20for%20Concurrent%20Forces.mp4","thumb":"assets/thumbnails/Lami's%20Theorem%20for%20Concurrent%20Forces.jpg"},
+            {"subject":"Engineering","title":"Limits","url":"assets/videos/Limits.mp4","thumb":"assets/thumbnails/Limits.jpg"},
+            {"subject":"Engineering","title":"MACRS","url":"assets/videos/MACRS.mp4","thumb":"assets/thumbnails/MACRS.jpg"},
+            {"subject":"Engineering","title":"Maximum Normal Stress Theory Rankine Criterion for Brittle Materials","url":"assets/videos/Maximum_Normal_Stress_Theory_Rankine_Criterion_for_Brittle_Materials.mp4","thumb":"assets/thumbnails/Maximum_Normal_Stress_Theory_Rankine_Criterion_for_Brittle_Materials.jpg"},
+            {"subject":"Engineering","title":"NCEES Model Rules of Professional Conduct","url":"assets/videos/NCEES_Model_Rules_of_Professional_Conduct.mp4","thumb":"assets/thumbnails/NCEES_Model_Rules_of_Professional_Conduct.jpg"},
+            {"subject":"Engineering","title":"Newton's Method for Root Extraction","url":"assets/videos/Newton's%20Method%20for%20Root%20Extraction.mp4","thumb":"assets/thumbnails/Newton's%20Method%20for%20Root%20Extraction.jpg"},
+            {"subject":"Engineering","title":"Parallel and Perpendicular Lines","url":"assets/videos/Parallel_and_Perpendicular_Lines.mp4","thumb":"assets/thumbnails/Parallel_and_Perpendicular_Lines.jpg"},
+            {"subject":"Engineering","title":"Properties for Two Phase vapor liquid Systems","url":"assets/videos/Properties_for_Two_Phase_vapor_liquid_Systems.mp4","thumb":"assets/thumbnails/Properties_for_Two_Phase_vapor_liquid_Systems.jpg"},
+            {"subject":"Engineering","title":"Simpsons Rule","url":"assets/videos/Simpsons_Rule.mp4","thumb":"assets/thumbnails/Simpsons_Rule.jpg"},
+            {"subject":"Engineering","title":"Surface Areas of Basic Shapes Cylinder Cube Cone Sphere","url":"assets/videos/Surface_Areas_of_Basic_Shapes_Cylinder_Cube_Cone_Sphere.mp4","thumb":"assets/thumbnails/Surface_Areas_of_Basic_Shapes_Cylinder_Cube_Cone_Sphere.jpg"},
+            {"subject":"Engineering","title":"Types of bearings","url":"assets/videos/Types_of_bearings.mp4","thumb":"assets/thumbnails/Types_of_bearings.jpg"},
+            {"subject":"Engineering","title":"Types of Fits","url":"assets/videos/Types_of_Fits.mp4","thumb":"assets/thumbnails/Types_of_Fits.jpg"},
+            {"subject":"Engineering","title":"Types of Gears","url":"assets/videos/Types_of_Gears.mp4","thumb":"assets/thumbnails/Types_of_Gears.jpg"},
+            {"subject":"Engineering","title":"Unified Soil Classification System USCS Grain Size Criteria","url":"assets/videos/Unified_Soil_Classification_System_USCS_Grain_Size_Criteria.mp4","thumb":"assets/thumbnails/Unified_Soil_Classification_System_USCS_Grain_Size_Criteria.jpg"},
+            {"subject":"Engineering","title":"Uniform Circular Motion Centripetal Acceleration and Force","url":"assets/videos/Uniform_Circular_Motion_Centripetal_Acceleration_and_Force.mp4","thumb":"assets/thumbnails/Uniform_Circular_Motion_Centripetal_Acceleration_and_Force.jpg"},
+            {"subject":"Engineering","title":"When to Use Normal Distribution vs t Distribution","url":"assets/videos/When_to_Use_Normal_Distribution_vs_t_Distribution.mp4","thumb":"assets/thumbnails/When_to_Use_Normal_Distribution_vs_t_Distribution.jpg"},
+            {"subject":"Engineering","title":"Work Sampling Required Observations Sample Size","url":"assets/videos/Work%20Sampling%20Required%20Observations%20Sample%20Size.mp4","thumb":"assets/thumbnails/Work%20Sampling%20Required%20Observations%20Sample%20Size.jpg"}
         ];
 
         let currentHeroVideoIdx = -1;
         let currentFlankedIndices = [1, 2];
         let isHeroVideoListenerAttached = false;
+        let heroShuffleQueue = [];
+
+        function resolveHeroClipUrl(url) {
+            if (!url) return '';
+            if (typeof window !== 'undefined' && window.location.hostname.endsWith('github.io') && !/^https?:\/\//i.test(url)) {
+                return 'https://raw.githubusercontent.com/pacificocean11/Engg-Prep/main/' + url.replace(/^\/+/, '');
+            }
+            return url;
+        }
+
+        function getNextRandomHeroIndex(excludeSet) {
+            if (HERO_VIDEOS.length === 0) return 0;
+            if (heroShuffleQueue.length === 0) {
+                heroShuffleQueue = Array.from({ length: HERO_VIDEOS.length }, (_, i) => i);
+                for (let i = heroShuffleQueue.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [heroShuffleQueue[i], heroShuffleQueue[j]] = [heroShuffleQueue[j], heroShuffleQueue[i]];
+                }
+            }
+            for (let k = 0; k < heroShuffleQueue.length; k++) {
+                const candidate = heroShuffleQueue[k];
+                if (!excludeSet || !excludeSet.has(candidate)) {
+                    heroShuffleQueue.splice(k, 1);
+                    return candidate;
+                }
+            }
+            return heroShuffleQueue.shift() ?? 0;
+        }
 
         function updateFlankedPreviews(activeIdx) {
-            currentFlankedIndices = [
-                (activeIdx + 1) % HERO_VIDEOS.length,
-                (activeIdx + 2) % HERO_VIDEOS.length
-            ];
+            const exclude = new Set([activeIdx]);
+            const idx0 = getNextRandomHeroIndex(exclude);
+            exclude.add(idx0);
+            const idx1 = getNextRandomHeroIndex(exclude);
+            currentFlankedIndices = [idx0, idx1];
 
             currentFlankedIndices.forEach((fIdx, slot) => {
                 const item = HERO_VIDEOS[fIdx];
@@ -1307,7 +1506,7 @@
                     imgEl.onerror = function() {
                         this.style.display = 'none';
                         if (vidEl && item.url) {
-                            vidEl.src = item.url + '#t=1.0';
+                            vidEl.src = resolveHeroClipUrl(item.url) + '#t=1.0';
                             vidEl.classList.remove('hidden');
                         }
                     };
@@ -1380,11 +1579,10 @@
             const subjectEl = document.getElementById('hero-video-subject-tag');
             if (!videoEl || HERO_VIDEOS.length === 0) return;
 
-            // Automatically advance to next lesson when current video finishes
+            // Automatically advance to next random lesson when current video finishes
             if (!isHeroVideoListenerAttached) {
                 videoEl.addEventListener('ended', () => {
-                    const nextIdx = (currentHeroVideoIdx + 1) % HERO_VIDEOS.length;
-                    window.playHeroVideoByIndex(nextIdx);
+                    window.pickRandomHeroVideo();
                 });
                 videoEl.addEventListener('play', () => window.updateHeroPlayUi(false));
                 videoEl.addEventListener('pause', () => window.updateHeroPlayUi(true));
@@ -1396,15 +1594,14 @@
 
             // Retain user's chosen sound preference (muted or unmuted)
             const wasMuted = videoEl.muted !== undefined ? videoEl.muted : true;
-            videoEl.src = current.url;
+            videoEl.src = resolveHeroClipUrl(current.url);
             videoEl.muted = wasMuted;
             
             // Gracefully handle missing/broken video files (e.g. 404 on remote host)
             videoEl.onerror = function() {
-                console.warn(`Video failed to load: ${current.url}. Auto-advancing to next video...`);
+                console.warn(`Video failed to load: ${current.url}. Auto-advancing to next random video...`);
                 setTimeout(() => {
-                    const nextIdx = (currentHeroVideoIdx + 1) % HERO_VIDEOS.length;
-                    window.playHeroVideoByIndex(nextIdx);
+                    window.pickRandomHeroVideo();
                 }, 800);
             };
 
@@ -1439,10 +1636,7 @@
         };
 
         window.pickRandomHeroVideo = function() {
-            let randIdx = Math.floor(Math.random() * HERO_VIDEOS.length);
-            if (HERO_VIDEOS.length > 1 && randIdx === currentHeroVideoIdx) {
-                randIdx = (randIdx + 1) % HERO_VIDEOS.length;
-            }
+            const randIdx = getNextRandomHeroIndex(new Set([currentHeroVideoIdx]));
             window.playHeroVideoByIndex(randIdx);
         };
 
