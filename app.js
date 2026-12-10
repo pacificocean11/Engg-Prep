@@ -9422,7 +9422,11 @@ const DISCIPLINE_SUBJECT_CONFIG = {
             if (url.startsWith('assets/videos/') || url.includes('raw.githubusercontent.com')) {
                 const filename = url.split('/').pop();
                 const decoded = decodeURIComponent(filename);
-                return `assets/videos/${encodeURI(decoded)}`;
+                const rel = `assets/videos/${encodeURI(decoded)}`;
+                if (typeof window !== 'undefined' && window.location.hostname.endsWith('github.io')) {
+                    return `https://raw.githubusercontent.com/pacificocean11/Engg-Prep/main/${rel}`;
+                }
+                return rel;
             }
             return url;
         }
