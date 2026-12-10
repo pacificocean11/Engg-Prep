@@ -520,12 +520,6 @@
     });
 
     window.initTvHub = function() {
-        if (!window.THEOREMS_BY_DISCIPLINE && typeof window.ensureTheoremsDataLoaded === 'function') {
-            window.ensureTheoremsDataLoaded(() => {
-                loadVideosForDiscipline();
-                renderFilterChips();
-            });
-        }
         loadVideosForDiscipline();
         renderFilterChips();
         showTvGrid();

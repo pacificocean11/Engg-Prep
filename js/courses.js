@@ -665,7 +665,7 @@
 
                     const avatarSrc = escapeHtml(video.avatar || 'assets/avatars/instructor.jpg');
                     const thumbContent = isInstructor
-                        ? `<img src="${avatarSrc}" alt="Instructor" loading="lazy" class="w-full h-full object-cover object-center">${isPlaying ? '<span class="absolute inset-0 bg-black/45 flex items-center justify-center text-white"><span class="material-symbols-outlined text-2xl">equalizer</span></span>' : ''}`
+                        ? `<img src="${avatarSrc}" alt="Instructor" class="w-full h-full object-cover object-center">${isPlaying ? '<span class="absolute inset-0 bg-black/45 flex items-center justify-center text-white"><span class="material-symbols-outlined text-2xl">equalizer</span></span>' : ''}`
                         : `<span class="material-symbols-outlined text-2xl">${tileIcon}</span>`;
 
                     return `
@@ -875,10 +875,6 @@
     }
 
     window.initCoursesPage = function() {
-        if (!window.LONG_VIDEOS_COURSES && typeof window.ensureCoursesDataLoaded === 'function') {
-            window.ensureCoursesDataLoaded(() => window.initCoursesPage());
-            return;
-        }
         if (!isCoursesEnabledForDiscipline()) {
             window.updateCoursesNavVisibility();
             return;
