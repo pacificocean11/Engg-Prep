@@ -841,6 +841,16 @@
                     renderCourseDetail(false);
                 }
             });
+            let userPaused = false;
+            playerEl.addEventListener('pause', () => {
+                if (!playerEl.ended && playerEl.readyState >= 3) userPaused = true;
+            });
+            playerEl.addEventListener('play', () => { userPaused = false; });
+            playerEl.addEventListener('stalled', () => {
+                if (!userPaused && !playerEl.ended && playerEl.paused) {
+                    playerEl.play().catch(() => {});
+                }
+            });
         }
 
         // Mark watched button
