@@ -1,0 +1,84 @@
+[
+  {
+    "number": 1,
+    "cleanTitle": "Mathematics",
+    "sourceFolder": "1. Math"
+  },
+  {
+    "number": 2,
+    "cleanTitle": "Probability and Statistics",
+    "sourceFolder": "2. Probability and Statistics"
+  },
+  {
+    "number": 3,
+    "cleanTitle": "Ethics and Professional Practice",
+    "sourceFolder": "3. Ethics and Professional Practice"
+  },
+  {
+    "number": 4,
+    "cleanTitle": "Chemistry",
+    "sourceFolder": null
+  },
+  {
+    "number": 5,
+    "cleanTitle": "Engineering Economics",
+    "sourceFolder": "4. Engineering Economics"
+  },
+  {
+    "number": 6,
+    "cleanTitle": "Safety, Health, and Environment",
+    "sourceFolder": null
+  },
+  {
+    "number": 7,
+    "cleanTitle": "Electricity and Magnetism",
+    "sourceFolder": "5. Electricity and Magnetism"
+  },
+  {
+    "number": 8,
+    "cleanTitle": "Statics",
+    "sourceFolder": "6. Statics"
+  },
+  {
+    "number": 9,
+    "cleanTitle": "Dynamics, Kinematics and Vibrations",
+    "sourceFolder": "7. Dynamics, Kinematics and Vibrations"
+  },
+  {
+    "number": 10,
+    "cleanTitle": "Mechanics of Materials",
+    "sourceFolder": "8. Mechanics of Materials"
+  },
+  {
+    "number": 11,
+    "cleanTitle": "Material Properties and Processing",
+    "sourceFolder": "9. Material Properties and Processing"
+  },
+  {
+    "number": 12,
+    "cleanTitle": "Fluid Mechanics",
+    "sourceFolder": "10. Fluid Mechanics"
+  },
+  {
+    "number": 13,
+    "cleanTitle": "Thermodynamics and Heat Transfer",
+    "sources": [
+      {
+        "folder": "11. Thermodynamics"
+      },
+      {
+        "folder": "12. Heat Transfer",
+        "includeChapters": [
+          "12A. Conduction",
+          "12B. Convection",
+          "12C. Radiation"
+        ]
+      }
+    ]
+  },
+  {
+    "number": 14,
+    "cleanTitle": "Measurements, Instrumentation and Controls",
+    "sourceFolder": "13. Measurement, Instrumentation and Controls"
+  }
+]
