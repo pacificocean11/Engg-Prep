@@ -1,4 +1,4 @@
-const CACHE_NAME = 'engg-prep-cache-v326';
+const CACHE_NAME = 'engg-prep-cache-v327';
 const APP_SHELL = [
   './',
   './index.html',
@@ -69,6 +69,11 @@ self.addEventListener('fetch', event => {
 
   // Skip chrome-extension requests
   if (event.request.url.startsWith('chrome-extension://')) return;
+
+  // Let Long Videos stream natively via browser HTTP/2 range requests without SW proxy overhead
+  if (event.request.url.includes('Long%20Videos') || event.request.url.includes('Long Videos')) {
+    return;
+  }
 
     // Handle video streaming: check offline videos cache first, otherwise stream natively online
   if (event.request.url.includes('.mp4') || event.request.destination === 'video') {
