@@ -13,6 +13,7 @@
         'mathematics': { icon: 'functions', accent: 'from-rose-500/20 to-pink-500/10 text-[#be0055] dark:text-pink-400', tile: 'bg-rose-100 dark:bg-rose-950/60', group: 'math-science', desc: 'Foundational engineering mathematics: complex numbers, logarithms, analytic geometry, calculus, differential equations, linear algebra, and numerical methods.' },
         'probability and statistics': { icon: 'query_stats', accent: 'from-amber-500/20 to-orange-500/10 text-amber-600 dark:text-amber-400', tile: 'bg-amber-100 dark:bg-amber-950/60', group: 'math-science', desc: 'Probability distributions, central tendency, dispersion, expected value, regression, and goodness-of-fit analysis for FE exam problems.' },
         'ethics and professional practice': { icon: 'gavel', accent: 'from-emerald-500/20 to-teal-500/10 text-emerald-600 dark:text-emerald-400', tile: 'bg-emerald-100 dark:bg-emerald-950/60', group: 'math-science', desc: 'Codes of ethics, public health and safety, intellectual property, and societal responsibilities of professional engineers.' },
+        'chemistry': { icon: 'science', accent: 'from-emerald-500/20 to-teal-500/10 text-emerald-600 dark:text-emerald-400', tile: 'bg-emerald-100 dark:bg-emerald-950/60', group: 'math-science', desc: 'Periodic table, chemical reactions, stoichiometry, equilibrium, acids and bases, and foundational chemistry.' },
         'chemistry and biology': { icon: 'science', accent: 'from-emerald-500/20 to-teal-500/10 text-emerald-600 dark:text-emerald-400', tile: 'bg-emerald-100 dark:bg-emerald-950/60', group: 'math-science', desc: 'Periodic table, chemical reactions, stoichiometry, equilibrium, acids and bases, and foundational biological systems.' },
         'safety, health, and environment': { icon: 'health_and_safety', accent: 'from-teal-500/20 to-emerald-500/10 text-teal-600 dark:text-teal-400', tile: 'bg-teal-100 dark:bg-teal-950/60', group: 'math-science', desc: 'Industrial hygiene, hazard identification, safety regulations, risk assessment, and environmental protection.' },
         'engineering economics': { icon: 'payments', accent: 'from-blue-500/20 to-indigo-500/10 text-blue-600 dark:text-blue-400', tile: 'bg-blue-100 dark:bg-blue-950/60', group: 'math-science', desc: 'Time value of money, cash flow types, cost breakdowns, depreciation, and economic project evaluation.' },
@@ -662,8 +663,9 @@
                         ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-[10px] font-bold leading-none shrink-0"><span class="material-symbols-outlined text-[12px]" style="font-variation-settings:'FILL' 1;">person</span>Instructor</span>`
                         : '';
 
+                    const avatarSrc = escapeHtml(video.avatar || 'assets/avatars/instructor.jpg');
                     const thumbContent = isInstructor
-                        ? `<img src="assets/avatars/instructor.jpg" alt="Instructor" class="w-full h-full object-cover object-center">${isPlaying ? '<span class="absolute inset-0 bg-black/45 flex items-center justify-center text-white"><span class="material-symbols-outlined text-2xl">equalizer</span></span>' : ''}`
+                        ? `<img src="${avatarSrc}" alt="Instructor" class="w-full h-full object-cover object-center">${isPlaying ? '<span class="absolute inset-0 bg-black/45 flex items-center justify-center text-white"><span class="material-symbols-outlined text-2xl">equalizer</span></span>' : ''}`
                         : `<span class="material-symbols-outlined text-2xl">${tileIcon}</span>`;
 
                     return `
