@@ -540,7 +540,11 @@
                 playerEl.classList.remove('hidden');
                 if (playerEl.getAttribute('data-video-id') !== activeVideo.id) {
                     playerEl.setAttribute('data-video-id', activeVideo.id);
-                    playerEl.src = activeVideo.src;
+                    const isGitHubPages = typeof window !== 'undefined' && window.location.hostname.endsWith('github.io');
+                    const rawSrc = activeVideo.src || '';
+                    playerEl.src = (isGitHubPages && rawSrc && !/^https?:\/\//i.test(rawSrc))
+                        ? `https://raw.githubusercontent.com/pacificocean11/Engg-Prep/main/${rawSrc.replace(/^\/+/, '')}`
+                        : rawSrc;
                     playerEl.load();
                 }
                 if (autoPlay) {
