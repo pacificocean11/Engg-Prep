@@ -41,7 +41,14 @@
   },
   {
     "number": 9,
-    "cleanTitle": "Surveying"
+    "cleanTitle": "Surveying",
+    "chapters": [
+      "9A. Angles, distances, and trigonometry",
+      "9B. Area computations",
+      "9C. Earthwork and volume computations",
+      "9D. Coordinate systems (e.g., state plane, latitude/longitude)",
+      "9E. Leveling (e.g., differential, elevations, percent grades)"
+    ]
   },
   {
     "number": 10,
