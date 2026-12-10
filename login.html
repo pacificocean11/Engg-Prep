@@ -110,7 +110,7 @@
                 <!-- Main Active Video Player -->
                 <div class="relative w-full rounded-[2rem] overflow-hidden shadow-2xl shadow-pink-500/10 border-[6px] border-white/80 bg-slate-950 aspect-video flex items-center justify-center group cursor-pointer" onclick="window.handleVideoClick(event)">
                     <!-- Video Element -->
-                    <video id="hero-preview-video" class="w-full h-full object-cover" autoplay muted playsinline preload="metadata">
+                    <video id="hero-preview-video" class="w-full h-full object-cover" autoplay muted playsinline preload="auto">
                     </video>
 
                     <!-- Center Play Overlay (Visible when Paused) -->
@@ -1568,20 +1568,28 @@
                 }, 800);
             };
 
+            videoEl.preload = 'auto';
             videoEl.load();
-            const playPromise = videoEl.play();
-            if (playPromise !== undefined) {
-                playPromise.then(() => {
-                    window.updateHeroPlayUi(false);
-                }).catch((err) => {
-                    console.warn('Autoplay prevented or interrupted, retrying muted:', err);
-                    videoEl.muted = true;
-                    videoEl.play().then(() => {
+            const startPlay = () => {
+                const playPromise = videoEl.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(() => {
                         window.updateHeroPlayUi(false);
-                    }).catch(() => {
-                        window.updateHeroPlayUi(true);
+                    }).catch((err) => {
+                        console.warn('Autoplay prevented or interrupted, retrying muted:', err);
+                        videoEl.muted = true;
+                        videoEl.play().then(() => {
+                            window.updateHeroPlayUi(false);
+                        }).catch(() => {
+                            window.updateHeroPlayUi(true);
+                        });
                     });
-                });
+                }
+            };
+            if (videoEl.readyState >= 3) {
+                startPlay();
+            } else {
+                videoEl.addEventListener('canplay', startPlay, { once: true });
             }
 
             if (titleEl) titleEl.innerText = current.title;
