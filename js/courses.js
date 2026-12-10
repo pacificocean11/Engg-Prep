@@ -875,6 +875,10 @@
     }
 
     window.initCoursesPage = function() {
+        if (!window.LONG_VIDEOS_COURSES && typeof window.ensureCoursesDataLoaded === 'function') {
+            window.ensureCoursesDataLoaded(() => window.initCoursesPage());
+            return;
+        }
         if (!isCoursesEnabledForDiscipline()) {
             window.updateCoursesNavVisibility();
             return;
