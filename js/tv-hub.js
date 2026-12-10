@@ -524,6 +524,10 @@
     });
 
     window.initTvHub = function() {
+        const tvNav = document.querySelector('li[data-page="tv"]');
+        if (tvNav && tvNav.classList.contains('hidden')) {
+            return;
+        }
         loadVideosForDiscipline();
         renderFilterChips();
         showTvGrid();
