@@ -1805,17 +1805,12 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
             };
             document.head.appendChild(s);
         };
-        if ('requestIdleCallback' in window) {
-            requestIdleCallback(() => setTimeout(window.loadSolvedProblemsData, 600), { timeout: 2500 });
-        } else {
-            setTimeout(window.loadSolvedProblemsData, 1000);
-        }
     </script>
     <script src="js/particles.js"></script>
     <script src="js/fe-theorems-data.js?v=6"></script>
     <script src="js/courses-data.js?v=12"></script>
     <script src="js/courses.js?v=1"></script>
-    <script src="app.js?v=179"></script>
+    <script src="app.js?v=181"></script>
     <script src="js/global-search.js"></script>
     <script src="js/onboarding.js"></script>
     <script src="js/achievements.js"></script>
@@ -2624,7 +2619,7 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
     </script>
 
     <script src="js/fe-simulator.js?v=5"></script>
-    <script src="js/tv-hub.js?v=7"></script>
+    <script src="js/tv-hub.js?v=8"></script>
 
 </body>
 
