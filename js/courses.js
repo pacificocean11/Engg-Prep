@@ -542,15 +542,23 @@
                     playerEl.setAttribute('data-video-id', activeVideo.id);
                     const isGitHubPages = typeof window !== 'undefined' && window.location.hostname.endsWith('github.io');
                     const rawSrc = activeVideo.src || '';
+                    playerEl.preload = 'auto';
                     playerEl.src = (isGitHubPages && rawSrc && !/^https?:\/\//i.test(rawSrc))
                         ? `https://raw.githubusercontent.com/pacificocean11/Engg-Prep/main/${rawSrc.replace(/^\/+/, '')}`
                         : rawSrc;
                     playerEl.load();
                 }
                 if (autoPlay) {
-                    const playPromise = playerEl.play();
-                    if (playPromise && typeof playPromise.catch === 'function') {
-                        playPromise.catch(() => {});
+                    const doPlay = () => {
+                        const playPromise = playerEl.play();
+                        if (playPromise && typeof playPromise.catch === 'function') {
+                            playPromise.catch(() => {});
+                        }
+                    };
+                    if (playerEl.readyState >= 3) {
+                        doPlay();
+                    } else {
+                        playerEl.addEventListener('canplay', doPlay, { once: true });
                     }
                 }
             } else {
