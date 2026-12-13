@@ -14,7 +14,6 @@ const APP_SHELL = [
   './js/fe-theorems-data.js',
   './js/tv-hub.js',
   './js/particles.js',
-  './js/scratchpad.js',
   './js/global-search.js',
   './js/onboarding.js',
   './js/achievements.js',
