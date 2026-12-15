@@ -19,7 +19,7 @@
     <title>ENGG.tv | FE Exam Study</title>
     <meta name="description"
         content="A premium study application for the Fundamentals of Engineering (FE) Mechanical Exam. Practice questions, mock exams, and progress tracking.">
-    <link rel="stylesheet" href="style.css?v=110">
+    <link rel="stylesheet" href="style.css?v=125">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="manifest" href="manifest.json">
@@ -176,13 +176,28 @@
         <!-- Tab Set 2: Study (Study Notes vs Rapid Flashcards) -->
         <div id="header-tabs-notes" class="header-tab-bar hidden items-center gap-1 sm:gap-2 max-w-full overflow-x-auto no-scrollbar">
             <!-- Merged Mode Switcher Pill: Study Notes (Megamenu Trigger) + Rapid Flashcards -->
-            <div class="flex items-center p-0.5 sm:p-1 rounded-2xl glass-card border border-slate-200/80 dark:border-slate-800 shadow-sm gap-0.5 sm:gap-1 bg-slate-100/80 dark:bg-slate-800/80 backdrop-blur-md shrink-0">
-                <button id="study-tab-btn-notes" onclick="window.onStudyNotesTabClick && window.onStudyNotesTabClick(event)" class="study-tab-btn flex items-center justify-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all cursor-pointer text-white bg-primary shadow-sm whitespace-nowrap group" type="button" title="Browse Study Notes Syllabus">
+            <div id="study-notes-pill-wrap" class="flex items-center p-0.5 sm:p-1 rounded-2xl glass-card border border-slate-200/80 dark:border-slate-800 shadow-sm gap-0.5 sm:gap-1 bg-slate-100/80 dark:bg-slate-800/80 backdrop-blur-md shrink-0">
+                <button id="study-tab-btn-notes" onclick="window.onStudyNotesTabClick && window.onStudyNotesTabClick(event)" class="study-tab-btn flex items-center justify-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all cursor-pointer text-white bg-primary shadow-sm whitespace-nowrap" type="button" title="Study Notes">
                     <span class="material-symbols-outlined text-[15px] sm:text-[17px]">menu_book</span>
                     <span id="study-notes-btn-text">Study Notes</span>
-                    <span class="material-symbols-outlined text-[14px] sm:text-[15px] opacity-80 group-hover:translate-y-0.5 transition-transform">expand_more</span>
                 </button>
+            </div>
+
+            <!-- Inline Back Arrow + Subject & Chapter (Shown when viewing notes, saves vertical space) -->
+            <div id="notes-header-inline-crumb" class="hidden items-center gap-2 sm:gap-3 min-w-0 max-w-full">
+                <button id="notes-header-back-btn" type="button" onclick="navigateTo && navigateTo('notes')" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center transition-all shrink-0 cursor-pointer shadow-sm active:scale-95 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200" title="Back to Study Notes">
+                    <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                </button>
+                <div class="min-w-0 flex items-center gap-1.5 sm:gap-2">
+                    <span id="notes-header-subject" class="font-label-caps text-amber-600 dark:text-amber-400 uppercase tracking-wider truncate text-[10px] sm:text-[11px] font-bold shrink-0 max-w-[140px] sm:max-w-[200px]">Subject</span>
+                    <span class="text-slate-300 dark:text-slate-600 text-xs shrink-0">›</span>
+                    <h2 id="notes-header-title" class="font-title-lg text-slate-900 dark:text-slate-100 truncate font-bold text-xs sm:text-sm leading-tight">Chapter Name</h2>
                 </div>
+                <button id="notes-subbar-browse-btn" type="button" onclick="event.stopPropagation(); window.openNotesMegamenu && window.openNotesMegamenu()" class="flex lg:hidden items-center gap-1 px-2.5 py-1 rounded-xl text-[11px] font-bold border border-pink-500/40 bg-pink-500/10 text-[#be0055] dark:text-pink-300 hover:bg-pink-500/20 transition-all cursor-pointer shadow-sm shrink-0" title="Browse other chapters in syllabus">
+                    <span class="material-symbols-outlined text-[15px]">menu_book</span>
+                    <span>Chapters</span>
+                </button>
+            </div>
 
             <!-- Hidden container for JS backward compatibility -->
             <div id="header-notes-controls" class="hidden"></div>
@@ -384,25 +399,7 @@
     }, 1500);
 </script>
 </div>
-<!-- Persistent Study Notes Bar (Subject, Chapter & Back Arrow) -->
-<div id="notes-header-subbar" class="hidden border-t border-slate-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-3 sm:px-5 py-2 sm:py-2.5 items-center gap-2 sm:gap-3 transition-all shadow-sm">
-    <button id="notes-header-back-btn" type="button" onclick="navigateTo && navigateTo('notes')" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center transition-all shrink-0 cursor-pointer shadow-sm active:scale-95 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200" title="Back to Study Notes">
-        <span class="material-symbols-outlined text-[18px] sm:text-[20px]">arrow_back</span>
-    </button>
-    <div class="min-w-0 flex-1 flex items-center justify-between gap-3">
-        <div class="min-w-0">
-            <span id="notes-header-subject" class="font-label-caps text-label-caps text-amber-500 dark:text-amber-400 uppercase tracking-wider block truncate text-[10px] sm:text-[11px] font-bold">Subject</span>
-            <h2 id="notes-header-title" class="font-title-lg text-title-lg text-slate-900 dark:text-slate-100 truncate font-bold text-xs sm:text-sm md:text-base leading-tight">Chapter Name</h2>
-        </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-            <button id="notes-subbar-browse-btn" type="button" onclick="event.stopPropagation(); window.openNotesMegamenu && window.openNotesMegamenu()" class="flex items-center gap-1 px-2.5 sm:px-3 py-1 rounded-xl text-[11px] sm:text-xs font-bold border border-pink-500/40 bg-pink-500/10 text-[#be0055] dark:text-pink-300 hover:bg-pink-500/20 transition-all cursor-pointer shadow-sm" title="Browse other chapters in syllabus">
-                <span class="material-symbols-outlined text-[15px] sm:text-[16px]">menu_book</span>
-                <span class="hidden sm:inline">Browse Syllabus</span>
-                <span class="sm:hidden">Chapters</span>
-            </button>
-        </div>
-    </div>
-</div>
+<!-- Study Notes Subbar moved inline into #header-tabs-notes -->
     <!-- Persistent Top Bar Flashcard Session Progress Bar -->
     <div id="header-fc-progress-container" class="hidden absolute bottom-0 left-0 right-0 h-1 bg-slate-200/80 dark:bg-slate-800/80 overflow-hidden">
         <div id="fc-session-progress-bar" class="bg-gradient-to-r from-purple-500 via-indigo-500 to-[#FF006E] h-full transition-all duration-300" style="width: 1%"></div>
@@ -828,14 +825,16 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
                 if (typeof window.switchStudyMode === 'function') {
                     window.switchStudyMode('notes');
                 }
-                var dropdown = document.getElementById('notes-megamenu-dropdown');
-                if (dropdown && !dropdown.classList.contains('hidden')) {
-                    if (typeof window.closeNotesMegamenu === 'function') {
-                        window.closeNotesMegamenu();
-                    }
-                } else {
-                    if (typeof window.openNotesMegamenu === 'function') {
-                        window.openNotesMegamenu();
+                if (window.innerWidth < 1024) {
+                    var dropdown = document.getElementById('notes-megamenu-dropdown');
+                    if (dropdown && !dropdown.classList.contains('hidden')) {
+                        if (typeof window.closeNotesMegamenu === 'function') {
+                            window.closeNotesMegamenu();
+                        }
+                    } else {
+                        if (typeof window.openNotesMegamenu === 'function') {
+                            window.openNotesMegamenu();
+                        }
                     }
                 }
             };
@@ -1272,50 +1271,89 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
         <!-- ========================================== -->
         <section id="courses" class="page -mt-10 sm:-mt-8">
             <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start pb-24">
-                <!-- Left Column: Courses Master List (approx 38% on desktop) -->
-                <div class="lg:col-span-5 xl:col-span-4 glass-card rounded-3xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex flex-col gap-4 lg:sticky lg:top-14 lg:max-h-[calc(100vh-5.5rem)]">
-                    <!-- Header + Search Toggle -->
-                    <div class="flex items-center justify-between gap-2">
-                        <div>
-                            <h1 class="font-display-lg text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Courses</h1>
-                            <p id="courses-library-subtitle" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">FE Mechanical Video Library</p>
+                <!-- Top Mega-Menu (Desktop) / Stacked Courses (Mobile/Tablet) -->
+                <aside id="courses-drawer-panel" aria-label="Courses Mega Menu" class="courses-drawer-panel lg:col-span-12 flex flex-col items-stretch">
+                    <!-- Desktop Horizontal Subject Bar (Nike / Apple / Ahrefs style) -->
+                    <div id="courses-topbar" class="courses-topbar hidden lg:flex items-center gap-1.5 w-full">
+                        <div class="flex items-center gap-1.5 shrink-0 pr-2 border-r border-slate-200/80 dark:border-slate-700/80">
+                            <span class="w-2 h-2 rounded-full bg-primary"></span>
+                            <span class="text-[11px] font-extrabold uppercase tracking-[0.12em] text-slate-700 dark:text-slate-200">Subjects</span>
                         </div>
-                        <button id="courses-search-toggle" type="button" aria-label="Search courses" class="w-10 h-10 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-primary/10 hover:text-primary text-slate-600 dark:text-slate-300 flex items-center justify-center transition-all cursor-pointer active:scale-95">
-                            <span class="material-symbols-outlined text-[20px]">search</span>
+                        <button id="courses-topbar-prev" type="button" aria-label="Scroll subjects left" title="Scroll left" class="w-7 h-7 rounded-full bg-slate-100/90 dark:bg-slate-800/90 hover:bg-primary/10 hover:text-primary text-slate-600 dark:text-slate-300 inline-flex items-center justify-center shrink-0 transition-all cursor-pointer active:scale-90">
+                            <span class="material-symbols-outlined text-[18px]">chevron_left</span>
                         </button>
-                    </div>
-
-                    <!-- Expandable Search Input -->
-                    <div id="courses-search-bar" class="hidden relative">
-                        <span class="material-symbols-outlined text-[18px] text-slate-400 absolute left-3 top-1/2 -translate-y-1/2">search</span>
-                        <input id="courses-search-input" type="text" placeholder="Search subjects, chapters, or videos..." class="w-full pl-9 pr-9 py-2.5 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all">
-                        <button id="courses-search-clear" type="button" aria-label="Clear search" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer">
-                            <span class="material-symbols-outlined text-[16px]">close</span>
-                        </button>
-                    </div>
-
-                    <!-- Status Tabs: All / Active / Completed -->
-                    <div class="flex items-center gap-5 border-b border-slate-200/80 dark:border-slate-800">
-                        <button type="button" data-status="all" class="courses-status-tab pb-2.5 text-xs sm:text-sm font-bold border-b-2 border-primary text-slate-900 dark:text-white transition-colors cursor-pointer">All</button>
-                        <button type="button" data-status="active" class="courses-status-tab pb-2.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition-colors cursor-pointer">Active</button>
-                        <button type="button" data-status="completed" class="courses-status-tab pb-2.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition-colors cursor-pointer">Completed</button>
-                    </div>
-
-                    <!-- Category Filter Pills -->
-                    <div class="w-full overflow-x-auto no-scrollbar">
-                        <div id="courses-category-chips" class="flex items-center gap-2 min-w-max pb-1">
+                        <div id="courses-topbar-tabs" class="courses-scroll-x flex items-center gap-1.5 overflow-x-auto flex-1 min-w-0 py-0.5 scroll-smooth">
                             <!-- Populated by js/courses.js -->
                         </div>
+                        <button id="courses-topbar-next" type="button" aria-label="Scroll subjects right" title="Scroll right" class="w-7 h-7 rounded-full bg-slate-100/90 dark:bg-slate-800/90 hover:bg-primary/10 hover:text-primary text-slate-600 dark:text-slate-300 inline-flex items-center justify-center shrink-0 transition-all cursor-pointer active:scale-90">
+                            <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+                        </button>
+                        <div class="flex items-center gap-1.5 shrink-0 pl-2 border-l border-slate-200/80 dark:border-slate-700/80">
+                            <button id="courses-drawer-pin" type="button" aria-label="Pin mega menu open" aria-pressed="false" title="Pin mega menu open" class="w-8 h-8 rounded-full bg-slate-100/80 dark:bg-slate-800/80 hover:bg-primary/10 hover:text-primary text-slate-500 dark:text-slate-400 inline-flex items-center justify-center transition-all cursor-pointer active:scale-95">
+                                <span class="material-symbols-outlined text-[16px]">keep</span>
+                            </button>
+                            <button id="courses-search-toggle" type="button" aria-label="Search courses" title="Search courses & lectures" class="w-8 h-8 rounded-full bg-slate-100/80 dark:bg-slate-800/80 hover:bg-primary/10 hover:text-primary text-slate-600 dark:text-slate-300 inline-flex items-center justify-center transition-all cursor-pointer active:scale-95">
+                                <span class="material-symbols-outlined text-[17px]">search</span>
+                            </button>
+                        </div>
                     </div>
 
-                    <!-- Scrollable Courses Cards List -->
-                    <div id="courses-list-container" class="flex flex-col gap-3 overflow-y-auto pr-1 lg:max-h-[calc(100vh-21rem)]">
-                        <!-- Populated by js/courses.js -->
+                    <!-- Mega-Menu Dropdown Body (Full-Width Multi-Column on Desktop, Stacked on Mobile) -->
+                    <div id="courses-megamenu-body" class="courses-megamenu-body flex flex-col gap-4 w-full">
+                        <!-- Mobile/Tablet Subjects List (Hidden on Desktop where Topbar Tabs are used) -->
+                        <div id="courses-subjects-pane" class="courses-subjects-pane lg:hidden glass-card rounded-3xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex flex-col gap-3.5 w-full">
+                            <div>
+                                <h1 class="font-display-lg text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Courses</h1>
+                                <p id="courses-library-subtitle" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">FE Mechanical Video Library</p>
+                            </div>
+
+                            <!-- Status Tabs: All / Active / Completed -->
+                            <div class="flex items-center gap-5 border-b border-slate-200/80 dark:border-slate-800">
+                                <button type="button" data-status="all" class="courses-status-tab pb-2.5 text-xs sm:text-sm font-bold border-b-2 border-primary text-slate-900 dark:text-white transition-colors cursor-pointer">All</button>
+                                <button type="button" data-status="active" class="courses-status-tab pb-2.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition-colors cursor-pointer">Active</button>
+                                <button type="button" data-status="completed" class="courses-status-tab pb-2.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition-colors cursor-pointer">Completed</button>
+                            </div>
+
+                            <!-- Category Filter Pills -->
+                            <div class="w-full overflow-x-auto no-scrollbar">
+                                <div id="courses-category-chips" class="flex items-center gap-2 min-w-max pb-1">
+                                    <!-- Populated by js/courses.js -->
+                                </div>
+                            </div>
+
+                            <!-- Scrollable Courses Cards List (Mobile/Tablet) -->
+                            <div id="courses-list-container" class="courses-scroll flex flex-col gap-2.5 overflow-y-auto pr-1.5">
+                                <!-- Populated by js/courses.js -->
+                            </div>
+                        </div>
+
+                        <!-- Mega-Menu Content Panel (Multi-Column Chapters & Lectures) -->
+                        <div id="courses-content-panel" class="courses-content-panel glass-card rounded-3xl p-4 sm:p-6 border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex flex-col gap-4 w-full">
+                            <!-- Expandable Search Input (Shared Desktop & Mobile) -->
+                            <div id="courses-search-bar" class="hidden relative">
+                                <span class="material-symbols-outlined text-[18px] text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2">search</span>
+                                <input id="courses-search-input" type="text" placeholder="Search lectures or chapters..." class="w-full pl-10 pr-9 py-2.5 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all">
+                                <button id="courses-search-clear" type="button" aria-label="Clear search" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer">
+                                    <span class="material-symbols-outlined text-[16px]">close</span>
+                                </button>
+                            </div>
+
+                            <div class="flex flex-wrap items-end justify-between gap-3 pb-3.5 border-b border-slate-200/70 dark:border-slate-800/80">
+                                <div class="min-w-0">
+                                    <span class="block text-[10px] font-bold uppercase tracking-[0.14em] text-primary mb-0.5">Subject Curriculum</span>
+                                    <h3 id="course-content-title" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-tight truncate">Course's content</h3>
+                                </div>
+                                <span id="course-content-summary" class="text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0"></span>
+                            </div>
+                            <div id="course-content-chapters" class="courses-scroll grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 content-start overflow-y-auto pr-1.5 lg:flex-1 lg:min-h-0">
+                                <!-- Populated by js/courses.js -->
+                            </div>
+                        </div>
                     </div>
-                </div>
+                </aside>
 
                 <!-- Right Column: Video Player + Details + Course Content -->
-                <div class="lg:col-span-7 xl:col-span-8 flex flex-col gap-5">
+                <div id="courses-main-column" class="courses-main-column lg:col-span-12 flex flex-col gap-5">
                     <!-- Video Player Card -->
                     <div class="glass-card rounded-3xl p-4 sm:p-6 border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex flex-col gap-5">
                         <div class="w-full aspect-video rounded-2xl overflow-hidden bg-slate-950 relative shadow-lg border border-slate-200/20 dark:border-slate-800">
@@ -1362,17 +1400,6 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
                                 <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">ENGG.tv Faculty</p>
                                 <p id="courses-faculty-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">FE Mechanical Video Course Series</p>
                             </div>
-                        </div>
-                    </div>
-
-                    <!-- Course Content (Folder Structure Preserved) -->
-                    <div class="glass-card rounded-3xl p-4 sm:p-6 border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex flex-col gap-4">
-                        <div class="flex items-center justify-between gap-2">
-                            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Course's content</h3>
-                            <span id="course-content-summary" class="text-xs font-semibold text-slate-500 dark:text-slate-400"></span>
-                        </div>
-                        <div id="course-content-chapters" class="flex flex-col gap-3">
-                            <!-- Populated by js/courses.js -->
                         </div>
                     </div>
                 </div>
@@ -1809,8 +1836,8 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
     <script src="js/particles.js"></script>
     <script src="js/fe-theorems-data.js?v=6"></script>
     <script src="js/courses-data.js?v=12"></script>
-    <script src="js/courses.js?v=1"></script>
-    <script src="app.js?v=181"></script>
+    <script src="js/courses.js?v=15"></script>
+    <script src="app.js?v=186"></script>
     <script src="js/global-search.js"></script>
     <script src="js/onboarding.js"></script>
     <script src="js/achievements.js"></script>
@@ -2359,6 +2386,64 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
             </div>
         </div>
     </div>
+
+    <!-- Desktop Top Subject Bar + Mega-Menu for Study Section (Consistent with TV Section) -->
+    <aside id="study-megamenu-shell" aria-label="Study Notes Mega Menu" class="courses-drawer-panel">
+        <!-- Desktop Horizontal Subject Bar -->
+        <div id="study-topbar" class="courses-topbar flex items-center gap-1.5 w-full">
+            <div class="flex items-center gap-1.5 shrink-0 pr-2 border-r border-slate-200/80 dark:border-slate-700/80">
+                <span class="w-2 h-2 rounded-full bg-primary"></span>
+                <span class="text-[11px] font-extrabold uppercase tracking-[0.12em] text-slate-700 dark:text-slate-200">Subjects</span>
+            </div>
+            <button id="study-topbar-prev" type="button" aria-label="Scroll subjects left" title="Scroll left" class="w-7 h-7 rounded-full bg-slate-100/90 dark:bg-slate-800/90 hover:bg-primary/10 hover:text-primary text-slate-600 dark:text-slate-300 inline-flex items-center justify-center shrink-0 transition-all cursor-pointer active:scale-90">
+                <span class="material-symbols-outlined text-[18px]">chevron_left</span>
+            </button>
+            <div id="study-topbar-tabs" class="courses-scroll-x flex items-center gap-1.5 overflow-x-auto flex-1 min-w-0 py-0.5 scroll-smooth">
+                <!-- Populated by app.js -->
+            </div>
+            <button id="study-topbar-next" type="button" aria-label="Scroll subjects right" title="Scroll right" class="w-7 h-7 rounded-full bg-slate-100/90 dark:bg-slate-800/90 hover:bg-primary/10 hover:text-primary text-slate-600 dark:text-slate-300 inline-flex items-center justify-center shrink-0 transition-all cursor-pointer active:scale-90">
+                <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+            </button>
+            <div class="flex items-center gap-1.5 shrink-0 pl-2 border-l border-slate-200/80 dark:border-slate-700/80">
+                <button id="study-drawer-pin" type="button" aria-label="Pin mega menu open" aria-pressed="false" title="Pin mega menu open" class="w-8 h-8 rounded-full bg-slate-100/80 dark:bg-slate-800/80 hover:bg-primary/10 hover:text-primary text-slate-500 dark:text-slate-400 inline-flex items-center justify-center transition-all cursor-pointer active:scale-95">
+                    <span class="material-symbols-outlined text-[16px]">keep</span>
+                </button>
+                <button id="study-search-toggle" type="button" aria-label="Search study notes" title="Search topics & chapters" class="w-8 h-8 rounded-full bg-slate-100/80 dark:bg-slate-800/80 hover:bg-primary/10 hover:text-primary text-slate-600 dark:text-slate-300 inline-flex items-center justify-center transition-all cursor-pointer active:scale-95">
+                    <span class="material-symbols-outlined text-[17px]">search</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mega-Menu Dropdown Body -->
+        <div id="study-megamenu-body" class="courses-megamenu-body flex flex-col gap-4 w-full">
+            <div id="study-content-panel" class="courses-content-panel glass-card rounded-3xl p-4 sm:p-6 border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex flex-col gap-4 w-full">
+                <!-- Expandable Search Input -->
+                <div id="study-search-bar" class="hidden relative">
+                    <span class="material-symbols-outlined text-[18px] text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2">search</span>
+                    <input id="study-search-input" type="text" placeholder="Search topics, chapters, or formulas (e.g. Kinetic Friction, Bernoulli, Laplace, Carnot)..." class="w-full pl-10 pr-9 py-2.5 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all">
+                    <button id="study-search-clear" type="button" aria-label="Clear search" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer">
+                        <span class="material-symbols-outlined text-[16px]">close</span>
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap items-end justify-between gap-3 pb-3.5 border-b border-slate-200/70 dark:border-slate-800/80">
+                    <div class="min-w-0">
+                        <span class="block text-[10px] font-bold uppercase tracking-[0.14em] text-primary mb-0.5">Study Curriculum</span>
+                        <h3 id="study-content-title" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-tight truncate">Study Notes</h3>
+                    </div>
+                    <div class="flex items-center gap-3 shrink-0">
+                        <span id="study-content-summary" class="text-xs font-semibold text-slate-500 dark:text-slate-400"></span>
+                        <button id="study-all-chapters-btn" type="button" class="px-2.5 py-1 text-[11px] font-bold rounded-lg border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:border-pink-500 hover:text-[#be0055] dark:hover:text-pink-400 transition-colors cursor-pointer">
+                            All Chapters
+                        </button>
+                    </div>
+                </div>
+                <div id="study-content-chapters" class="courses-scroll grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 content-start overflow-y-auto pr-1.5 lg:flex-1 lg:min-h-0">
+                    <!-- Populated by app.js -->
+                </div>
+            </div>
+        </div>
+    </aside>
 
     <!-- FE Study Notes Subject & Chapter Megamenu Flyout -->
     <div id="notes-megamenu-backdrop" class="hidden opacity-0 fixed inset-0 z-[10055] bg-black/50 backdrop-blur-[2px] transition-opacity duration-200"></div>

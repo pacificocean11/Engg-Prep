@@ -848,15 +848,18 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
             if (bdropEl) bdropEl.classList.add('hidden', 'opacity-0');
             if (mdropEl) mdropEl.classList.add('hidden', 'opacity-0');
         }
-        const notesSubbar = document.getElementById('notes-header-subbar');
-        if (notesSubbar) {
+        const studyPillWrap = document.getElementById('study-notes-pill-wrap');
+        const notesInlineCrumb = document.getElementById('notes-header-inline-crumb');
+        if (studyPillWrap && notesInlineCrumb) {
             if (pageId === 'notes-content-view') {
-                notesSubbar.classList.remove('hidden');
-                notesSubbar.classList.add('flex');
+                studyPillWrap.classList.add('hidden');
+                notesInlineCrumb.classList.remove('hidden');
+                notesInlineCrumb.classList.add('flex');
                 document.body.classList.add('notes-view-active');
             } else {
-                notesSubbar.classList.add('hidden');
-                notesSubbar.classList.remove('flex');
+                studyPillWrap.classList.remove('hidden');
+                notesInlineCrumb.classList.add('hidden');
+                notesInlineCrumb.classList.remove('flex');
                 document.body.classList.remove('notes-view-active');
             }
         }
@@ -966,7 +969,7 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
             if (pageId === 'notes') {
                 if (typeof window.switchStudyMode === 'function') window.switchStudyMode('notes');
                 if (typeof renderNotes === 'function') renderNotes();
-                if (typeof window.openNotesMegamenu === 'function') {
+                if (window.innerWidth < 1024 && typeof window.openNotesMegamenu === 'function') {
                     window.openNotesMegamenu();
                 }
             }
@@ -1802,6 +1805,11 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
     window.openNotesMegamenu = openNotesMegamenu;
     window.closeNotesMegamenu = closeNotesMegamenu;
     function openNotesMegamenu() {
+        if (window.innerWidth >= 1024) {
+            const shell = document.getElementById('study-megamenu-shell');
+            if (shell) shell.classList.add('is-open');
+            return;
+        }
         const trigger = document.getElementById('study-tab-btn-notes') || document.getElementById('notes-megamenu-trigger');
         const dropdown = document.getElementById('notes-megamenu-dropdown');
         const backdrop = document.getElementById('notes-megamenu-backdrop');
@@ -1868,6 +1876,10 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
     }
 
     function closeNotesMegamenu() {
+        const shell = document.getElementById('study-megamenu-shell');
+        if (shell && !shell.classList.contains('is-drawer-pinned')) {
+            shell.classList.remove('is-open');
+        }
         const dropdown = document.getElementById('notes-megamenu-dropdown');
         const backdrop = document.getElementById('notes-megamenu-backdrop');
         if (!dropdown) return;
@@ -2029,6 +2041,342 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
         renderNotesMegamenuSubjects();
         renderNotesMegamenuChapters();
         wireNotesMegamenuControls();
+        renderStudyTopbar();
+        renderStudyMegamenuCards();
+        wireStudyTopbar();
+    }
+
+    function renderStudyTopbar() {
+        const tabsEl = document.getElementById('study-topbar-tabs');
+        if (!tabsEl || !cachedNotesHierarchy) return;
+
+        const subjects = cachedNotesHierarchy.subjects || [];
+        const activeSub = (notesMegamenuActiveSubject || (subjects[0] && subjects[0].name) || '').toLowerCase();
+        const selectedSub = (currentNotesSubjectFilter && currentNotesSubjectFilter !== 'all' ? currentNotesSubjectFilter : '').toLowerCase();
+
+        tabsEl.innerHTML = subjects.map(sub => {
+            const isSelected = selectedSub && sub.name.toLowerCase() === selectedSub;
+            const isPreviewed = sub.name.toLowerCase() === activeSub && !isSelected;
+            const btnClasses = isSelected
+                ? 'bg-primary text-white shadow-sm'
+                : isPreviewed
+                    ? 'bg-primary/10 text-primary dark:text-pink-300'
+                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100/90 dark:hover:bg-slate-800/90 hover:text-slate-900 dark:hover:text-white';
+
+            return `
+                <button type="button" data-study-subject="${encodeURIComponent(sub.name)}"
+                    class="study-topbar-tab shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${btnClasses}">
+                    <span>${sub.name}</span>
+                    <span class="text-[10px] font-semibold opacity-75">(${sub.totalNotes})</span>
+                </button>
+            `;
+        }).join('');
+
+        const desktopHoverMq = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
+        const shell = document.getElementById('study-megamenu-shell');
+        let hoverTimer = null;
+
+        const hideStudySearchBar = () => {
+            const sb = document.getElementById('study-search-bar');
+            const si = document.getElementById('study-search-input');
+            if (si) {
+                si.value = '';
+                si.blur();
+            }
+            if (sb) sb.classList.add('hidden');
+        };
+
+        tabsEl.querySelectorAll('.study-topbar-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                clearTimeout(hoverTimer);
+                hideStudySearchBar();
+                const subName = decodeURIComponent(tab.getAttribute('data-study-subject') || '');
+                notesMegamenuActiveSubject = subName;
+                if (shell) shell.classList.add('is-open');
+                renderStudyTopbar();
+                renderStudyMegamenuCards('');
+            });
+
+            tab.addEventListener('mouseenter', () => {
+                if (!desktopHoverMq.matches) return;
+                const subName = decodeURIComponent(tab.getAttribute('data-study-subject') || '');
+                if (shell) shell.classList.add('is-open');
+                if (subName.toLowerCase() === (notesMegamenuActiveSubject || '').toLowerCase()) return;
+                clearTimeout(hoverTimer);
+                hoverTimer = setTimeout(() => {
+                    hideStudySearchBar();
+                    notesMegamenuActiveSubject = subName;
+                    updateStudyTopbarHighlight();
+                    renderStudyMegamenuCards('');
+                }, 50);
+            });
+        });
+
+        if (typeof window.__updateStudyTopbarArrows === 'function') {
+            requestAnimationFrame(window.__updateStudyTopbarArrows);
+        }
+    }
+
+    function updateStudyTopbarHighlight() {
+        const tabsEl = document.getElementById('study-topbar-tabs');
+        if (!tabsEl) return;
+        const activeSub = (notesMegamenuActiveSubject || '').toLowerCase();
+        const selectedSub = (currentNotesSubjectFilter && currentNotesSubjectFilter !== 'all' ? currentNotesSubjectFilter : '').toLowerCase();
+
+        tabsEl.querySelectorAll('.study-topbar-tab').forEach(tab => {
+            const subName = decodeURIComponent(tab.getAttribute('data-study-subject') || '').toLowerCase();
+            const isSelected = selectedSub && subName === selectedSub;
+            const isPreviewed = subName === activeSub && !isSelected;
+
+            tab.classList.remove(
+                'bg-primary', 'text-white', 'shadow-sm',
+                'bg-primary/10', 'text-primary', 'dark:text-pink-300',
+                'text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100/90',
+                'dark:hover:bg-slate-800/90', 'hover:text-slate-900', 'dark:hover:text-white'
+            );
+
+            if (isSelected) {
+                tab.classList.add('bg-primary', 'text-white', 'shadow-sm');
+            } else if (isPreviewed) {
+                tab.classList.add('bg-primary/10', 'text-primary', 'dark:text-pink-300');
+            } else {
+                tab.classList.add('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100/90', 'dark:hover:bg-slate-800/90', 'hover:text-slate-900', 'dark:hover:text-white');
+            }
+        });
+    }
+
+    function renderStudyMegamenuCards(filterQuery = '') {
+        const container = document.getElementById('study-content-chapters');
+        const titleEl = document.getElementById('study-content-title');
+        const summaryEl = document.getElementById('study-content-summary');
+        const allBtn = document.getElementById('study-all-chapters-btn');
+        if (!container || !cachedNotesHierarchy) return;
+
+        const q = (filterQuery || '').toLowerCase().trim();
+        const subjects = cachedNotesHierarchy.subjects || [];
+        let displayChapters = [];
+        let isGlobalSearch = false;
+
+        if (q) {
+            isGlobalSearch = true;
+            subjects.forEach(sub => {
+                sub.chapters.forEach(ch => {
+                    const chMatches = ch.name.toLowerCase().includes(q) || sub.name.toLowerCase().includes(q);
+                    const matchingTops = ch.topics ? ch.topics.filter(t => t.toLowerCase().includes(q)) : [];
+                    if (chMatches || matchingTops.length > 0) {
+                        displayChapters.push({ ...ch, subjectName: sub.name, matchingTopics: matchingTops });
+                    }
+                });
+            });
+            if (titleEl) titleEl.textContent = `Search: "${filterQuery}"`;
+            if (summaryEl) summaryEl.textContent = `${displayChapters.length} chapter(s)`;
+        } else {
+            const sub = subjects.find(s => s.name.toLowerCase() === (notesMegamenuActiveSubject || '').toLowerCase()) || subjects[0];
+            if (!sub) {
+                container.innerHTML = '<div class="col-span-full text-xs text-slate-400 p-4 text-center">No chapters found for this subject.</div>';
+                return;
+            }
+            displayChapters = sub.chapters.map(ch => ({ ...ch, subjectName: sub.name, matchingTopics: [] }));
+            if (titleEl) titleEl.textContent = sub.name;
+            if (summaryEl) summaryEl.textContent = `${sub.chapterCount} ch • ${sub.totalNotes} notes`;
+            if (allBtn) {
+                allBtn.setAttribute('data-sub', encodeURIComponent(sub.name));
+                allBtn.setAttribute('data-chap', 'all');
+                allBtn.textContent = `All ${sub.name} (${sub.totalNotes})`;
+            }
+        }
+
+        if (displayChapters.length === 0) {
+            container.innerHTML = `<div class="col-span-full p-8 text-center text-xs text-slate-400">No topics or chapters matching "<strong>${filterQuery}</strong>".</div>`;
+            return;
+        }
+
+        container.innerHTML = displayChapters.map(ch => {
+            const subName = ch.subjectName;
+            const isChSelected = (currentNotesSubjectFilter.toLowerCase() === subName.toLowerCase() && currentNotesChapterFilter.toLowerCase() === ch.name.toLowerCase());
+            const matchingTops = ch.matchingTopics || [];
+            const otherTops = ch.topics ? ch.topics.filter(t => !matchingTops.includes(t)) : [];
+
+            return `
+                <div class="rounded-xl border transition-all flex flex-col group overflow-hidden shadow-sm hover:shadow-md backdrop-blur-md ${matchingTops.length > 0 ? 'border-pink-500/70 bg-pink-500/[0.08] dark:bg-pink-950/25' : (isChSelected ? 'bg-pink-500/[0.12] dark:bg-pink-950/35 border-pink-500' : 'bg-white/45 dark:bg-slate-900/35 border-white/55 dark:border-white/10 hover:border-pink-500/50 hover:bg-white/60 dark:hover:bg-slate-900/50')}">
+                    <div data-sub="${encodeURIComponent(subName)}" data-chap="${encodeURIComponent(ch.name)}" class="study-megamenu-chap-btn p-3 pb-2.5 flex items-center justify-between gap-2 cursor-pointer border-b border-slate-200/50 dark:border-white/10 bg-white/40 dark:bg-slate-800/30 hover:bg-pink-500/10 transition-colors" title="Open ${ch.name}">
+                        <div class="min-w-0 flex-1">
+                            ${isGlobalSearch ? `<span class="text-[9px] font-black uppercase tracking-wider text-[#be0055] dark:text-pink-400 block truncate mb-0.5">${highlightNotesSearchMatch(subName, q)}</span>` : ''}
+                            <span class="text-xs font-extrabold group-hover:text-[#be0055] dark:group-hover:text-pink-300 text-slate-900 dark:text-white leading-snug block transition-colors">${highlightNotesSearchMatch(ch.name, q)}</span>
+                        </div>
+                        <span class="px-2 py-0.5 rounded-lg text-[10px] font-black shrink-0 ${isChSelected ? 'bg-[#be0055] text-white' : 'bg-pink-500/10 text-[#be0055] dark:text-pink-300 border border-pink-500/20'}">${ch.count} notes</span>
+                    </div>
+                    <div class="p-2.5 pt-2 flex flex-col gap-1 flex-1">
+                        ${matchingTops.map(top => `
+                            <div data-sub="${encodeURIComponent(subName)}" data-chap="${encodeURIComponent(ch.name)}" data-topic="${encodeURIComponent(top)}" class="study-megamenu-topic-btn flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] bg-pink-500/15 dark:bg-pink-950/40 text-[#be0055] dark:text-pink-200 font-bold border border-pink-500/30 cursor-pointer hover:bg-pink-500/25 transition-all" title="${top}">
+                                <span class="material-symbols-outlined text-[13px] text-[#be0055] dark:text-pink-400 shrink-0">check_circle</span>
+                                <span class="truncate flex-1">${highlightNotesSearchMatch(top, q)}</span>
+                            </div>
+                        `).join('')}
+                        ${otherTops.map(top => `
+                            <div data-sub="${encodeURIComponent(subName)}" data-chap="${encodeURIComponent(ch.name)}" data-topic="${encodeURIComponent(top)}" class="study-megamenu-topic-btn flex items-center gap-1.5 px-2 py-1 rounded-lg text-[11px] text-slate-600 dark:text-slate-300 hover:text-[#be0055] dark:hover:text-pink-300 hover:bg-pink-50/60 dark:hover:bg-pink-950/25 cursor-pointer transition-all" title="${top}">
+                                <span class="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 shrink-0"></span>
+                                <span class="truncate">${top}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        const retreatIfUnpinned = () => {
+            const shell = document.getElementById('study-megamenu-shell');
+            if (shell && !shell.classList.contains('is-drawer-pinned')) {
+                shell.classList.remove('is-open');
+                if (shell.contains(document.activeElement)) document.activeElement.blur();
+            }
+        };
+
+        container.querySelectorAll('.study-megamenu-chap-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                window.selectNotesSubjectChapterFromEl(btn);
+                retreatIfUnpinned();
+                renderStudyTopbar();
+            });
+        });
+
+        container.querySelectorAll('.study-megamenu-topic-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                window.selectNotesTopicFromEl(btn);
+                retreatIfUnpinned();
+                renderStudyTopbar();
+            });
+        });
+    }
+
+    function wireStudyTopbar() {
+        const shell = document.getElementById('study-megamenu-shell');
+        const tabsEl = document.getElementById('study-topbar-tabs');
+        const prevBtn = document.getElementById('study-topbar-prev');
+        const nextBtn = document.getElementById('study-topbar-next');
+        const pinBtn = document.getElementById('study-drawer-pin');
+        const searchToggle = document.getElementById('study-search-toggle');
+        const searchBar = document.getElementById('study-search-bar');
+        const searchInput = document.getElementById('study-search-input');
+        const searchClear = document.getElementById('study-search-clear');
+        const allBtn = document.getElementById('study-all-chapters-btn');
+
+        if (!shell || shell.dataset.wired) return;
+        shell.dataset.wired = 'true';
+
+        const PIN_KEY = 'enggtv_study_megamenu_pinned';
+        const desktopHoverMq = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
+        const desktopMq = window.matchMedia('(min-width: 1024px)');
+        let openTimer = null;
+        let closeTimer = null;
+
+        const setPinned = (pinned) => {
+            shell.classList.toggle('is-drawer-pinned', pinned);
+            if (pinBtn) {
+                pinBtn.setAttribute('aria-pressed', pinned ? 'true' : 'false');
+                pinBtn.title = pinned ? 'Unpin mega menu' : 'Pin mega menu open';
+                const iconEl = pinBtn.querySelector('.material-symbols-outlined');
+                if (iconEl) iconEl.style.fontVariationSettings = pinned ? "'FILL' 1" : "'FILL' 0";
+            }
+            if (pinned) {
+                clearTimeout(closeTimer);
+                shell.classList.add('is-open');
+            }
+            try { localStorage.setItem(PIN_KEY, pinned ? '1' : '0'); } catch (e) {}
+        };
+
+        try {
+            if (localStorage.getItem(PIN_KEY) === '1') setPinned(true);
+        } catch (e) {}
+
+        shell.addEventListener('mouseenter', () => {
+            if (!desktopHoverMq.matches || shell.classList.contains('is-drawer-pinned')) return;
+            clearTimeout(closeTimer);
+            openTimer = setTimeout(() => shell.classList.add('is-open'), 100);
+        });
+
+        shell.addEventListener('mouseleave', () => {
+            if (!desktopHoverMq.matches || shell.classList.contains('is-drawer-pinned')) return;
+            clearTimeout(openTimer);
+            closeTimer = setTimeout(() => shell.classList.remove('is-open'), 220);
+        });
+
+        if (pinBtn) {
+            pinBtn.addEventListener('click', (e) => {
+                if (!desktopMq.matches) return;
+                e.stopPropagation();
+                const nextPinned = !shell.classList.contains('is-drawer-pinned');
+                setPinned(nextPinned);
+                if (!nextPinned) {
+                    clearTimeout(openTimer);
+                    shell.classList.remove('is-open');
+                    pinBtn.blur();
+                }
+            });
+        }
+
+        if (searchToggle && searchBar) {
+            searchToggle.addEventListener('click', () => {
+                const isHidden = searchBar.classList.contains('hidden');
+                searchBar.classList.toggle('hidden', !isHidden);
+                if (isHidden) {
+                    shell.classList.add('is-open');
+                    if (searchInput) searchInput.focus();
+                }
+            });
+        }
+
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => renderStudyMegamenuCards(e.target.value || ''));
+        }
+
+        if (searchClear && searchInput) {
+            searchClear.addEventListener('click', () => {
+                searchInput.value = '';
+                searchInput.blur();
+                if (searchBar) searchBar.classList.add('hidden');
+                renderStudyMegamenuCards('');
+            });
+        }
+
+        if (allBtn) {
+            allBtn.addEventListener('click', () => {
+                window.selectNotesSubjectChapterFromEl(allBtn);
+                if (!shell.classList.contains('is-drawer-pinned')) {
+                    shell.classList.remove('is-open');
+                    if (shell.contains(document.activeElement)) document.activeElement.blur();
+                }
+                renderStudyTopbar();
+            });
+        }
+
+        if (tabsEl && prevBtn && nextBtn) {
+            const updateArrows = () => {
+                const maxScroll = Math.max(0, tabsEl.scrollWidth - tabsEl.clientWidth);
+                const atStart = tabsEl.scrollLeft <= 2;
+                const atEnd = tabsEl.scrollLeft >= maxScroll - 2;
+                prevBtn.disabled = atStart;
+                prevBtn.classList.toggle('opacity-30', atStart);
+                prevBtn.classList.toggle('pointer-events-none', atStart);
+                nextBtn.disabled = atEnd;
+                nextBtn.classList.toggle('opacity-30', atEnd);
+                nextBtn.classList.toggle('pointer-events-none', atEnd);
+            };
+            window.__updateStudyTopbarArrows = updateArrows;
+            prevBtn.addEventListener('click', (e) => { e.stopPropagation(); tabsEl.scrollBy({ left: -260, behavior: 'smooth' }); });
+            nextBtn.addEventListener('click', (e) => { e.stopPropagation(); tabsEl.scrollBy({ left: 260, behavior: 'smooth' }); });
+            tabsEl.addEventListener('scroll', updateArrows, { passive: true });
+            window.addEventListener('resize', updateArrows);
+            requestAnimationFrame(updateArrows);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && desktopMq.matches && !shell.classList.contains('is-drawer-pinned')) {
+                shell.classList.remove('is-open');
+                if (shell.contains(document.activeElement)) document.activeElement.blur();
+            }
+        });
     }
 
     document.getElementById('close-notes-btn')?.addEventListener('click', () => navigateTo('notes'));
