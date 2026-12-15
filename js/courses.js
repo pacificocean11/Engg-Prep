@@ -399,12 +399,6 @@
         listEl.innerHTML = courses.map(course => {
             const isSelected = course.id === state.selectedCourseId;
             const prog = getCourseProgress(course);
-            const meta = getSubjectMeta(course);
-
-            const chapterPreview = course.chapters
-                .slice(0, 3)
-                .map(c => c.title.replace(/^[0-9A-Z]+\.\s*/i, ''))
-                .join(', ');
 
             const statusBadge = prog.total === 0
                 ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-[11px] font-semibold">Coming Soon</span>`
@@ -412,48 +406,144 @@
                     ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[11px] font-semibold"><span class="material-symbols-outlined text-[13px]">check_circle</span>Completed</span>`
                     : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-semibold">${course.chapterCount} chapters</span>`;
 
+            const pct = prog.total > 0 ? Math.round((prog.watched / prog.total) * 100) : 0;
+
             return `
                 <div data-course-id="${course.id}"
-                    class="course-card-item group flex items-center gap-3.5 p-3 rounded-2xl border transition-all cursor-pointer ${
+                    class="course-card-item group relative flex flex-col gap-2 px-3.5 py-3 rounded-xl border transition-all cursor-pointer overflow-hidden ${
                         isSelected
-                            ? 'bg-white dark:bg-slate-800/95 border-primary shadow-md ring-2 ring-primary/15'
-                            : 'bg-white/85 dark:bg-slate-900/60 border-slate-200/80 dark:border-slate-800 hover:border-primary/40 hover:bg-white dark:hover:bg-slate-800/80 shadow-sm'
+                            ? 'bg-primary/[0.06] dark:bg-primary/[0.14] border-primary/50 shadow-sm ring-1 ring-primary/20'
+                            : 'bg-white/75 dark:bg-slate-900/50 border-slate-200/70 dark:border-slate-800/80 hover:border-primary/35 hover:bg-white dark:hover:bg-slate-800/75'
                     }">
-                    <!-- Left Illustration / Subject Tile -->
-                    <div class="w-20 h-20 sm:w-24 sm:h-20 rounded-xl ${meta.tile} bg-gradient-to-br ${meta.accent} flex flex-col items-center justify-center shrink-0 relative overflow-hidden">
-                        <span class="material-symbols-outlined text-3xl transition-transform group-hover:scale-110">${meta.icon}</span>
-                        <span class="text-[10px] font-extrabold uppercase tracking-wider mt-0.5 opacity-80">Ch. ${course.number}</span>
+                    <div class="flex items-start justify-between gap-2">
+                        <h3 class="text-[13px] font-bold leading-snug transition-colors ${
+                            isSelected
+                                ? 'text-primary dark:text-pink-300'
+                                : 'text-slate-900 dark:text-white group-hover:text-primary'
+                        }">
+                            ${escapeHtml(course.title)}
+                        </h3>
+                        ${isSelected ? '<span class="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0"></span>' : ''}
                     </div>
 
-                    <!-- Right Info -->
-                    <div class="min-w-0 flex-1 flex flex-col justify-between gap-1.5">
-                        <div>
-                            <h3 class="text-sm font-bold text-slate-900 dark:text-white truncate group-hover:text-primary transition-colors">
-                                ${escapeHtml(course.title)}
-                            </h3>
-                            <p class="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 leading-snug mt-0.5">
-                                ${escapeHtml(chapterPreview || meta.desc)}
-                            </p>
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                            <span class="material-symbols-outlined text-[14px] text-amber-500" style="font-variation-settings:'FILL' 1;">play_circle</span>
+                            <span>${prog.total > 0 ? `${prog.watched}/${prog.total} videos` : '0 videos'}</span>
                         </div>
-
-                        <div class="flex items-center justify-between gap-2 pt-0.5">
-                            <div class="flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
-                                <span class="material-symbols-outlined text-[14px] text-amber-500" style="font-variation-settings:'FILL' 1;">play_circle</span>
-                                <span>${prog.total > 0 ? `${prog.watched}/${prog.total} videos` : '0 videos'}</span>
-                            </div>
-                            ${statusBadge}
-                        </div>
+                        ${statusBadge}
                     </div>
+                    ${prog.total > 0 ? `
+                        <div class="w-full h-1 rounded-full bg-slate-200/70 dark:bg-slate-800 overflow-hidden mt-0.5">
+                            <div class="h-full rounded-full bg-gradient-to-r from-primary to-amber-500 transition-all duration-300" style="width: ${pct}%"></div>
+                        </div>
+                    ` : ''}
                 </div>
             `;
         }).join('');
 
+        const desktopHoverMq = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
+        let hoverPreviewTimer = null;
+
         listEl.querySelectorAll('.course-card-item').forEach(card => {
             card.addEventListener('click', () => {
+                clearTimeout(hoverPreviewTimer);
                 const cid = card.getAttribute('data-course-id');
                 selectCourse(cid);
             });
         });
+
+        // Desktop Horizontal Subject Tabs (Mega-Menu Top Bar)
+        const topbarTabsEl = document.getElementById('courses-topbar-tabs');
+        if (topbarTabsEl) {
+            const allCourses = getAllCourses();
+            const activePreviewId = state.previewCourseId || state.selectedCourseId;
+
+            topbarTabsEl.innerHTML = allCourses.map(course => {
+                const isSelected = course.id === state.selectedCourseId;
+                const isPreviewed = course.id === activePreviewId && !isSelected;
+                const prog = getCourseProgress(course);
+
+                const btnClasses = isSelected
+                    ? 'bg-primary text-white shadow-sm'
+                    : isPreviewed
+                        ? 'bg-primary/10 text-primary dark:text-pink-300'
+                        : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100/90 dark:hover:bg-slate-800/90 hover:text-slate-900 dark:hover:text-white';
+
+                return `
+                    <button type="button" data-course-id="${course.id}"
+                        class="courses-topbar-tab shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${btnClasses}">
+                        <span>${escapeHtml(course.title)}</span>
+                        ${prog.total > 0 ? `<span class="text-[10px] font-semibold opacity-75">(${prog.watched}/${prog.total})</span>` : ''}
+                    </button>
+                `;
+            }).join('');
+
+            const drawerPanel = document.getElementById('courses-drawer-panel');
+            topbarTabsEl.querySelectorAll('.courses-topbar-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    clearTimeout(hoverPreviewTimer);
+                    const cid = tab.getAttribute('data-course-id');
+                    selectCourse(cid);
+                });
+
+                tab.addEventListener('mouseenter', () => {
+                    if (!desktopHoverMq.matches) return;
+                    const cid = tab.getAttribute('data-course-id');
+                    if (drawerPanel) drawerPanel.classList.add('is-open');
+                    if (!cid || cid === state.previewCourseId) return;
+                    clearTimeout(hoverPreviewTimer);
+                    hoverPreviewTimer = setTimeout(() => {
+                        previewCourseContent(cid);
+                    }, 50);
+                });
+            });
+
+            if (typeof window.__updateCoursesTopbarArrows === 'function') {
+                requestAnimationFrame(window.__updateCoursesTopbarArrows);
+            }
+        }
+    }
+
+    function updateTopbarTabHighlight() {
+        const topbarTabsEl = document.getElementById('courses-topbar-tabs');
+        if (!topbarTabsEl) return;
+        const activePreviewId = state.previewCourseId || state.selectedCourseId;
+
+        topbarTabsEl.querySelectorAll('.courses-topbar-tab').forEach(tab => {
+            const cid = tab.getAttribute('data-course-id');
+            const isSelected = cid === state.selectedCourseId;
+            const isPreviewed = cid === activePreviewId && !isSelected;
+
+            tab.classList.remove(
+                'bg-primary', 'text-white', 'shadow-sm',
+                'bg-primary/10', 'text-primary', 'dark:text-pink-300',
+                'text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100/90',
+                'dark:hover:bg-slate-800/90', 'hover:text-slate-900', 'dark:hover:text-white'
+            );
+
+            if (isSelected) {
+                tab.classList.add('bg-primary', 'text-white', 'shadow-sm');
+            } else if (isPreviewed) {
+                tab.classList.add('bg-primary/10', 'text-primary', 'dark:text-pink-300');
+            } else {
+                tab.classList.add('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100/90', 'dark:hover:bg-slate-800/90', 'hover:text-slate-900', 'dark:hover:text-white');
+            }
+        });
+    }
+
+    function previewCourseContent(courseId) {
+        const courses = getAllCourses();
+        const course = courses.find(c => c.id === courseId);
+        if (!course) return;
+
+        state.previewCourseId = course.id;
+        updateTopbarTabHighlight();
+        const contentTitleEl = document.getElementById('course-content-title');
+        const contentSummaryEl = document.getElementById('course-content-summary');
+        if (contentTitleEl) contentTitleEl.textContent = course.title;
+        if (contentSummaryEl) contentSummaryEl.textContent = `${course.chapterCount} ch • ${course.videoCount} videos`;
+        renderCourseContent(course);
     }
 
     function selectCourse(courseId, preferredVideoId) {
@@ -462,6 +552,7 @@
         if (!course) return;
 
         state.selectedCourseId = course.id;
+        state.previewCourseId = course.id;
         expandRelevantChapters(course);
 
         let targetVideo = preferredVideoId ? findVideoById(course, preferredVideoId) : null;
@@ -480,16 +571,30 @@
 
     function selectVideo(videoId, autoPlay = true) {
         const courses = getAllCourses();
-        const course = courses.find(c => c.id === state.selectedCourseId);
-        if (!course) return;
+        const targetCourseId = state.previewCourseId || state.selectedCourseId;
+        let course = courses.find(c => c.id === targetCourseId);
+        let found = course ? findVideoById(course, videoId) : null;
 
-        const found = findVideoById(course, videoId);
-        if (!found) return;
+        if (!found) {
+            for (const c of courses) {
+                const match = findVideoById(c, videoId);
+                if (match) {
+                    course = c;
+                    found = match;
+                    break;
+                }
+            }
+        }
+        if (!course || !found) return;
 
+        const courseChanged = state.selectedCourseId !== course.id;
+        state.selectedCourseId = course.id;
+        state.previewCourseId = course.id;
         state.selectedVideoId = found.video.id;
         state.expandedChapters.add(found.chapter.id);
         saveLastPlayed(course.id, found.video.id);
 
+        if (courseChanged) renderCourseList();
         renderCourseDetail(autoPlay);
     }
 
@@ -626,8 +731,12 @@
             }
         }
 
+        const contentTitleEl = document.getElementById('course-content-title');
+        if (contentTitleEl) {
+            contentTitleEl.textContent = course.title;
+        }
         if (contentSummaryEl) {
-            contentSummaryEl.textContent = `${course.chapterCount} chapters • ${course.videoCount} lectures`;
+            contentSummaryEl.textContent = `${course.chapterCount} ch • ${course.videoCount} videos`;
         }
 
         // 3. Course Content (Folder Structure Preserved)
@@ -638,10 +747,7 @@
         const container = document.getElementById('course-content-chapters');
         if (!container) return;
 
-        const q = state.searchQuery.trim().toLowerCase();
-
-        container.innerHTML = course.chapters.map((chapter, chIdx) => {
-            const isExpanded = state.expandedChapters.has(chapter.id) || (q && chapter.videos.some(v => v.title.toLowerCase().includes(q)));
+        container.innerHTML = course.chapters.map((chapter) => {
             const hasVideos = chapter.videos.length > 0;
             const watchedInChapter = chapter.videos.filter(v => state.watchedMap[v.id]).length;
 
@@ -650,57 +756,46 @@
                     const isPlaying = video.id === state.selectedVideoId;
                     const isWatched = !!state.watchedMap[video.id];
                     const isInstructor = isInstructorVideo(video);
-                    const tileColor = isInstructor
-                        ? 'bg-gradient-to-br from-amber-500 to-orange-600 text-white ring-2 ring-amber-400/50'
-                        : LECTURE_TILE_COLORS[(chIdx + vIdx) % LECTURE_TILE_COLORS.length];
-                    const tileIcon = isPlaying ? 'equalizer' : (isInstructor ? 'school' : 'smart_display');
                     const cardClasses = isPlaying
-                        ? `bg-primary/5 dark:bg-primary/15 border-primary shadow-sm${isInstructor ? ' border-l-4 border-l-amber-500 ring-1 ring-amber-400/70 shadow-[0_0_16px_rgba(245,158,11,0.18)]' : ''}`
+                        ? `bg-primary/[0.08] dark:bg-primary/[0.16] border-primary/50 shadow-sm${isInstructor ? ' border-l-[3px] border-l-amber-500' : ''}`
                         : isInstructor
-                            ? 'bg-amber-50/75 dark:bg-amber-950/25 border-amber-300/90 dark:border-amber-700/70 border-l-4 border-l-amber-500 ring-1 ring-amber-400/70 shadow-[0_0_16px_rgba(245,158,11,0.18)] hover:border-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/40'
-                            : 'bg-white dark:bg-slate-900/70 border-slate-200/80 dark:border-slate-800 hover:border-primary/40 hover:bg-slate-50/80 dark:hover:bg-slate-800/70';
+                            ? 'bg-amber-50/70 dark:bg-amber-950/25 border-amber-300/70 dark:border-amber-700/60 border-l-[3px] border-l-amber-500 hover:bg-amber-50 dark:hover:bg-amber-950/40'
+                            : 'bg-white/70 dark:bg-slate-900/45 border-slate-200/70 dark:border-slate-800/80 hover:border-primary/35 hover:bg-white dark:hover:bg-slate-800/70';
 
-                    const instructorPill = isInstructor
-                        ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-[10px] font-bold leading-none shrink-0"><span class="material-symbols-outlined text-[12px]" style="font-variation-settings:'FILL' 1;">person</span>Instructor</span>`
+                    const instructorAvatar = isInstructor
+                        ? `<img src="${escapeHtml(video.avatar || 'assets/avatars/instructor.jpg')}" alt="Instructor" class="w-7 h-7 rounded-full object-cover object-center ring-2 ring-amber-400/70 shrink-0 shadow-sm">`
                         : '';
 
-                    const avatarSrc = escapeHtml(video.avatar || 'assets/avatars/instructor.jpg');
-                    const thumbContent = isInstructor
-                        ? `<img src="${avatarSrc}" alt="Instructor" class="w-full h-full object-cover object-center">${isPlaying ? '<span class="absolute inset-0 bg-black/45 flex items-center justify-center text-white"><span class="material-symbols-outlined text-2xl">equalizer</span></span>' : ''}`
-                        : `<span class="material-symbols-outlined text-2xl">${tileIcon}</span>`;
+                    const watchedTick = isWatched
+                        ? `<span class="material-symbols-outlined text-[16px] text-emerald-500 shrink-0" style="font-variation-settings:'FILL' 1;" title="Watched">check_circle</span>`
+                        : '';
 
                     return `
                         <div data-video-id="${video.id}"
-                            class="course-lecture-item flex items-center gap-3.5 p-2.5 sm:p-3 rounded-2xl border transition-all cursor-pointer ${cardClasses}">
-                            <!-- Left Colored Thumbnail Block -->
-                            <div class="w-16 h-12 sm:w-20 sm:h-14 rounded-xl ${tileColor} flex items-center justify-center shrink-0 shadow-sm relative overflow-hidden">
-                                ${thumbContent}
-                                ${isWatched ? `<span class="absolute top-1 right-1 w-4 h-4 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow"><span class="material-symbols-outlined text-[11px]">check</span></span>` : ''}
-                            </div>
-
-                            <!-- Middle Title & Chapter -->
+                            class="course-lecture-item group flex items-center gap-2.5 px-3 py-2.5 rounded-xl border transition-all cursor-pointer ${cardClasses}">
+                            ${instructorAvatar}
+                            <!-- Numbered Lecture Title -->
                             <div class="min-w-0 flex-1">
-                                <div class="flex items-center gap-2 text-[10px] sm:text-[11px] font-semibold text-slate-400 dark:text-slate-500">
-                                    <span>Lecture ${vIdx + 1}</span>
-                                    ${isWatched ? '<span class="text-emerald-600 dark:text-emerald-400 font-bold">• Watched</span>' : ''}
-                                    ${isPlaying ? '<span class="text-primary font-bold">• Playing</span>' : ''}
-                                </div>
-                                <h4 class="flex items-center gap-1.5 min-w-0 text-xs sm:text-sm font-bold text-slate-900 dark:text-white mt-0.5">
-                                    ${instructorPill}<span class="truncate">${escapeHtml(video.title)}</span>
+                                <h4 class="text-xs font-bold leading-snug transition-colors ${
+                                    isPlaying
+                                        ? 'text-primary dark:text-pink-300'
+                                        : isWatched
+                                            ? 'text-emerald-700 dark:text-emerald-400 group-hover:text-primary'
+                                            : 'text-slate-800 dark:text-slate-100 group-hover:text-primary'
+                                }">
+                                    <span class="${isWatched && !isPlaying ? 'text-emerald-500/80 dark:text-emerald-400/80' : 'text-slate-400 dark:text-slate-500'} font-semibold mr-1">${vIdx + 1}.</span>${escapeHtml(video.title)}
                                 </h4>
-                                <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                                    ${escapeHtml(chapter.title)}
-                                </p>
                             </div>
 
-                            <!-- Right Circular Play Button -->
+                            ${watchedTick}
+                            <!-- Minimal Play/Pause Indicator -->
                             <button type="button" aria-label="Play ${escapeHtml(video.title)}"
-                                class="w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shrink-0 transition-all shadow-sm ${
+                                class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-all ${
                                     isPlaying
-                                        ? 'bg-primary text-white scale-105'
-                                        : 'bg-slate-900 dark:bg-slate-700 text-white hover:bg-primary'
+                                        ? 'bg-primary text-white shadow-sm'
+                                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 group-hover:bg-primary group-hover:text-white'
                                 }">
-                                <span class="material-symbols-outlined text-[20px]" style="font-variation-settings:'FILL' 1;">
+                                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings:'FILL' 1;">
                                     ${isPlaying ? 'pause' : 'play_arrow'}
                                 </span>
                             </button>
@@ -708,55 +803,31 @@
                     `;
                 }).join('')
                 : `
-                    <div class="px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-dashed border-slate-200 dark:border-slate-700/70 text-xs text-slate-500 dark:text-slate-400 flex items-center gap-2">
-                        <span class="material-symbols-outlined text-[16px]">hourglass_empty</span>
-                        <span>No videos added to this folder yet.</span>
+                    <div class="px-3 py-2.5 rounded-xl bg-slate-50/70 dark:bg-slate-800/30 border border-dashed border-slate-200 dark:border-slate-700/60 text-[11px] text-slate-400 dark:text-slate-500">
+                        No videos added yet.
                     </div>
                 `;
 
             return `
-                <div class="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white/70 dark:bg-slate-900/40 overflow-hidden">
-                    <button type="button" data-chapter-id="${chapter.id}"
-                        class="course-chapter-toggle w-full flex items-center justify-between gap-3 px-4 py-3 text-left hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors cursor-pointer">
-                        <div class="flex items-center gap-2.5 min-w-0">
-                            <span class="material-symbols-outlined text-[18px] ${hasVideos ? 'text-primary' : 'text-slate-400'}">
-                                ${isExpanded ? 'folder_open' : 'folder'}
-                            </span>
-                            <span class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 truncate">
-                                ${escapeHtml(chapter.title)}
-                            </span>
-                        </div>
-                        <div class="flex items-center gap-2 shrink-0">
-                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${
-                                hasVideos
-                                    ? 'bg-primary/10 text-primary'
-                                    : 'bg-slate-100 dark:bg-slate-800 text-slate-400'
-                            }">
-                                ${hasVideos ? `${watchedInChapter}/${chapter.videos.length} videos` : '0 videos'}
-                            </span>
-                            <span class="material-symbols-outlined text-[18px] text-slate-400 transition-transform ${isExpanded ? 'rotate-180' : ''}">
-                                expand_more
-                            </span>
-                        </div>
-                    </button>
-                    <div class="${isExpanded ? 'flex' : 'hidden'} flex-col gap-2 px-3 pb-3 pt-1">
+                <div class="rounded-xl border border-slate-200/80 dark:border-slate-800/80 bg-white/75 dark:bg-slate-900/55 shadow-sm hover:shadow-md transition-all flex flex-col overflow-hidden">
+                    <div class="p-3 pb-2.5 flex items-center justify-between gap-2 border-b border-slate-100/90 dark:border-slate-800/70 bg-slate-50/70 dark:bg-slate-800/40">
+                        <span class="text-xs font-extrabold text-slate-900 dark:text-white leading-snug">
+                            ${escapeHtml(chapter.title)}
+                        </span>
+                        <span class="px-2 py-0.5 rounded-lg text-[10px] font-black shrink-0 ${
+                            hasVideos
+                                ? 'bg-pink-500/10 text-[#be0055] dark:text-pink-300 border border-pink-500/20'
+                                : 'bg-slate-100 dark:bg-slate-800 text-slate-400'
+                        }">
+                            ${hasVideos ? `${watchedInChapter}/${chapter.videos.length} videos` : '0 videos'}
+                        </span>
+                    </div>
+                    <div class="p-2.5 pt-2 flex flex-col gap-1.5 flex-1">
                         ${videosHtml}
                     </div>
                 </div>
             `;
         }).join('');
-
-        container.querySelectorAll('.course-chapter-toggle').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const chId = btn.getAttribute('data-chapter-id');
-                if (state.expandedChapters.has(chId)) {
-                    state.expandedChapters.delete(chId);
-                } else {
-                    state.expandedChapters.add(chId);
-                }
-                renderCourseContent(course);
-            });
-        });
 
         container.querySelectorAll('.course-lecture-item').forEach(item => {
             item.addEventListener('click', () => {
@@ -769,6 +840,20 @@
                     }
                 } else {
                     selectVideo(vidId, true);
+                }
+
+                // Automatically retreat the top mega-menu on desktop unless pinned
+                const coursesSection = document.getElementById('courses');
+                const drawerPanel = document.getElementById('courses-drawer-panel');
+                const drawerHandle = document.getElementById('courses-drawer-handle');
+                if (drawerPanel && window.matchMedia('(min-width: 1024px)').matches) {
+                    if (!coursesSection || !coursesSection.classList.contains('is-drawer-pinned')) {
+                        drawerPanel.classList.remove('is-open');
+                        if (drawerHandle) drawerHandle.setAttribute('aria-expanded', 'false');
+                        if (drawerPanel.contains(document.activeElement)) {
+                            document.activeElement.blur();
+                        }
+                    }
                 }
             });
         });
@@ -796,6 +881,10 @@
             searchToggle.dataset.wired = 'true';
             searchToggle.addEventListener('click', () => {
                 state.searchOpen = !state.searchOpen;
+                const drawerPanel = document.getElementById('courses-drawer-panel');
+                if (state.searchOpen && drawerPanel && window.matchMedia('(min-width: 1024px)').matches) {
+                    drawerPanel.classList.add('is-open');
+                }
                 if (searchBar) {
                     searchBar.classList.toggle('hidden', !state.searchOpen);
                     if (state.searchOpen && searchInput) searchInput.focus();
@@ -808,6 +897,8 @@
             searchInput.addEventListener('input', (e) => {
                 state.searchQuery = e.target.value || '';
                 renderCourseList();
+                const previewCourse = getAllCourses().find(c => c.id === (state.previewCourseId || state.selectedCourseId));
+                if (previewCourse) renderCourseContent(previewCourse);
             });
         }
 
@@ -880,6 +971,148 @@
                 const idx = flat.findIndex(item => item.video.id === state.selectedVideoId);
                 if (idx >= 0 && idx < flat.length - 1) {
                     selectVideo(flat[idx + 1].video.id, true);
+                }
+            });
+        }
+
+        // Desktop topbar horizontal scroll arrows
+        const topbarTabsEl = document.getElementById('courses-topbar-tabs');
+        const prevArrowBtn = document.getElementById('courses-topbar-prev');
+        const nextArrowBtn = document.getElementById('courses-topbar-next');
+
+        if (topbarTabsEl && prevArrowBtn && nextArrowBtn && !topbarTabsEl.dataset.arrowsWired) {
+            topbarTabsEl.dataset.arrowsWired = 'true';
+
+            const updateArrows = () => {
+                const maxScroll = Math.max(0, topbarTabsEl.scrollWidth - topbarTabsEl.clientWidth);
+                const atStart = topbarTabsEl.scrollLeft <= 2;
+                const atEnd = topbarTabsEl.scrollLeft >= maxScroll - 2;
+
+                prevArrowBtn.disabled = atStart;
+                prevArrowBtn.classList.toggle('opacity-30', atStart);
+                prevArrowBtn.classList.toggle('pointer-events-none', atStart);
+
+                nextArrowBtn.disabled = atEnd;
+                nextArrowBtn.classList.toggle('opacity-30', atEnd);
+                nextArrowBtn.classList.toggle('pointer-events-none', atEnd);
+            };
+
+            window.__updateCoursesTopbarArrows = updateArrows;
+
+            prevArrowBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                topbarTabsEl.scrollBy({ left: -260, behavior: 'smooth' });
+            });
+
+            nextArrowBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                topbarTabsEl.scrollBy({ left: 260, behavior: 'smooth' });
+            });
+
+            topbarTabsEl.addEventListener('scroll', updateArrows, { passive: true });
+            window.addEventListener('resize', updateArrows);
+            requestAnimationFrame(updateArrows);
+        }
+
+        // Desktop-only hover drawer & pin toggle
+        const coursesSection = document.getElementById('courses');
+        const drawerPanel = document.getElementById('courses-drawer-panel');
+        const drawerHandle = document.getElementById('courses-drawer-handle');
+        const drawerPin = document.getElementById('courses-drawer-pin');
+
+        if (coursesSection && drawerPanel && !drawerPanel.dataset.drawerWired) {
+            drawerPanel.dataset.drawerWired = 'true';
+
+            const PIN_KEY = 'enggtv_courses_drawer_pinned';
+            const desktopHoverMq = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
+            const desktopMq = window.matchMedia('(min-width: 1024px)');
+            let openTimer = null;
+            let closeTimer = null;
+
+            const setDrawerOpen = (open) => {
+                drawerPanel.classList.toggle('is-open', open);
+                if (drawerHandle) {
+                    drawerHandle.setAttribute('aria-expanded', open ? 'true' : 'false');
+                }
+            };
+
+            const setPinned = (pinned) => {
+                coursesSection.classList.toggle('is-drawer-pinned', pinned);
+                if (drawerPin) {
+                    drawerPin.setAttribute('aria-pressed', pinned ? 'true' : 'false');
+                    drawerPin.title = pinned ? 'Unpin mega menu' : 'Pin mega menu open';
+                    const iconEl = drawerPin.querySelector('.material-symbols-outlined');
+                    if (iconEl) {
+                        iconEl.style.fontVariationSettings = pinned ? "'FILL' 1" : "'FILL' 0";
+                    }
+                }
+                if (pinned) {
+                    clearTimeout(closeTimer);
+                    setDrawerOpen(true);
+                }
+                try {
+                    localStorage.setItem(PIN_KEY, pinned ? '1' : '0');
+                } catch (e) {}
+            };
+
+            try {
+                if (localStorage.getItem(PIN_KEY) === '1') {
+                    setPinned(true);
+                }
+            } catch (e) {}
+
+            drawerPanel.addEventListener('mouseenter', () => {
+                if (!desktopHoverMq.matches || coursesSection.classList.contains('is-drawer-pinned')) return;
+                clearTimeout(closeTimer);
+                openTimer = setTimeout(() => setDrawerOpen(true), 100);
+            });
+
+            drawerPanel.addEventListener('mouseleave', () => {
+                if (!desktopHoverMq.matches || coursesSection.classList.contains('is-drawer-pinned')) return;
+                clearTimeout(openTimer);
+                closeTimer = setTimeout(() => {
+                    setDrawerOpen(false);
+                    if (state.selectedCourseId && state.previewCourseId !== state.selectedCourseId) {
+                        previewCourseContent(state.selectedCourseId);
+                    }
+                }, 220);
+            });
+
+            if (drawerHandle) {
+                drawerHandle.addEventListener('click', (e) => {
+                    if (!desktopMq.matches) return;
+                    e.stopPropagation();
+                    const isOpen = drawerPanel.classList.contains('is-open');
+                    if (isOpen && coursesSection.classList.contains('is-drawer-pinned')) {
+                        setPinned(false);
+                    }
+                    setDrawerOpen(!isOpen);
+                    if (isOpen && drawerPanel.contains(document.activeElement)) {
+                        document.activeElement.blur();
+                    }
+                });
+            }
+
+            if (drawerPin) {
+                drawerPin.addEventListener('click', (e) => {
+                    if (!desktopMq.matches) return;
+                    e.stopPropagation();
+                    const nextPinned = !coursesSection.classList.contains('is-drawer-pinned');
+                    setPinned(nextPinned);
+                    if (!nextPinned) {
+                        clearTimeout(openTimer);
+                        setDrawerOpen(false);
+                        drawerPin.blur();
+                    }
+                });
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && desktopMq.matches && !coursesSection.classList.contains('is-drawer-pinned')) {
+                    setDrawerOpen(false);
+                    if (drawerPanel.contains(document.activeElement)) {
+                        document.activeElement.blur();
+                    }
                 }
             });
         }
