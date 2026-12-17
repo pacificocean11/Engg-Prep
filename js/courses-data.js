@@ -26,6 +26,7 @@
               "title": "Complex Numbers",
               "fileName": "Complex Numbers.mp4",
               "src": "Long%20Videos/1.%20Math/0.%20Math%20Basics/Complex%20Numbers.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "0. Math Basics",
               "order": 1
@@ -35,6 +36,7 @@
               "title": "Logarithms",
               "fileName": "Logarithms.mp4",
               "src": "Long%20Videos/1.%20Math/0.%20Math%20Basics/Logarithms.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "0. Math Basics",
               "order": 2
@@ -44,6 +46,7 @@
               "title": "Quadratic Equation",
               "fileName": "Quadratic Equation.mp4",
               "src": "Long%20Videos/1.%20Math/0.%20Math%20Basics/Quadratic%20Equation.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "0. Math Basics",
               "order": 3
@@ -60,6 +63,7 @@
               "title": "Distance Formula",
               "fileName": "Distance Formula.mp4",
               "src": "Long%20Videos/1.%20Math/A.%20Analytic%20Geometry/Distance%20Formula.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "A. Analytic Geometry",
               "order": 1
@@ -69,6 +73,7 @@
               "title": "Straight Line",
               "fileName": "Straight Line.mp4",
               "src": "Long%20Videos/1.%20Math/A.%20Analytic%20Geometry/Straight%20Line.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "A. Analytic Geometry",
               "order": 2
@@ -97,6 +102,7 @@
               "title": "Limits",
               "fileName": "Limits.mp4",
               "src": "Long%20Videos/1.%20Math/B.%20Calculus/Limits.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "B. Calculus",
               "order": 1
@@ -137,6 +143,7 @@
               "title": "Differential Equations",
               "fileName": "Differential Equations.mp4",
               "src": "Long%20Videos/1.%20Math/C.%20Differential%20Equations/Differential%20Equations.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "C. Differential Equations",
               "order": 1
@@ -153,6 +160,7 @@
               "title": "Dot Product",
               "fileName": "Dot Product.mp4",
               "src": "Long%20Videos/1.%20Math/D.%20Linear%20Algebra/Dot%20Product.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "D. Linear Algebra",
               "order": 1
@@ -162,6 +170,7 @@
               "title": "Gradient Divergence and Curl",
               "fileName": "Gradient Divergence and Curl.mp4",
               "src": "Long%20Videos/1.%20Math/D.%20Linear%20Algebra/Gradient%20Divergence%20and%20Curl.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "D. Linear Algebra",
               "order": 2
@@ -171,6 +180,7 @@
               "title": "Inverse of a Matrix",
               "fileName": "Inverse of a Matrix.mp4",
               "src": "Long%20Videos/1.%20Math/D.%20Linear%20Algebra/Inverse%20of%20a%20Matrix.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "D. Linear Algebra",
               "order": 3
@@ -199,6 +209,7 @@
               "title": "Forward Rectangular Method",
               "fileName": "Forward Rectangular Method.mp4",
               "src": "Long%20Videos/1.%20Math/E.%20Numerical%20Methods/Forward%20Rectangular%20Method.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "E. Numerical Methods",
               "order": 1
@@ -208,6 +219,7 @@
               "title": "Simpsons Rule",
               "fileName": "Simpsons Rule.mp4",
               "src": "Long%20Videos/1.%20Math/E.%20Numerical%20Methods/Simpsons%20Rule.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "E. Numerical Methods",
               "order": 2
@@ -217,6 +229,7 @@
               "title": "Trapezoidal Rule",
               "fileName": "Trapezoidal Rule.mp4",
               "src": "Long%20Videos/1.%20Math/E.%20Numerical%20Methods/Trapezoidal%20Rule.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "E. Numerical Methods",
               "order": 3
@@ -245,6 +258,7 @@
               "title": "Algorithm and Logic Development",
               "fileName": "Algorithm and Logic Development.mp4",
               "src": "Long%20Videos/1.%20Math/F.%20Algorithm%20and%20Logic%20Development/Algorithm%20and%20Logic%20Development.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "F. Algorithm and Logic Development",
               "order": 1
@@ -272,6 +286,7 @@
               "title": "Normal Distribution",
               "fileName": "Normal Distribution.mp4",
               "src": "Long%20Videos/2.%20Probability%20and%20Statistics/2A.%20Probability%20Distributions/Normal%20Distribution.mp4",
+              "hasKaraoke": true,
               "subjectName": "2. Probability and Statistics",
               "chapterName": "2A. Probability Distributions",
               "order": 1
@@ -281,6 +296,7 @@
               "title": "Probability",
               "fileName": "Probability.mp4",
               "src": "Long%20Videos/2.%20Probability%20and%20Statistics/2A.%20Probability%20Distributions/Probability.mp4",
+              "hasKaraoke": true,
               "subjectName": "2. Probability and Statistics",
               "chapterName": "2A. Probability Distributions",
               "order": 2
@@ -321,6 +337,7 @@
               "title": "Mean Median Mode",
               "fileName": "Mean Median Mode.mp4",
               "src": "Long%20Videos/2.%20Probability%20and%20Statistics/2B.%20Method%20of%20Central%20Tendancies%20and%20Dispersion/Mean%20Median%20Mode.mp4",
+              "hasKaraoke": true,
               "subjectName": "2. Probability and Statistics",
               "chapterName": "2B. Method of Central Tendancies and Dispersion",
               "order": 1
@@ -349,6 +366,7 @@
               "title": "Expected Value",
               "fileName": "Expected Value.mp4",
               "src": "Long%20Videos/2.%20Probability%20and%20Statistics/2C.%20Expected%20Value/Expected%20Value.mp4",
+              "hasKaraoke": true,
               "subjectName": "2. Probability and Statistics",
               "chapterName": "2C. Expected Value",
               "order": 1
@@ -365,6 +383,7 @@
               "title": "Linear Regression",
               "fileName": "Linear Regression.mp4",
               "src": "Long%20Videos/2.%20Probability%20and%20Statistics/2D.%20Regression%2C%20Curve%20Fitting%20and%20Goodness%20of%20Fit/Linear%20Regression.mp4",
+              "hasKaraoke": true,
               "subjectName": "2. Probability and Statistics",
               "chapterName": "2D. Regression, Curve Fitting and Goodness of Fit",
               "order": 1
@@ -404,6 +423,7 @@
               "title": "Obligations of a Licensed Professional Engineer",
               "fileName": "Obligations of a Licensed Professional Engineer.mp4",
               "src": "Long%20Videos/3.%20Ethics%20and%20Professional%20Practice/3A.%20Codes%20of%20Ethics/Obligations%20of%20a%20Licensed%20Professional%20Engineer.mp4",
+              "hasKaraoke": true,
               "subjectName": "3. Ethics and Professional Practice",
               "chapterName": "3A. Codes of Ethics",
               "order": 1
@@ -420,6 +440,7 @@
               "title": "NCEES Model Rules of Professional Conduct",
               "fileName": "NCEES Model Rules of Professional Conduct.mp4",
               "src": "Long%20Videos/3.%20Ethics%20and%20Professional%20Practice/3B.%20Public%20Health%20Safety%20and%20Welfare/NCEES%20Model%20Rules%20of%20Professional%20Conduct.mp4",
+              "hasKaraoke": true,
               "subjectName": "3. Ethics and Professional Practice",
               "chapterName": "3B. Public Health Safety and Welfare",
               "order": 1
@@ -436,6 +457,7 @@
               "title": "Intellectual Property",
               "fileName": "Intellectual Property.mp4",
               "src": "Long%20Videos/3.%20Ethics%20and%20Professional%20Practice/3C.%20Intellectual%20Property/Intellectual%20Property.mp4",
+              "hasKaraoke": true,
               "subjectName": "3. Ethics and Professional Practice",
               "chapterName": "3C. Intellectual Property",
               "order": 1
@@ -452,6 +474,7 @@
               "title": "Societal Considerations",
               "fileName": "Societal Considerations.mp4",
               "src": "Long%20Videos/3.%20Ethics%20and%20Professional%20Practice/3D.%20Societal%20Considerations/Societal%20Considerations.mp4",
+              "hasKaraoke": true,
               "subjectName": "3. Ethics and Professional Practice",
               "chapterName": "3D. Societal Considerations",
               "order": 1
@@ -479,6 +502,7 @@
               "title": "Types of Cash Flows",
               "fileName": "Types of Cash Flows.mp4",
               "src": "Long%20Videos/4.%20Engineering%20Economics/4A.%20Time%20Value%20of%20Money/Types%20of%20Cash%20Flows.mp4",
+              "hasKaraoke": true,
               "subjectName": "4. Engineering Economics",
               "chapterName": "4A. Time Value of Money",
               "order": 1
@@ -507,6 +531,7 @@
               "title": "Types of Costs",
               "fileName": "Types of Costs.mp4",
               "src": "Long%20Videos/4.%20Engineering%20Economics/4B%20Cost%20Types%20and%20Breakdowns/Types%20of%20Costs.mp4",
+              "hasKaraoke": true,
               "subjectName": "4. Engineering Economics",
               "chapterName": "4B Cost Types and Breakdowns",
               "order": 1
@@ -523,6 +548,7 @@
               "title": "Depreciation",
               "fileName": "Depreciation.mp4",
               "src": "Long%20Videos/4.%20Engineering%20Economics/4C.%20Economic%20Analyses/Depreciation.mp4",
+              "hasKaraoke": true,
               "subjectName": "4. Engineering Economics",
               "chapterName": "4C. Economic Analyses",
               "order": 1
@@ -550,6 +576,7 @@
               "title": "Coulombs Law",
               "fileName": "Coulombs Law.mp4",
               "src": "Long%20Videos/5.%20Electricity%20and%20Magnetism/5A.%20Electrical%20Fundamentals/Coulombs%20Law.mp4",
+              "hasKaraoke": true,
               "subjectName": "5. Electricity and Magnetism",
               "chapterName": "5A. Electrical Fundamentals",
               "order": 1
@@ -566,6 +593,7 @@
               "title": "Kirchhoffs Current and Voltage Laws",
               "fileName": "Kirchhoffs Current and Voltage Laws.mp4",
               "src": "Long%20Videos/5.%20Electricity%20and%20Magnetism/5B.%20DC%20Circuit%20Analysis/Kirchhoffs%20Current%20and%20Voltage%20Laws.mp4",
+              "hasKaraoke": true,
               "subjectName": "5. Electricity and Magnetism",
               "chapterName": "5B. DC Circuit Analysis",
               "order": 1
@@ -594,6 +622,7 @@
               "title": "Impedance in AC Circuits",
               "fileName": "Impedance in AC Circuits.mp4",
               "src": "Long%20Videos/5.%20Electricity%20and%20Magnetism/5C.%20AC%20Circuit%20Analysis/Impedance%20in%20AC%20Circuits.mp4",
+              "hasKaraoke": true,
               "subjectName": "5. Electricity and Magnetism",
               "chapterName": "5C. AC Circuit Analysis",
               "order": 1
@@ -603,6 +632,7 @@
               "title": "Transformer",
               "fileName": "Transformer.mp4",
               "src": "Long%20Videos/5.%20Electricity%20and%20Magnetism/5C.%20AC%20Circuit%20Analysis/Transformer.mp4",
+              "hasKaraoke": true,
               "subjectName": "5. Electricity and Magnetism",
               "chapterName": "5C. AC Circuit Analysis",
               "order": 2
@@ -631,6 +661,7 @@
               "title": "Motors and Generators",
               "fileName": "Motors and Generators.mp4",
               "src": "Long%20Videos/5.%20Electricity%20and%20Magnetism/5D.%20Motors%20and%20Generators/Motors%20and%20Generators.mp4",
+              "hasKaraoke": true,
               "subjectName": "5. Electricity and Magnetism",
               "chapterName": "5D. Motors and Generators",
               "order": 1
@@ -658,6 +689,7 @@
               "title": "Resolution and resultant of two non-collinear forces",
               "fileName": "Resolution and resultant of two non-collinear forces.mp4",
               "src": "Long%20Videos/6.%20Statics/6A.%20Resultant%20of%20Force%20Systems/Resolution%20and%20resultant%20of%20two%20non-collinear%20forces.mp4",
+              "hasKaraoke": true,
               "subjectName": "6. Statics",
               "chapterName": "6A. Resultant of Force Systems",
               "order": 1
@@ -686,6 +718,7 @@
               "title": "Concurrent Force Systems",
               "fileName": "Concurrent Force Systems.mp4",
               "src": "Long%20Videos/6.%20Statics/6B.%20Concurrent%20Force%20Systems/Concurrent%20Force%20Systems.mp4",
+              "hasKaraoke": true,
               "subjectName": "6. Statics",
               "chapterName": "6B. Concurrent Force Systems",
               "order": 1
@@ -702,6 +735,7 @@
               "title": "Equilibrium of Rigid Bodies",
               "fileName": "Equilibrium of Rigid Bodies.mp4",
               "src": "Long%20Videos/6.%20Statics/6C.%20equilibrium%20of%20Rigid%20Bodies/Equilibrium%20of%20Rigid%20Bodies.mp4",
+              "hasKaraoke": true,
               "subjectName": "6. Statics",
               "chapterName": "6C. equilibrium of Rigid Bodies",
               "order": 1
@@ -718,6 +752,7 @@
               "title": "Frames and Trusses",
               "fileName": "Frames and Trusses.mp4",
               "src": "Long%20Videos/6.%20Statics/6D.%20Frames%20and%20Trusses/Frames%20and%20Trusses.mp4",
+              "hasKaraoke": true,
               "subjectName": "6. Statics",
               "chapterName": "6D. Frames and Trusses",
               "order": 1
@@ -734,6 +769,7 @@
               "title": "Area Moment of Inertia",
               "fileName": "Area Moment of Inertia.mp4",
               "src": "Long%20Videos/6.%20Statics/6E.%20Centroids%20and%20Moment%20of%20Inertia/Area%20Moment%20of%20Inertia.mp4",
+              "hasKaraoke": true,
               "subjectName": "6. Statics",
               "chapterName": "6E. Centroids and Moment of Inertia",
               "order": 1
@@ -743,6 +779,7 @@
               "title": "Centroid",
               "fileName": "Centroid.mp4",
               "src": "Long%20Videos/6.%20Statics/6E.%20Centroids%20and%20Moment%20of%20Inertia/Centroid.mp4",
+              "hasKaraoke": true,
               "subjectName": "6. Statics",
               "chapterName": "6E. Centroids and Moment of Inertia",
               "order": 2
@@ -771,6 +808,7 @@
               "title": "Static Friction",
               "fileName": "Static Friction.mp4",
               "src": "Long%20Videos/6.%20Statics/6F.%20Static%20Friction/Static%20Friction.mp4",
+              "hasKaraoke": true,
               "subjectName": "6. Statics",
               "chapterName": "6F. Static Friction",
               "order": 1
@@ -798,6 +836,7 @@
               "title": "Instantaneous Velocity and Acceleration",
               "fileName": "Instantaneous Velocity and Acceleration.mp4",
               "src": "Long%20Videos/7.%20Dynamics%2C%20Kinematics%20and%20Vibrations/7A.%20Kinematics%20of%20Particles/Instantaneous%20Velocity%20and%20Acceleration.mp4",
+              "hasKaraoke": true,
               "subjectName": "7. Dynamics, Kinematics and Vibrations",
               "chapterName": "7A. Kinematics of Particles",
               "order": 1
@@ -807,6 +846,7 @@
               "title": "Projectile Motion",
               "fileName": "Projectile Motion.mp4",
               "src": "Long%20Videos/7.%20Dynamics%2C%20Kinematics%20and%20Vibrations/7A.%20Kinematics%20of%20Particles/Projectile%20Motion.mp4",
+              "hasKaraoke": true,
               "subjectName": "7. Dynamics, Kinematics and Vibrations",
               "chapterName": "7A. Kinematics of Particles",
               "order": 2
@@ -816,6 +856,7 @@
               "title": "Uniform Circular Motion",
               "fileName": "Uniform Circular Motion.mp4",
               "src": "Long%20Videos/7.%20Dynamics%2C%20Kinematics%20and%20Vibrations/7A.%20Kinematics%20of%20Particles/Uniform%20Circular%20Motion.mp4",
+              "hasKaraoke": true,
               "subjectName": "7. Dynamics, Kinematics and Vibrations",
               "chapterName": "7A. Kinematics of Particles",
               "order": 3
@@ -881,6 +922,7 @@
               "title": "Work Energy of Particles",
               "fileName": "Work Energy of Particles.mp4",
               "src": "Long%20Videos/7.%20Dynamics%2C%20Kinematics%20and%20Vibrations/7D.%20Work-Energy%20of%20Particles/Work%20Energy%20of%20Particles.mp4",
+              "hasKaraoke": true,
               "subjectName": "7. Dynamics, Kinematics and Vibrations",
               "chapterName": "7D. Work-Energy of Particles",
               "order": 1
@@ -897,6 +939,7 @@
               "title": "Impulse-Momentum of Particles",
               "fileName": "Impulse-Momentum of Particles.mp4",
               "src": "Long%20Videos/7.%20Dynamics%2C%20Kinematics%20and%20Vibrations/7E.%20Impulse-Momentum%20of%20Particles/Impulse-Momentum%20of%20Particles.mp4",
+              "hasKaraoke": true,
               "subjectName": "7. Dynamics, Kinematics and Vibrations",
               "chapterName": "7E. Impulse-Momentum of Particles",
               "order": 1
@@ -919,6 +962,7 @@
               "title": "Kinematics of Mechanisms",
               "fileName": "Kinematics of Mechanisms.mp4",
               "src": "Long%20Videos/7.%20Dynamics%2C%20Kinematics%20and%20Vibrations/7G.%20Kinematics%20of%20Mechanisms/Kinematics%20of%20Mechanisms.mp4",
+              "hasKaraoke": true,
               "subjectName": "7. Dynamics, Kinematics and Vibrations",
               "chapterName": "7G. Kinematics of Mechanisms",
               "order": 1
@@ -935,6 +979,7 @@
               "title": "Free Vibrations",
               "fileName": "Free Vibrations.mp4",
               "src": "Long%20Videos/7.%20Dynamics%2C%20Kinematics%20and%20Vibrations/7K.%20Free%20and%20Forced%20Vibrations/Free%20Vibrations.mp4",
+              "hasKaraoke": true,
               "subjectName": "7. Dynamics, Kinematics and Vibrations",
               "chapterName": "7K. Free and Forced Vibrations",
               "order": 1
@@ -999,6 +1044,7 @@
               "title": "Stress and Strain by Axial Loads",
               "fileName": "Stress and Strain by Axial Loads.mp4",
               "src": "Long%20Videos/8.%20Mechanics%20of%20Materials/8C.%20Stress%20and%20Strain%20by%20Axial%20Loads/Stress%20and%20Strain%20by%20Axial%20Loads.mp4",
+              "hasKaraoke": true,
               "subjectName": "8. Mechanics of Materials",
               "chapterName": "8C. Stress and Strain by Axial Loads",
               "order": 1
@@ -1015,6 +1061,7 @@
               "title": "Bending of Beams",
               "fileName": "Bending of Beams.mp4",
               "src": "Long%20Videos/8.%20Mechanics%20of%20Materials/8D.%20Stress%20and%20Strain%20by%20Bending%20Loads/Bending%20of%20Beams.mp4",
+              "hasKaraoke": true,
               "subjectName": "8. Mechanics of Materials",
               "chapterName": "8D. Stress and Strain by Bending Loads",
               "order": 1
@@ -1031,6 +1078,7 @@
               "title": "Stress and Strain by Torsional Loads",
               "fileName": "Stress and Strain by Torsional Loads.mp4",
               "src": "Long%20Videos/8.%20Mechanics%20of%20Materials/8E.%20Stress%20and%20Strain%20by%20Torsional%20Loads/Stress%20and%20Strain%20by%20Torsional%20Loads.mp4",
+              "hasKaraoke": true,
               "subjectName": "8. Mechanics of Materials",
               "chapterName": "8E. Stress and Strain by Torsional Loads",
               "order": 1
@@ -1047,6 +1095,7 @@
               "title": "Stress and Strain by Shear Loads",
               "fileName": "Stress and Strain by Shear Loads.mp4",
               "src": "Long%20Videos/8.%20Mechanics%20of%20Materials/8F.%20Stress%20and%20Strain%20by%20Shear/Stress%20and%20Strain%20by%20Shear%20Loads.mp4",
+              "hasKaraoke": true,
               "subjectName": "8. Mechanics of Materials",
               "chapterName": "8F. Stress and Strain by Shear",
               "order": 1
@@ -1063,6 +1112,7 @@
               "title": "Stress and Strain by Temperature Changes",
               "fileName": "Stress and Strain by Temperature Changes.mp4",
               "src": "Long%20Videos/8.%20Mechanics%20of%20Materials/8G.%20Stress%20and%20Strain%20by%20Temperature%20Changes/Stress%20and%20Strain%20by%20Temperature%20Changes.mp4",
+              "hasKaraoke": true,
               "subjectName": "8. Mechanics of Materials",
               "chapterName": "8G. Stress and Strain by Temperature Changes",
               "order": 1
@@ -1091,6 +1141,7 @@
               "title": "Column Buckling",
               "fileName": "Column Buckling.mp4",
               "src": "Long%20Videos/8.%20Mechanics%20of%20Materials/8J.%20Column%20Buckling/Column%20Buckling.mp4",
+              "hasKaraoke": true,
               "subjectName": "8. Mechanics of Materials",
               "chapterName": "8J. Column Buckling",
               "order": 1
@@ -1124,6 +1175,7 @@
               "title": "Electrical Properties of Material",
               "fileName": "Electrical Properties of Material.mp4",
               "src": "Long%20Videos/9.%20Material%20Properties%20and%20Processing/9A.%20Material%20Properties/Electrical%20Properties%20of%20Material.mp4",
+              "hasKaraoke": true,
               "subjectName": "9. Material Properties and Processing",
               "chapterName": "9A. Material Properties",
               "order": 1
@@ -1133,6 +1185,7 @@
               "title": "Mechanical Properties of a Material",
               "fileName": "Mechanical Properties of a Material.mp4",
               "src": "Long%20Videos/9.%20Material%20Properties%20and%20Processing/9A.%20Material%20Properties/Mechanical%20Properties%20of%20a%20Material.mp4",
+              "hasKaraoke": true,
               "subjectName": "9. Material Properties and Processing",
               "chapterName": "9A. Material Properties",
               "order": 2
@@ -1142,6 +1195,7 @@
               "title": "Physical Properties of Material",
               "fileName": "Physical Properties of Material.mp4",
               "src": "Long%20Videos/9.%20Material%20Properties%20and%20Processing/9A.%20Material%20Properties/Physical%20Properties%20of%20Material.mp4",
+              "hasKaraoke": true,
               "subjectName": "9. Material Properties and Processing",
               "chapterName": "9A. Material Properties",
               "order": 3
@@ -1151,6 +1205,7 @@
               "title": "Thermal Properties of Material",
               "fileName": "Thermal Properties of Material.mp4",
               "src": "Long%20Videos/9.%20Material%20Properties%20and%20Processing/9A.%20Material%20Properties/Thermal%20Properties%20of%20Material.mp4",
+              "hasKaraoke": true,
               "subjectName": "9. Material Properties and Processing",
               "chapterName": "9A. Material Properties",
               "order": 4
@@ -1198,6 +1253,7 @@
               "title": "Ferrous Metals",
               "fileName": "Ferrous Metals.mp4",
               "src": "Long%20Videos/9.%20Material%20Properties%20and%20Processing/9C.%20Ferrous%20Metals/Ferrous%20Metals.mp4",
+              "hasKaraoke": true,
               "subjectName": "9. Material Properties and Processing",
               "chapterName": "9C. Ferrous Metals",
               "order": 1
@@ -1214,6 +1270,7 @@
               "title": "Non-ferrous Metals",
               "fileName": "Non-ferrous Metals.mp4",
               "src": "Long%20Videos/9.%20Material%20Properties%20and%20Processing/9D.%20Non-Ferrous%20Metals/Non-ferrous%20Metals.mp4",
+              "hasKaraoke": true,
               "subjectName": "9. Material Properties and Processing",
               "chapterName": "9D. Non-Ferrous Metals",
               "order": 1
@@ -1230,6 +1287,7 @@
               "title": "Engineered Materials",
               "fileName": "Engineered Materials.mp4",
               "src": "Long%20Videos/9.%20Material%20Properties%20and%20Processing/9E.%20Engineered%20Materials/Engineered%20Materials.mp4",
+              "hasKaraoke": true,
               "subjectName": "9. Material Properties and Processing",
               "chapterName": "9E. Engineered Materials",
               "order": 1
@@ -1246,6 +1304,7 @@
               "title": "Manufacturing Processes",
               "fileName": "Manufacturing Processes.mp4",
               "src": "Long%20Videos/9.%20Material%20Properties%20and%20Processing/9F.%20Manufacturing%20Processes/Manufacturing%20Processes.mp4",
+              "hasKaraoke": true,
               "subjectName": "9. Material Properties and Processing",
               "chapterName": "9F. Manufacturing Processes",
               "order": 1
@@ -1262,6 +1321,7 @@
               "title": "Heat Treatment",
               "fileName": "Heat Treatment.mp4",
               "src": "Long%20Videos/9.%20Material%20Properties%20and%20Processing/9G.%20Phase%20Diagrams%2C%20Phase%20Transformation%2C%20and%20Heat%20Treating/Heat%20Treatment.mp4",
+              "hasKaraoke": true,
               "subjectName": "9. Material Properties and Processing",
               "chapterName": "9G. Phase Diagrams, Phase Transformation, and Heat Treating",
               "order": 1
@@ -1284,6 +1344,7 @@
               "title": "Corrosion",
               "fileName": "Corrosion.mp4",
               "src": "Long%20Videos/9.%20Material%20Properties%20and%20Processing/9I.%20Corrosion%20Mechanism%20and%20Control/Corrosion.mp4",
+              "hasKaraoke": true,
               "subjectName": "9. Material Properties and Processing",
               "chapterName": "9I. Corrosion Mechanism and Control",
               "order": 1
@@ -1317,6 +1378,7 @@
               "title": "Newtons law of Viscosity",
               "fileName": "Newtons law of Viscosity.mp4",
               "src": "Long%20Videos/10.%20Fluid%20Mechanics/10A.%20Fluid%20Properties/Newtons%20law%20of%20Viscosity.mp4",
+              "hasKaraoke": true,
               "subjectName": "10. Fluid Mechanics",
               "chapterName": "10A. Fluid Properties",
               "order": 1
@@ -1345,6 +1407,7 @@
               "title": "Archimedes Principle",
               "fileName": "Archimedes Principle.mp4",
               "src": "Long%20Videos/10.%20Fluid%20Mechanics/10B.%20Fluid%20Statics/Archimedes%20Principle.mp4",
+              "hasKaraoke": true,
               "subjectName": "10. Fluid Mechanics",
               "chapterName": "10B. Fluid Statics",
               "order": 1
@@ -1361,6 +1424,7 @@
               "title": "Energy, Impulse, and Momentum",
               "fileName": "Energy, Impulse, and Momentum.mp4",
               "src": "Long%20Videos/10.%20Fluid%20Mechanics/10C.%20Energy%2C%20impulse%2C%20and%20momentum/Energy%2C%20Impulse%2C%20and%20Momentum.mp4",
+              "hasKaraoke": true,
               "subjectName": "10. Fluid Mechanics",
               "chapterName": "10C. Energy, impulse, and momentum",
               "order": 1
@@ -1377,6 +1441,7 @@
               "title": "Reynolds Number",
               "fileName": "Reynolds Number.mp4",
               "src": "Long%20Videos/10.%20Fluid%20Mechanics/10D.%20Internal%20Flow/Reynolds%20Number.mp4",
+              "hasKaraoke": true,
               "subjectName": "10. Fluid Mechanics",
               "chapterName": "10D. Internal Flow",
               "order": 1
@@ -1393,6 +1458,7 @@
               "title": "External Flow",
               "fileName": "External Flow.mp4",
               "src": "Long%20Videos/10.%20Fluid%20Mechanics/10E.%20External%20Flow/External%20Flow.mp4",
+              "hasKaraoke": true,
               "subjectName": "10. Fluid Mechanics",
               "chapterName": "10E. External Flow",
               "order": 1
@@ -1409,6 +1475,7 @@
               "title": "Compressible Flow",
               "fileName": "Compressible Flow.mp4",
               "src": "Long%20Videos/10.%20Fluid%20Mechanics/10F.%20Compressible%20Flow/Compressible%20Flow.mp4",
+              "hasKaraoke": true,
               "subjectName": "10. Fluid Mechanics",
               "chapterName": "10F. Compressible Flow",
               "order": 1
@@ -1443,6 +1510,7 @@
               "title": "Pitot Tube",
               "fileName": "Pitot Tube.mp4",
               "src": "Long%20Videos/10.%20Fluid%20Mechanics/10J.%20Flow%20Measurement/Pitot%20Tube.mp4",
+              "hasKaraoke": true,
               "subjectName": "10. Fluid Mechanics",
               "chapterName": "10J. Flow Measurement",
               "order": 1
@@ -1470,6 +1538,7 @@
               "title": "Properties of Ideal Gases and Pure Substances",
               "fileName": "Properties of Ideal Gases and Pure Substances.mp4",
               "src": "Long%20Videos/11.%20Thermodynamics/11A.%20Properties%20of%20Ideal%20Gases%20and%20Pure%20Substances/Properties%20of%20Ideal%20Gases%20and%20Pure%20Substances.mp4",
+              "hasKaraoke": true,
               "subjectName": "11. Thermodynamics",
               "chapterName": "11A. Properties of Ideal Gases and Pure Substances",
               "order": 1
@@ -1492,6 +1561,7 @@
               "title": "Laws of Thermodynamics",
               "fileName": "Laws of Thermodynamics.mp4",
               "src": "Long%20Videos/11.%20Thermodynamics/11C.%20Laws%20of%20Thermodynanics/Laws%20of%20Thermodynamics.mp4",
+              "hasKaraoke": true,
               "subjectName": "11. Thermodynamics",
               "chapterName": "11C. Laws of Thermodynanics",
               "order": 1
@@ -1508,6 +1578,7 @@
               "title": "Thermodynamic Processes",
               "fileName": "Thermodynamic Processes.mp4",
               "src": "Long%20Videos/11.%20Thermodynamics/11D.%20Thermodynanic%20Processes/Thermodynamic%20Processes.mp4",
+              "hasKaraoke": true,
               "subjectName": "11. Thermodynamics",
               "chapterName": "11D. Thermodynanic Processes",
               "order": 1
@@ -1542,6 +1613,7 @@
               "title": "Carnot Cycle",
               "fileName": "Carnot Cycle.mp4",
               "src": "Long%20Videos/11.%20Thermodynamics/11F.%20Power%20Cycles/Carnot%20Cycle.mp4",
+              "hasKaraoke": true,
               "subjectName": "11. Thermodynamics",
               "chapterName": "11F. Power Cycles",
               "order": 1
@@ -1551,6 +1623,7 @@
               "title": "Rankine Cycle",
               "fileName": "Rankine Cycle.mp4",
               "src": "Long%20Videos/11.%20Thermodynamics/11F.%20Power%20Cycles/Rankine%20Cycle.mp4",
+              "hasKaraoke": true,
               "subjectName": "11. Thermodynamics",
               "chapterName": "11F. Power Cycles",
               "order": 2
@@ -1567,6 +1640,7 @@
               "title": "Refrigeration Cycle",
               "fileName": "Refrigeration Cycle.mp4",
               "src": "Long%20Videos/11.%20Thermodynamics/11G.%20Refrigeration%20and%20Heat%20Pump%20Cycles/Refrigeration%20Cycle.mp4",
+              "hasKaraoke": true,
               "subjectName": "11. Thermodynamics",
               "chapterName": "11G. Refrigeration and Heat Pump Cycles",
               "order": 1
@@ -1583,6 +1657,7 @@
               "title": "Mole Fraction and Mass Fraction",
               "fileName": "Mole Fraction and Mass Fraction.mp4",
               "src": "Long%20Videos/11.%20Thermodynamics/11H.%20Non-Reacting%20Mixture%20of%20Gases/Mole%20Fraction%20and%20Mass%20Fraction.mp4",
+              "hasKaraoke": true,
               "subjectName": "11. Thermodynamics",
               "chapterName": "11H. Non-Reacting Mixture of Gases",
               "order": 1
@@ -1618,6 +1693,7 @@
               "title": "HVAC Processes",
               "fileName": "HVAC Processes.mp4",
               "src": "Long%20Videos/11.%20Thermodynamics/11J.%20HVAC%20Processes/HVAC%20Processes.mp4",
+              "hasKaraoke": true,
               "subjectName": "11. Thermodynamics",
               "chapterName": "11J. HVAC Processes",
               "order": 1
@@ -1634,6 +1710,7 @@
               "title": "Combustion and Combustion Products",
               "fileName": "Combustion and Combustion Products.mp4",
               "src": "Long%20Videos/11.%20Thermodynamics/11K.%20Combustion%20and%20Combustion%20Products/Combustion%20and%20Combustion%20Products.mp4",
+              "hasKaraoke": true,
               "subjectName": "11. Thermodynamics",
               "chapterName": "11K. Combustion and Combustion Products",
               "order": 1
@@ -1661,6 +1738,7 @@
               "title": "Conduction",
               "fileName": "Conduction.mp4",
               "src": "Long%20Videos/12.%20Heat%20Transfer/12A.%20Conduction/Conduction.mp4",
+              "hasKaraoke": true,
               "subjectName": "12. Heat Transfer",
               "chapterName": "12A. Conduction",
               "order": 1
@@ -1677,6 +1755,7 @@
               "title": "Convection",
               "fileName": "Convection.mp4",
               "src": "Long%20Videos/12.%20Heat%20Transfer/12B.%20Convection/Convection.mp4",
+              "hasKaraoke": true,
               "subjectName": "12. Heat Transfer",
               "chapterName": "12B. Convection",
               "order": 1
@@ -1693,6 +1772,7 @@
               "title": "Radiation",
               "fileName": "Radiation.mp4",
               "src": "Long%20Videos/12.%20Heat%20Transfer/12C.%20Radiation/Radiation.mp4",
+              "hasKaraoke": true,
               "subjectName": "12. Heat Transfer",
               "chapterName": "12C. Radiation",
               "order": 1
@@ -1709,6 +1789,7 @@
               "title": "Transient Processes",
               "fileName": "Transient Processes.mp4",
               "src": "Long%20Videos/12.%20Heat%20Transfer/12D.%20Transient%20Processes/Transient%20Processes.mp4",
+              "hasKaraoke": true,
               "subjectName": "12. Heat Transfer",
               "chapterName": "12D. Transient Processes",
               "order": 1
@@ -1725,6 +1806,7 @@
               "title": "Heat Exchangers",
               "fileName": "Heat Exchangers.mp4",
               "src": "Long%20Videos/12.%20Heat%20Transfer/12E.%20Heat%20Exchangers/Heat%20Exchangers.mp4",
+              "hasKaraoke": true,
               "subjectName": "12. Heat Transfer",
               "chapterName": "12E. Heat Exchangers",
               "order": 1
@@ -1806,6 +1888,7 @@
               "title": "Failure Theories",
               "fileName": "Failure Theories.mp4",
               "src": "Long%20Videos/14.%20Mechanical%20Design%20and%20Analysis/14B.%20Failure%20Theories%20and%20Analysis/Failure%20Theories.mp4",
+              "hasKaraoke": true,
               "subjectName": "14. Mechanical Design and Analysis",
               "chapterName": "14B. Failure Theories and Analysis",
               "order": 1
@@ -1822,6 +1905,7 @@
               "title": "Deformation and Stiffness",
               "fileName": "Deformation and Stiffness.mp4",
               "src": "Long%20Videos/14.%20Mechanical%20Design%20and%20Analysis/14C.%20Deformation%20and%20Stiffness/Deformation%20and%20Stiffness.mp4",
+              "hasKaraoke": true,
               "subjectName": "14. Mechanical Design and Analysis",
               "chapterName": "14C. Deformation and Stiffness",
               "order": 1
@@ -1838,6 +1922,7 @@
               "title": "Springs",
               "fileName": "Springs.mp4",
               "src": "Long%20Videos/14.%20Mechanical%20Design%20and%20Analysis/14D.%20Springs/Springs.mp4",
+              "hasKaraoke": true,
               "subjectName": "14. Mechanical Design and Analysis",
               "chapterName": "14D. Springs",
               "order": 1
@@ -1854,6 +1939,7 @@
               "title": "Pressure Vessels and Piping",
               "fileName": "Pressure Vessels and Piping.mp4",
               "src": "Long%20Videos/14.%20Mechanical%20Design%20and%20Analysis/14E.%20Pressure%20Vessles%20and%20Piping/Pressure%20Vessels%20and%20Piping.mp4",
+              "hasKaraoke": true,
               "subjectName": "14. Mechanical Design and Analysis",
               "chapterName": "14E. Pressure Vessles and Piping",
               "order": 1
@@ -1870,6 +1956,7 @@
               "title": "Bearings",
               "fileName": "Bearings.mp4",
               "src": "Long%20Videos/14.%20Mechanical%20Design%20and%20Analysis/14F.%20Bearing/Bearings.mp4",
+              "hasKaraoke": true,
               "subjectName": "14. Mechanical Design and Analysis",
               "chapterName": "14F. Bearing",
               "order": 1
@@ -1886,6 +1973,7 @@
               "title": "Power Screws",
               "fileName": "Power Screws.mp4",
               "src": "Long%20Videos/14.%20Mechanical%20Design%20and%20Analysis/14G.%20Power%20Screw/Power%20Screws.mp4",
+              "hasKaraoke": true,
               "subjectName": "14. Mechanical Design and Analysis",
               "chapterName": "14G. Power Screw",
               "order": 1
@@ -1914,6 +2002,7 @@
               "title": "Manufacturability",
               "fileName": "Manufacturability.mp4",
               "src": "Long%20Videos/14.%20Mechanical%20Design%20and%20Analysis/14J.%20Manufacturability/Manufacturability.mp4",
+              "hasKaraoke": true,
               "subjectName": "14. Mechanical Design and Analysis",
               "chapterName": "14J. Manufacturability",
               "order": 1
@@ -1930,6 +2019,7 @@
               "title": "Reliability",
               "fileName": "Reliability.mp4",
               "src": "Long%20Videos/14.%20Mechanical%20Design%20and%20Analysis/14K.%20Quality%20and%20Reliability/Reliability.mp4",
+              "hasKaraoke": true,
               "subjectName": "14. Mechanical Design and Analysis",
               "chapterName": "14K. Quality and Reliability",
               "order": 1
@@ -1946,6 +2036,7 @@
               "title": "Hydraulic Systems",
               "fileName": "Hydraulic Systems.mp4",
               "src": "Long%20Videos/14.%20Mechanical%20Design%20and%20Analysis/14L.%20Component/Hydraulic%20Systems.mp4",
+              "hasKaraoke": true,
               "subjectName": "14. Mechanical Design and Analysis",
               "chapterName": "14L. Component",
               "order": 1
@@ -1955,6 +2046,7 @@
               "title": "Pneumatic Systems",
               "fileName": "Pneumatic Systems.mp4",
               "src": "Long%20Videos/14.%20Mechanical%20Design%20and%20Analysis/14L.%20Component/Pneumatic%20Systems.mp4",
+              "hasKaraoke": true,
               "subjectName": "14. Mechanical Design and Analysis",
               "chapterName": "14L. Component",
               "order": 2
@@ -2015,6 +2107,7 @@
               "title": "Complex Numbers",
               "fileName": "Complex Numbers.mp4",
               "src": "Long%20Videos/1.%20Math/0.%20Math%20Basics/Complex%20Numbers.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "0. Math Basics",
               "order": 1
@@ -2024,6 +2117,7 @@
               "title": "Logarithms",
               "fileName": "Logarithms.mp4",
               "src": "Long%20Videos/1.%20Math/0.%20Math%20Basics/Logarithms.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "0. Math Basics",
               "order": 2
@@ -2033,6 +2127,7 @@
               "title": "Quadratic Equation",
               "fileName": "Quadratic Equation.mp4",
               "src": "Long%20Videos/1.%20Math/0.%20Math%20Basics/Quadratic%20Equation.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "0. Math Basics",
               "order": 3
@@ -2049,6 +2144,7 @@
               "title": "Distance Formula",
               "fileName": "Distance Formula.mp4",
               "src": "Long%20Videos/1.%20Math/A.%20Analytic%20Geometry/Distance%20Formula.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "A. Analytic Geometry",
               "order": 1
@@ -2058,6 +2154,7 @@
               "title": "Straight Line",
               "fileName": "Straight Line.mp4",
               "src": "Long%20Videos/1.%20Math/A.%20Analytic%20Geometry/Straight%20Line.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "A. Analytic Geometry",
               "order": 2
@@ -2086,6 +2183,7 @@
               "title": "Limits",
               "fileName": "Limits.mp4",
               "src": "Long%20Videos/1.%20Math/B.%20Calculus/Limits.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "B. Calculus",
               "order": 1
@@ -2126,6 +2224,7 @@
               "title": "Differential Equations",
               "fileName": "Differential Equations.mp4",
               "src": "Long%20Videos/1.%20Math/C.%20Differential%20Equations/Differential%20Equations.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "C. Differential Equations",
               "order": 1
@@ -2142,6 +2241,7 @@
               "title": "Dot Product",
               "fileName": "Dot Product.mp4",
               "src": "Long%20Videos/1.%20Math/D.%20Linear%20Algebra/Dot%20Product.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "D. Linear Algebra",
               "order": 1
@@ -2151,6 +2251,7 @@
               "title": "Gradient Divergence and Curl",
               "fileName": "Gradient Divergence and Curl.mp4",
               "src": "Long%20Videos/1.%20Math/D.%20Linear%20Algebra/Gradient%20Divergence%20and%20Curl.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "D. Linear Algebra",
               "order": 2
@@ -2160,6 +2261,7 @@
               "title": "Inverse of a Matrix",
               "fileName": "Inverse of a Matrix.mp4",
               "src": "Long%20Videos/1.%20Math/D.%20Linear%20Algebra/Inverse%20of%20a%20Matrix.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "D. Linear Algebra",
               "order": 3
@@ -2188,6 +2290,7 @@
               "title": "Forward Rectangular Method",
               "fileName": "Forward Rectangular Method.mp4",
               "src": "Long%20Videos/1.%20Math/E.%20Numerical%20Methods/Forward%20Rectangular%20Method.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "E. Numerical Methods",
               "order": 1
@@ -2197,6 +2300,7 @@
               "title": "Simpsons Rule",
               "fileName": "Simpsons Rule.mp4",
               "src": "Long%20Videos/1.%20Math/E.%20Numerical%20Methods/Simpsons%20Rule.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "E. Numerical Methods",
               "order": 2
@@ -2206,6 +2310,7 @@
               "title": "Trapezoidal Rule",
               "fileName": "Trapezoidal Rule.mp4",
               "src": "Long%20Videos/1.%20Math/E.%20Numerical%20Methods/Trapezoidal%20Rule.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "E. Numerical Methods",
               "order": 3
@@ -2234,6 +2339,7 @@
               "title": "Algorithm and Logic Development",
               "fileName": "Algorithm and Logic Development.mp4",
               "src": "Long%20Videos/1.%20Math/F.%20Algorithm%20and%20Logic%20Development/Algorithm%20and%20Logic%20Development.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "F. Algorithm and Logic Development",
               "order": 1
@@ -2261,6 +2367,7 @@
               "title": "Normal Distribution",
               "fileName": "Normal Distribution.mp4",
               "src": "Long%20Videos/2.%20Probability%20and%20Statistics/2A.%20Probability%20Distributions/Normal%20Distribution.mp4",
+              "hasKaraoke": true,
               "subjectName": "2. Probability and Statistics",
               "chapterName": "2A. Probability Distributions",
               "order": 1
@@ -2270,6 +2377,7 @@
               "title": "Probability",
               "fileName": "Probability.mp4",
               "src": "Long%20Videos/2.%20Probability%20and%20Statistics/2A.%20Probability%20Distributions/Probability.mp4",
+              "hasKaraoke": true,
               "subjectName": "2. Probability and Statistics",
               "chapterName": "2A. Probability Distributions",
               "order": 2
@@ -2310,6 +2418,7 @@
               "title": "Mean Median Mode",
               "fileName": "Mean Median Mode.mp4",
               "src": "Long%20Videos/2.%20Probability%20and%20Statistics/2B.%20Method%20of%20Central%20Tendancies%20and%20Dispersion/Mean%20Median%20Mode.mp4",
+              "hasKaraoke": true,
               "subjectName": "2. Probability and Statistics",
               "chapterName": "2B. Method of Central Tendancies and Dispersion",
               "order": 1
@@ -2338,6 +2447,7 @@
               "title": "Expected Value",
               "fileName": "Expected Value.mp4",
               "src": "Long%20Videos/2.%20Probability%20and%20Statistics/2C.%20Expected%20Value/Expected%20Value.mp4",
+              "hasKaraoke": true,
               "subjectName": "2. Probability and Statistics",
               "chapterName": "2C. Expected Value",
               "order": 1
@@ -2354,6 +2464,7 @@
               "title": "Linear Regression",
               "fileName": "Linear Regression.mp4",
               "src": "Long%20Videos/2.%20Probability%20and%20Statistics/2D.%20Regression%2C%20Curve%20Fitting%20and%20Goodness%20of%20Fit/Linear%20Regression.mp4",
+              "hasKaraoke": true,
               "subjectName": "2. Probability and Statistics",
               "chapterName": "2D. Regression, Curve Fitting and Goodness of Fit",
               "order": 1
@@ -2393,6 +2504,7 @@
               "title": "Obligations of a Licensed Professional Engineer",
               "fileName": "Obligations of a Licensed Professional Engineer.mp4",
               "src": "Long%20Videos/3.%20Ethics%20and%20Professional%20Practice/3A.%20Codes%20of%20Ethics/Obligations%20of%20a%20Licensed%20Professional%20Engineer.mp4",
+              "hasKaraoke": true,
               "subjectName": "3. Ethics and Professional Practice",
               "chapterName": "3A. Codes of Ethics",
               "order": 1
@@ -2409,6 +2521,7 @@
               "title": "NCEES Model Rules of Professional Conduct",
               "fileName": "NCEES Model Rules of Professional Conduct.mp4",
               "src": "Long%20Videos/3.%20Ethics%20and%20Professional%20Practice/3B.%20Public%20Health%20Safety%20and%20Welfare/NCEES%20Model%20Rules%20of%20Professional%20Conduct.mp4",
+              "hasKaraoke": true,
               "subjectName": "3. Ethics and Professional Practice",
               "chapterName": "3B. Public Health Safety and Welfare",
               "order": 1
@@ -2425,6 +2538,7 @@
               "title": "Intellectual Property",
               "fileName": "Intellectual Property.mp4",
               "src": "Long%20Videos/3.%20Ethics%20and%20Professional%20Practice/3C.%20Intellectual%20Property/Intellectual%20Property.mp4",
+              "hasKaraoke": true,
               "subjectName": "3. Ethics and Professional Practice",
               "chapterName": "3C. Intellectual Property",
               "order": 1
@@ -2441,6 +2555,7 @@
               "title": "Societal Considerations",
               "fileName": "Societal Considerations.mp4",
               "src": "Long%20Videos/3.%20Ethics%20and%20Professional%20Practice/3D.%20Societal%20Considerations/Societal%20Considerations.mp4",
+              "hasKaraoke": true,
               "subjectName": "3. Ethics and Professional Practice",
               "chapterName": "3D. Societal Considerations",
               "order": 1
@@ -2499,6 +2614,7 @@
               "title": "Types of Cash Flows",
               "fileName": "Types of Cash Flows.mp4",
               "src": "Long%20Videos/4.%20Engineering%20Economics/4A.%20Time%20Value%20of%20Money/Types%20of%20Cash%20Flows.mp4",
+              "hasKaraoke": true,
               "subjectName": "4. Engineering Economics",
               "chapterName": "4A. Time Value of Money",
               "order": 1
@@ -2527,6 +2643,7 @@
               "title": "Types of Costs",
               "fileName": "Types of Costs.mp4",
               "src": "Long%20Videos/4.%20Engineering%20Economics/4B%20Cost%20Types%20and%20Breakdowns/Types%20of%20Costs.mp4",
+              "hasKaraoke": true,
               "subjectName": "4. Engineering Economics",
               "chapterName": "4B Cost Types and Breakdowns",
               "order": 1
@@ -2543,6 +2660,7 @@
               "title": "Depreciation",
               "fileName": "Depreciation.mp4",
               "src": "Long%20Videos/4.%20Engineering%20Economics/4C.%20Economic%20Analyses/Depreciation.mp4",
+              "hasKaraoke": true,
               "subjectName": "4. Engineering Economics",
               "chapterName": "4C. Economic Analyses",
               "order": 1
@@ -2580,6 +2698,7 @@
               "title": "Coulombs Law",
               "fileName": "Coulombs Law.mp4",
               "src": "Long%20Videos/5.%20Electricity%20and%20Magnetism/5A.%20Electrical%20Fundamentals/Coulombs%20Law.mp4",
+              "hasKaraoke": true,
               "subjectName": "5. Electricity and Magnetism",
               "chapterName": "5A. Electrical Fundamentals",
               "order": 1
@@ -2596,6 +2715,7 @@
               "title": "Kirchhoffs Current and Voltage Laws",
               "fileName": "Kirchhoffs Current and Voltage Laws.mp4",
               "src": "Long%20Videos/5.%20Electricity%20and%20Magnetism/5B.%20DC%20Circuit%20Analysis/Kirchhoffs%20Current%20and%20Voltage%20Laws.mp4",
+              "hasKaraoke": true,
               "subjectName": "5. Electricity and Magnetism",
               "chapterName": "5B. DC Circuit Analysis",
               "order": 1
@@ -2624,6 +2744,7 @@
               "title": "Impedance in AC Circuits",
               "fileName": "Impedance in AC Circuits.mp4",
               "src": "Long%20Videos/5.%20Electricity%20and%20Magnetism/5C.%20AC%20Circuit%20Analysis/Impedance%20in%20AC%20Circuits.mp4",
+              "hasKaraoke": true,
               "subjectName": "5. Electricity and Magnetism",
               "chapterName": "5C. AC Circuit Analysis",
               "order": 1
@@ -2633,6 +2754,7 @@
               "title": "Transformer",
               "fileName": "Transformer.mp4",
               "src": "Long%20Videos/5.%20Electricity%20and%20Magnetism/5C.%20AC%20Circuit%20Analysis/Transformer.mp4",
+              "hasKaraoke": true,
               "subjectName": "5. Electricity and Magnetism",
               "chapterName": "5C. AC Circuit Analysis",
               "order": 2
@@ -2661,6 +2783,7 @@
               "title": "Motors and Generators",
               "fileName": "Motors and Generators.mp4",
               "src": "Long%20Videos/5.%20Electricity%20and%20Magnetism/5D.%20Motors%20and%20Generators/Motors%20and%20Generators.mp4",
+              "hasKaraoke": true,
               "subjectName": "5. Electricity and Magnetism",
               "chapterName": "5D. Motors and Generators",
               "order": 1
@@ -2688,6 +2811,7 @@
               "title": "Resolution and resultant of two non-collinear forces",
               "fileName": "Resolution and resultant of two non-collinear forces.mp4",
               "src": "Long%20Videos/6.%20Statics/6A.%20Resultant%20of%20Force%20Systems/Resolution%20and%20resultant%20of%20two%20non-collinear%20forces.mp4",
+              "hasKaraoke": true,
               "subjectName": "6. Statics",
               "chapterName": "6A. Resultant of Force Systems",
               "order": 1
@@ -2716,6 +2840,7 @@
               "title": "Concurrent Force Systems",
               "fileName": "Concurrent Force Systems.mp4",
               "src": "Long%20Videos/6.%20Statics/6B.%20Concurrent%20Force%20Systems/Concurrent%20Force%20Systems.mp4",
+              "hasKaraoke": true,
               "subjectName": "6. Statics",
               "chapterName": "6B. Concurrent Force Systems",
               "order": 1
@@ -2732,6 +2857,7 @@
               "title": "Equilibrium of Rigid Bodies",
               "fileName": "Equilibrium of Rigid Bodies.mp4",
               "src": "Long%20Videos/6.%20Statics/6C.%20equilibrium%20of%20Rigid%20Bodies/Equilibrium%20of%20Rigid%20Bodies.mp4",
+              "hasKaraoke": true,
               "subjectName": "6. Statics",
               "chapterName": "6C. equilibrium of Rigid Bodies",
               "order": 1
@@ -2748,6 +2874,7 @@
               "title": "Frames and Trusses",
               "fileName": "Frames and Trusses.mp4",
               "src": "Long%20Videos/6.%20Statics/6D.%20Frames%20and%20Trusses/Frames%20and%20Trusses.mp4",
+              "hasKaraoke": true,
               "subjectName": "6. Statics",
               "chapterName": "6D. Frames and Trusses",
               "order": 1
@@ -2764,6 +2891,7 @@
               "title": "Area Moment of Inertia",
               "fileName": "Area Moment of Inertia.mp4",
               "src": "Long%20Videos/6.%20Statics/6E.%20Centroids%20and%20Moment%20of%20Inertia/Area%20Moment%20of%20Inertia.mp4",
+              "hasKaraoke": true,
               "subjectName": "6. Statics",
               "chapterName": "6E. Centroids and Moment of Inertia",
               "order": 1
@@ -2773,6 +2901,7 @@
               "title": "Centroid",
               "fileName": "Centroid.mp4",
               "src": "Long%20Videos/6.%20Statics/6E.%20Centroids%20and%20Moment%20of%20Inertia/Centroid.mp4",
+              "hasKaraoke": true,
               "subjectName": "6. Statics",
               "chapterName": "6E. Centroids and Moment of Inertia",
               "order": 2
@@ -2801,6 +2930,7 @@
               "title": "Static Friction",
               "fileName": "Static Friction.mp4",
               "src": "Long%20Videos/6.%20Statics/6F.%20Static%20Friction/Static%20Friction.mp4",
+              "hasKaraoke": true,
               "subjectName": "6. Statics",
               "chapterName": "6F. Static Friction",
               "order": 1
@@ -2828,6 +2958,7 @@
               "title": "Instantaneous Velocity and Acceleration",
               "fileName": "Instantaneous Velocity and Acceleration.mp4",
               "src": "Long%20Videos/7.%20Dynamics%2C%20Kinematics%20and%20Vibrations/7A.%20Kinematics%20of%20Particles/Instantaneous%20Velocity%20and%20Acceleration.mp4",
+              "hasKaraoke": true,
               "subjectName": "7. Dynamics, Kinematics and Vibrations",
               "chapterName": "7A. Kinematics of Particles",
               "order": 1
@@ -2837,6 +2968,7 @@
               "title": "Projectile Motion",
               "fileName": "Projectile Motion.mp4",
               "src": "Long%20Videos/7.%20Dynamics%2C%20Kinematics%20and%20Vibrations/7A.%20Kinematics%20of%20Particles/Projectile%20Motion.mp4",
+              "hasKaraoke": true,
               "subjectName": "7. Dynamics, Kinematics and Vibrations",
               "chapterName": "7A. Kinematics of Particles",
               "order": 2
@@ -2846,6 +2978,7 @@
               "title": "Uniform Circular Motion",
               "fileName": "Uniform Circular Motion.mp4",
               "src": "Long%20Videos/7.%20Dynamics%2C%20Kinematics%20and%20Vibrations/7A.%20Kinematics%20of%20Particles/Uniform%20Circular%20Motion.mp4",
+              "hasKaraoke": true,
               "subjectName": "7. Dynamics, Kinematics and Vibrations",
               "chapterName": "7A. Kinematics of Particles",
               "order": 3
@@ -2911,6 +3044,7 @@
               "title": "Work Energy of Particles",
               "fileName": "Work Energy of Particles.mp4",
               "src": "Long%20Videos/7.%20Dynamics%2C%20Kinematics%20and%20Vibrations/7D.%20Work-Energy%20of%20Particles/Work%20Energy%20of%20Particles.mp4",
+              "hasKaraoke": true,
               "subjectName": "7. Dynamics, Kinematics and Vibrations",
               "chapterName": "7D. Work-Energy of Particles",
               "order": 1
@@ -2927,6 +3061,7 @@
               "title": "Impulse-Momentum of Particles",
               "fileName": "Impulse-Momentum of Particles.mp4",
               "src": "Long%20Videos/7.%20Dynamics%2C%20Kinematics%20and%20Vibrations/7E.%20Impulse-Momentum%20of%20Particles/Impulse-Momentum%20of%20Particles.mp4",
+              "hasKaraoke": true,
               "subjectName": "7. Dynamics, Kinematics and Vibrations",
               "chapterName": "7E. Impulse-Momentum of Particles",
               "order": 1
@@ -2949,6 +3084,7 @@
               "title": "Kinematics of Mechanisms",
               "fileName": "Kinematics of Mechanisms.mp4",
               "src": "Long%20Videos/7.%20Dynamics%2C%20Kinematics%20and%20Vibrations/7G.%20Kinematics%20of%20Mechanisms/Kinematics%20of%20Mechanisms.mp4",
+              "hasKaraoke": true,
               "subjectName": "7. Dynamics, Kinematics and Vibrations",
               "chapterName": "7G. Kinematics of Mechanisms",
               "order": 1
@@ -2965,6 +3101,7 @@
               "title": "Free Vibrations",
               "fileName": "Free Vibrations.mp4",
               "src": "Long%20Videos/7.%20Dynamics%2C%20Kinematics%20and%20Vibrations/7K.%20Free%20and%20Forced%20Vibrations/Free%20Vibrations.mp4",
+              "hasKaraoke": true,
               "subjectName": "7. Dynamics, Kinematics and Vibrations",
               "chapterName": "7K. Free and Forced Vibrations",
               "order": 1
@@ -3029,6 +3166,7 @@
               "title": "Stress and Strain by Axial Loads",
               "fileName": "Stress and Strain by Axial Loads.mp4",
               "src": "Long%20Videos/8.%20Mechanics%20of%20Materials/8C.%20Stress%20and%20Strain%20by%20Axial%20Loads/Stress%20and%20Strain%20by%20Axial%20Loads.mp4",
+              "hasKaraoke": true,
               "subjectName": "8. Mechanics of Materials",
               "chapterName": "8C. Stress and Strain by Axial Loads",
               "order": 1
@@ -3045,6 +3183,7 @@
               "title": "Bending of Beams",
               "fileName": "Bending of Beams.mp4",
               "src": "Long%20Videos/8.%20Mechanics%20of%20Materials/8D.%20Stress%20and%20Strain%20by%20Bending%20Loads/Bending%20of%20Beams.mp4",
+              "hasKaraoke": true,
               "subjectName": "8. Mechanics of Materials",
               "chapterName": "8D. Stress and Strain by Bending Loads",
               "order": 1
@@ -3061,6 +3200,7 @@
               "title": "Stress and Strain by Torsional Loads",
               "fileName": "Stress and Strain by Torsional Loads.mp4",
               "src": "Long%20Videos/8.%20Mechanics%20of%20Materials/8E.%20Stress%20and%20Strain%20by%20Torsional%20Loads/Stress%20and%20Strain%20by%20Torsional%20Loads.mp4",
+              "hasKaraoke": true,
               "subjectName": "8. Mechanics of Materials",
               "chapterName": "8E. Stress and Strain by Torsional Loads",
               "order": 1
@@ -3077,6 +3217,7 @@
               "title": "Stress and Strain by Shear Loads",
               "fileName": "Stress and Strain by Shear Loads.mp4",
               "src": "Long%20Videos/8.%20Mechanics%20of%20Materials/8F.%20Stress%20and%20Strain%20by%20Shear/Stress%20and%20Strain%20by%20Shear%20Loads.mp4",
+              "hasKaraoke": true,
               "subjectName": "8. Mechanics of Materials",
               "chapterName": "8F. Stress and Strain by Shear",
               "order": 1
@@ -3093,6 +3234,7 @@
               "title": "Stress and Strain by Temperature Changes",
               "fileName": "Stress and Strain by Temperature Changes.mp4",
               "src": "Long%20Videos/8.%20Mechanics%20of%20Materials/8G.%20Stress%20and%20Strain%20by%20Temperature%20Changes/Stress%20and%20Strain%20by%20Temperature%20Changes.mp4",
+              "hasKaraoke": true,
               "subjectName": "8. Mechanics of Materials",
               "chapterName": "8G. Stress and Strain by Temperature Changes",
               "order": 1
@@ -3121,6 +3263,7 @@
               "title": "Column Buckling",
               "fileName": "Column Buckling.mp4",
               "src": "Long%20Videos/8.%20Mechanics%20of%20Materials/8J.%20Column%20Buckling/Column%20Buckling.mp4",
+              "hasKaraoke": true,
               "subjectName": "8. Mechanics of Materials",
               "chapterName": "8J. Column Buckling",
               "order": 1
@@ -3154,6 +3297,7 @@
               "title": "Electrical Properties of Material",
               "fileName": "Electrical Properties of Material.mp4",
               "src": "Long%20Videos/9.%20Material%20Properties%20and%20Processing/9A.%20Material%20Properties/Electrical%20Properties%20of%20Material.mp4",
+              "hasKaraoke": true,
               "subjectName": "9. Material Properties and Processing",
               "chapterName": "9A. Material Properties",
               "order": 1
@@ -3163,6 +3307,7 @@
               "title": "Mechanical Properties of a Material",
               "fileName": "Mechanical Properties of a Material.mp4",
               "src": "Long%20Videos/9.%20Material%20Properties%20and%20Processing/9A.%20Material%20Properties/Mechanical%20Properties%20of%20a%20Material.mp4",
+              "hasKaraoke": true,
               "subjectName": "9. Material Properties and Processing",
               "chapterName": "9A. Material Properties",
               "order": 2
@@ -3172,6 +3317,7 @@
               "title": "Physical Properties of Material",
               "fileName": "Physical Properties of Material.mp4",
               "src": "Long%20Videos/9.%20Material%20Properties%20and%20Processing/9A.%20Material%20Properties/Physical%20Properties%20of%20Material.mp4",
+              "hasKaraoke": true,
               "subjectName": "9. Material Properties and Processing",
               "chapterName": "9A. Material Properties",
               "order": 3
@@ -3181,6 +3327,7 @@
               "title": "Thermal Properties of Material",
               "fileName": "Thermal Properties of Material.mp4",
               "src": "Long%20Videos/9.%20Material%20Properties%20and%20Processing/9A.%20Material%20Properties/Thermal%20Properties%20of%20Material.mp4",
+              "hasKaraoke": true,
               "subjectName": "9. Material Properties and Processing",
               "chapterName": "9A. Material Properties",
               "order": 4
@@ -3228,6 +3375,7 @@
               "title": "Ferrous Metals",
               "fileName": "Ferrous Metals.mp4",
               "src": "Long%20Videos/9.%20Material%20Properties%20and%20Processing/9C.%20Ferrous%20Metals/Ferrous%20Metals.mp4",
+              "hasKaraoke": true,
               "subjectName": "9. Material Properties and Processing",
               "chapterName": "9C. Ferrous Metals",
               "order": 1
@@ -3244,6 +3392,7 @@
               "title": "Non-ferrous Metals",
               "fileName": "Non-ferrous Metals.mp4",
               "src": "Long%20Videos/9.%20Material%20Properties%20and%20Processing/9D.%20Non-Ferrous%20Metals/Non-ferrous%20Metals.mp4",
+              "hasKaraoke": true,
               "subjectName": "9. Material Properties and Processing",
               "chapterName": "9D. Non-Ferrous Metals",
               "order": 1
@@ -3260,6 +3409,7 @@
               "title": "Engineered Materials",
               "fileName": "Engineered Materials.mp4",
               "src": "Long%20Videos/9.%20Material%20Properties%20and%20Processing/9E.%20Engineered%20Materials/Engineered%20Materials.mp4",
+              "hasKaraoke": true,
               "subjectName": "9. Material Properties and Processing",
               "chapterName": "9E. Engineered Materials",
               "order": 1
@@ -3276,6 +3426,7 @@
               "title": "Manufacturing Processes",
               "fileName": "Manufacturing Processes.mp4",
               "src": "Long%20Videos/9.%20Material%20Properties%20and%20Processing/9F.%20Manufacturing%20Processes/Manufacturing%20Processes.mp4",
+              "hasKaraoke": true,
               "subjectName": "9. Material Properties and Processing",
               "chapterName": "9F. Manufacturing Processes",
               "order": 1
@@ -3292,6 +3443,7 @@
               "title": "Heat Treatment",
               "fileName": "Heat Treatment.mp4",
               "src": "Long%20Videos/9.%20Material%20Properties%20and%20Processing/9G.%20Phase%20Diagrams%2C%20Phase%20Transformation%2C%20and%20Heat%20Treating/Heat%20Treatment.mp4",
+              "hasKaraoke": true,
               "subjectName": "9. Material Properties and Processing",
               "chapterName": "9G. Phase Diagrams, Phase Transformation, and Heat Treating",
               "order": 1
@@ -3314,6 +3466,7 @@
               "title": "Corrosion",
               "fileName": "Corrosion.mp4",
               "src": "Long%20Videos/9.%20Material%20Properties%20and%20Processing/9I.%20Corrosion%20Mechanism%20and%20Control/Corrosion.mp4",
+              "hasKaraoke": true,
               "subjectName": "9. Material Properties and Processing",
               "chapterName": "9I. Corrosion Mechanism and Control",
               "order": 1
@@ -3347,6 +3500,7 @@
               "title": "Newtons law of Viscosity",
               "fileName": "Newtons law of Viscosity.mp4",
               "src": "Long%20Videos/10.%20Fluid%20Mechanics/10A.%20Fluid%20Properties/Newtons%20law%20of%20Viscosity.mp4",
+              "hasKaraoke": true,
               "subjectName": "10. Fluid Mechanics",
               "chapterName": "10A. Fluid Properties",
               "order": 1
@@ -3375,6 +3529,7 @@
               "title": "Archimedes Principle",
               "fileName": "Archimedes Principle.mp4",
               "src": "Long%20Videos/10.%20Fluid%20Mechanics/10B.%20Fluid%20Statics/Archimedes%20Principle.mp4",
+              "hasKaraoke": true,
               "subjectName": "10. Fluid Mechanics",
               "chapterName": "10B. Fluid Statics",
               "order": 1
@@ -3391,6 +3546,7 @@
               "title": "Energy, Impulse, and Momentum",
               "fileName": "Energy, Impulse, and Momentum.mp4",
               "src": "Long%20Videos/10.%20Fluid%20Mechanics/10C.%20Energy%2C%20impulse%2C%20and%20momentum/Energy%2C%20Impulse%2C%20and%20Momentum.mp4",
+              "hasKaraoke": true,
               "subjectName": "10. Fluid Mechanics",
               "chapterName": "10C. Energy, impulse, and momentum",
               "order": 1
@@ -3407,6 +3563,7 @@
               "title": "Reynolds Number",
               "fileName": "Reynolds Number.mp4",
               "src": "Long%20Videos/10.%20Fluid%20Mechanics/10D.%20Internal%20Flow/Reynolds%20Number.mp4",
+              "hasKaraoke": true,
               "subjectName": "10. Fluid Mechanics",
               "chapterName": "10D. Internal Flow",
               "order": 1
@@ -3423,6 +3580,7 @@
               "title": "External Flow",
               "fileName": "External Flow.mp4",
               "src": "Long%20Videos/10.%20Fluid%20Mechanics/10E.%20External%20Flow/External%20Flow.mp4",
+              "hasKaraoke": true,
               "subjectName": "10. Fluid Mechanics",
               "chapterName": "10E. External Flow",
               "order": 1
@@ -3439,6 +3597,7 @@
               "title": "Compressible Flow",
               "fileName": "Compressible Flow.mp4",
               "src": "Long%20Videos/10.%20Fluid%20Mechanics/10F.%20Compressible%20Flow/Compressible%20Flow.mp4",
+              "hasKaraoke": true,
               "subjectName": "10. Fluid Mechanics",
               "chapterName": "10F. Compressible Flow",
               "order": 1
@@ -3473,6 +3632,7 @@
               "title": "Pitot Tube",
               "fileName": "Pitot Tube.mp4",
               "src": "Long%20Videos/10.%20Fluid%20Mechanics/10J.%20Flow%20Measurement/Pitot%20Tube.mp4",
+              "hasKaraoke": true,
               "subjectName": "10. Fluid Mechanics",
               "chapterName": "10J. Flow Measurement",
               "order": 1
@@ -3500,6 +3660,7 @@
               "title": "Properties of Ideal Gases and Pure Substances",
               "fileName": "Properties of Ideal Gases and Pure Substances.mp4",
               "src": "Long%20Videos/11.%20Thermodynamics/11A.%20Properties%20of%20Ideal%20Gases%20and%20Pure%20Substances/Properties%20of%20Ideal%20Gases%20and%20Pure%20Substances.mp4",
+              "hasKaraoke": true,
               "subjectName": "11. Thermodynamics",
               "chapterName": "11A. Properties of Ideal Gases and Pure Substances",
               "order": 1
@@ -3522,6 +3683,7 @@
               "title": "Laws of Thermodynamics",
               "fileName": "Laws of Thermodynamics.mp4",
               "src": "Long%20Videos/11.%20Thermodynamics/11C.%20Laws%20of%20Thermodynanics/Laws%20of%20Thermodynamics.mp4",
+              "hasKaraoke": true,
               "subjectName": "11. Thermodynamics",
               "chapterName": "11C. Laws of Thermodynanics",
               "order": 1
@@ -3538,6 +3700,7 @@
               "title": "Thermodynamic Processes",
               "fileName": "Thermodynamic Processes.mp4",
               "src": "Long%20Videos/11.%20Thermodynamics/11D.%20Thermodynanic%20Processes/Thermodynamic%20Processes.mp4",
+              "hasKaraoke": true,
               "subjectName": "11. Thermodynamics",
               "chapterName": "11D. Thermodynanic Processes",
               "order": 1
@@ -3572,6 +3735,7 @@
               "title": "Carnot Cycle",
               "fileName": "Carnot Cycle.mp4",
               "src": "Long%20Videos/11.%20Thermodynamics/11F.%20Power%20Cycles/Carnot%20Cycle.mp4",
+              "hasKaraoke": true,
               "subjectName": "11. Thermodynamics",
               "chapterName": "11F. Power Cycles",
               "order": 1
@@ -3581,6 +3745,7 @@
               "title": "Rankine Cycle",
               "fileName": "Rankine Cycle.mp4",
               "src": "Long%20Videos/11.%20Thermodynamics/11F.%20Power%20Cycles/Rankine%20Cycle.mp4",
+              "hasKaraoke": true,
               "subjectName": "11. Thermodynamics",
               "chapterName": "11F. Power Cycles",
               "order": 2
@@ -3597,6 +3762,7 @@
               "title": "Refrigeration Cycle",
               "fileName": "Refrigeration Cycle.mp4",
               "src": "Long%20Videos/11.%20Thermodynamics/11G.%20Refrigeration%20and%20Heat%20Pump%20Cycles/Refrigeration%20Cycle.mp4",
+              "hasKaraoke": true,
               "subjectName": "11. Thermodynamics",
               "chapterName": "11G. Refrigeration and Heat Pump Cycles",
               "order": 1
@@ -3613,6 +3779,7 @@
               "title": "Mole Fraction and Mass Fraction",
               "fileName": "Mole Fraction and Mass Fraction.mp4",
               "src": "Long%20Videos/11.%20Thermodynamics/11H.%20Non-Reacting%20Mixture%20of%20Gases/Mole%20Fraction%20and%20Mass%20Fraction.mp4",
+              "hasKaraoke": true,
               "subjectName": "11. Thermodynamics",
               "chapterName": "11H. Non-Reacting Mixture of Gases",
               "order": 1
@@ -3648,6 +3815,7 @@
               "title": "HVAC Processes",
               "fileName": "HVAC Processes.mp4",
               "src": "Long%20Videos/11.%20Thermodynamics/11J.%20HVAC%20Processes/HVAC%20Processes.mp4",
+              "hasKaraoke": true,
               "subjectName": "11. Thermodynamics",
               "chapterName": "11J. HVAC Processes",
               "order": 1
@@ -3664,6 +3832,7 @@
               "title": "Combustion and Combustion Products",
               "fileName": "Combustion and Combustion Products.mp4",
               "src": "Long%20Videos/11.%20Thermodynamics/11K.%20Combustion%20and%20Combustion%20Products/Combustion%20and%20Combustion%20Products.mp4",
+              "hasKaraoke": true,
               "subjectName": "11. Thermodynamics",
               "chapterName": "11K. Combustion and Combustion Products",
               "order": 1
@@ -3680,6 +3849,7 @@
               "title": "Conduction",
               "fileName": "Conduction.mp4",
               "src": "Long%20Videos/12.%20Heat%20Transfer/12A.%20Conduction/Conduction.mp4",
+              "hasKaraoke": true,
               "subjectName": "12. Heat Transfer",
               "chapterName": "12A. Conduction",
               "order": 1
@@ -3696,6 +3866,7 @@
               "title": "Convection",
               "fileName": "Convection.mp4",
               "src": "Long%20Videos/12.%20Heat%20Transfer/12B.%20Convection/Convection.mp4",
+              "hasKaraoke": true,
               "subjectName": "12. Heat Transfer",
               "chapterName": "12B. Convection",
               "order": 1
@@ -3712,6 +3883,7 @@
               "title": "Radiation",
               "fileName": "Radiation.mp4",
               "src": "Long%20Videos/12.%20Heat%20Transfer/12C.%20Radiation/Radiation.mp4",
+              "hasKaraoke": true,
               "subjectName": "12. Heat Transfer",
               "chapterName": "12C. Radiation",
               "order": 1
@@ -3789,6 +3961,7 @@
               "title": "Complex Numbers",
               "fileName": "Complex Numbers.mp4",
               "src": "Long%20Videos/1.%20Math/0.%20Math%20Basics/Complex%20Numbers.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "0. Math Basics",
               "order": 1
@@ -3798,6 +3971,7 @@
               "title": "Logarithms",
               "fileName": "Logarithms.mp4",
               "src": "Long%20Videos/1.%20Math/0.%20Math%20Basics/Logarithms.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "0. Math Basics",
               "order": 2
@@ -3807,6 +3981,7 @@
               "title": "Quadratic Equation",
               "fileName": "Quadratic Equation.mp4",
               "src": "Long%20Videos/1.%20Math/0.%20Math%20Basics/Quadratic%20Equation.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "0. Math Basics",
               "order": 3
@@ -3823,6 +3998,7 @@
               "title": "Distance Formula",
               "fileName": "Distance Formula.mp4",
               "src": "Long%20Videos/1.%20Math/A.%20Analytic%20Geometry/Distance%20Formula.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "A. Analytic Geometry",
               "order": 1
@@ -3832,6 +4008,7 @@
               "title": "Straight Line",
               "fileName": "Straight Line.mp4",
               "src": "Long%20Videos/1.%20Math/A.%20Analytic%20Geometry/Straight%20Line.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "A. Analytic Geometry",
               "order": 2
@@ -3860,6 +4037,7 @@
               "title": "Limits",
               "fileName": "Limits.mp4",
               "src": "Long%20Videos/1.%20Math/B.%20Calculus/Limits.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "B. Calculus",
               "order": 1
@@ -3900,6 +4078,7 @@
               "title": "Differential Equations",
               "fileName": "Differential Equations.mp4",
               "src": "Long%20Videos/1.%20Math/C.%20Differential%20Equations/Differential%20Equations.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "C. Differential Equations",
               "order": 1
@@ -3916,6 +4095,7 @@
               "title": "Dot Product",
               "fileName": "Dot Product.mp4",
               "src": "Long%20Videos/1.%20Math/D.%20Linear%20Algebra/Dot%20Product.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "D. Linear Algebra",
               "order": 1
@@ -3925,6 +4105,7 @@
               "title": "Gradient Divergence and Curl",
               "fileName": "Gradient Divergence and Curl.mp4",
               "src": "Long%20Videos/1.%20Math/D.%20Linear%20Algebra/Gradient%20Divergence%20and%20Curl.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "D. Linear Algebra",
               "order": 2
@@ -3934,6 +4115,7 @@
               "title": "Inverse of a Matrix",
               "fileName": "Inverse of a Matrix.mp4",
               "src": "Long%20Videos/1.%20Math/D.%20Linear%20Algebra/Inverse%20of%20a%20Matrix.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "D. Linear Algebra",
               "order": 3
@@ -3962,6 +4144,7 @@
               "title": "Forward Rectangular Method",
               "fileName": "Forward Rectangular Method.mp4",
               "src": "Long%20Videos/1.%20Math/E.%20Numerical%20Methods/Forward%20Rectangular%20Method.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "E. Numerical Methods",
               "order": 1
@@ -3971,6 +4154,7 @@
               "title": "Simpsons Rule",
               "fileName": "Simpsons Rule.mp4",
               "src": "Long%20Videos/1.%20Math/E.%20Numerical%20Methods/Simpsons%20Rule.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "E. Numerical Methods",
               "order": 2
@@ -3980,6 +4164,7 @@
               "title": "Trapezoidal Rule",
               "fileName": "Trapezoidal Rule.mp4",
               "src": "Long%20Videos/1.%20Math/E.%20Numerical%20Methods/Trapezoidal%20Rule.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "E. Numerical Methods",
               "order": 3
@@ -4008,6 +4193,7 @@
               "title": "Algorithm and Logic Development",
               "fileName": "Algorithm and Logic Development.mp4",
               "src": "Long%20Videos/1.%20Math/F.%20Algorithm%20and%20Logic%20Development/Algorithm%20and%20Logic%20Development.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "F. Algorithm and Logic Development",
               "order": 1
@@ -4035,6 +4221,7 @@
               "title": "Normal Distribution",
               "fileName": "Normal Distribution.mp4",
               "src": "Long%20Videos/2.%20Probability%20and%20Statistics/2A.%20Probability%20Distributions/Normal%20Distribution.mp4",
+              "hasKaraoke": true,
               "subjectName": "2. Probability and Statistics",
               "chapterName": "2A. Probability Distributions",
               "order": 1
@@ -4044,6 +4231,7 @@
               "title": "Probability",
               "fileName": "Probability.mp4",
               "src": "Long%20Videos/2.%20Probability%20and%20Statistics/2A.%20Probability%20Distributions/Probability.mp4",
+              "hasKaraoke": true,
               "subjectName": "2. Probability and Statistics",
               "chapterName": "2A. Probability Distributions",
               "order": 2
@@ -4084,6 +4272,7 @@
               "title": "Mean Median Mode",
               "fileName": "Mean Median Mode.mp4",
               "src": "Long%20Videos/2.%20Probability%20and%20Statistics/2B.%20Method%20of%20Central%20Tendancies%20and%20Dispersion/Mean%20Median%20Mode.mp4",
+              "hasKaraoke": true,
               "subjectName": "2. Probability and Statistics",
               "chapterName": "2B. Method of Central Tendancies and Dispersion",
               "order": 1
@@ -4112,6 +4301,7 @@
               "title": "Expected Value",
               "fileName": "Expected Value.mp4",
               "src": "Long%20Videos/2.%20Probability%20and%20Statistics/2C.%20Expected%20Value/Expected%20Value.mp4",
+              "hasKaraoke": true,
               "subjectName": "2. Probability and Statistics",
               "chapterName": "2C. Expected Value",
               "order": 1
@@ -4128,6 +4318,7 @@
               "title": "Linear Regression",
               "fileName": "Linear Regression.mp4",
               "src": "Long%20Videos/2.%20Probability%20and%20Statistics/2D.%20Regression%2C%20Curve%20Fitting%20and%20Goodness%20of%20Fit/Linear%20Regression.mp4",
+              "hasKaraoke": true,
               "subjectName": "2. Probability and Statistics",
               "chapterName": "2D. Regression, Curve Fitting and Goodness of Fit",
               "order": 1
@@ -4167,6 +4358,7 @@
               "title": "Obligations of a Licensed Professional Engineer",
               "fileName": "Obligations of a Licensed Professional Engineer.mp4",
               "src": "Long%20Videos/3.%20Ethics%20and%20Professional%20Practice/3A.%20Codes%20of%20Ethics/Obligations%20of%20a%20Licensed%20Professional%20Engineer.mp4",
+              "hasKaraoke": true,
               "subjectName": "3. Ethics and Professional Practice",
               "chapterName": "3A. Codes of Ethics",
               "order": 1
@@ -4183,6 +4375,7 @@
               "title": "NCEES Model Rules of Professional Conduct",
               "fileName": "NCEES Model Rules of Professional Conduct.mp4",
               "src": "Long%20Videos/3.%20Ethics%20and%20Professional%20Practice/3B.%20Public%20Health%20Safety%20and%20Welfare/NCEES%20Model%20Rules%20of%20Professional%20Conduct.mp4",
+              "hasKaraoke": true,
               "subjectName": "3. Ethics and Professional Practice",
               "chapterName": "3B. Public Health Safety and Welfare",
               "order": 1
@@ -4199,6 +4392,7 @@
               "title": "Intellectual Property",
               "fileName": "Intellectual Property.mp4",
               "src": "Long%20Videos/3.%20Ethics%20and%20Professional%20Practice/3C.%20Intellectual%20Property/Intellectual%20Property.mp4",
+              "hasKaraoke": true,
               "subjectName": "3. Ethics and Professional Practice",
               "chapterName": "3C. Intellectual Property",
               "order": 1
@@ -4215,6 +4409,7 @@
               "title": "Societal Considerations",
               "fileName": "Societal Considerations.mp4",
               "src": "Long%20Videos/3.%20Ethics%20and%20Professional%20Practice/3D.%20Societal%20Considerations/Societal%20Considerations.mp4",
+              "hasKaraoke": true,
               "subjectName": "3. Ethics and Professional Practice",
               "chapterName": "3D. Societal Considerations",
               "order": 1
@@ -4242,6 +4437,7 @@
               "title": "Types of Cash Flows",
               "fileName": "Types of Cash Flows.mp4",
               "src": "Long%20Videos/4.%20Engineering%20Economics/4A.%20Time%20Value%20of%20Money/Types%20of%20Cash%20Flows.mp4",
+              "hasKaraoke": true,
               "subjectName": "4. Engineering Economics",
               "chapterName": "4A. Time Value of Money",
               "order": 1
@@ -4270,6 +4466,7 @@
               "title": "Types of Costs",
               "fileName": "Types of Costs.mp4",
               "src": "Long%20Videos/4.%20Engineering%20Economics/4B%20Cost%20Types%20and%20Breakdowns/Types%20of%20Costs.mp4",
+              "hasKaraoke": true,
               "subjectName": "4. Engineering Economics",
               "chapterName": "4B Cost Types and Breakdowns",
               "order": 1
@@ -4286,6 +4483,7 @@
               "title": "Depreciation",
               "fileName": "Depreciation.mp4",
               "src": "Long%20Videos/4.%20Engineering%20Economics/4C.%20Economic%20Analyses/Depreciation.mp4",
+              "hasKaraoke": true,
               "subjectName": "4. Engineering Economics",
               "chapterName": "4C. Economic Analyses",
               "order": 1
@@ -4313,6 +4511,7 @@
               "title": "Resolution and resultant of two non-collinear forces",
               "fileName": "Resolution and resultant of two non-collinear forces.mp4",
               "src": "Long%20Videos/6.%20Statics/6A.%20Resultant%20of%20Force%20Systems/Resolution%20and%20resultant%20of%20two%20non-collinear%20forces.mp4",
+              "hasKaraoke": true,
               "subjectName": "6. Statics",
               "chapterName": "6A. Resultant of Force Systems",
               "order": 1
@@ -4341,6 +4540,7 @@
               "title": "Concurrent Force Systems",
               "fileName": "Concurrent Force Systems.mp4",
               "src": "Long%20Videos/6.%20Statics/6B.%20Concurrent%20Force%20Systems/Concurrent%20Force%20Systems.mp4",
+              "hasKaraoke": true,
               "subjectName": "6. Statics",
               "chapterName": "6B. Concurrent Force Systems",
               "order": 1
@@ -4357,6 +4557,7 @@
               "title": "Equilibrium of Rigid Bodies",
               "fileName": "Equilibrium of Rigid Bodies.mp4",
               "src": "Long%20Videos/6.%20Statics/6C.%20equilibrium%20of%20Rigid%20Bodies/Equilibrium%20of%20Rigid%20Bodies.mp4",
+              "hasKaraoke": true,
               "subjectName": "6. Statics",
               "chapterName": "6C. equilibrium of Rigid Bodies",
               "order": 1
@@ -4373,6 +4574,7 @@
               "title": "Frames and Trusses",
               "fileName": "Frames and Trusses.mp4",
               "src": "Long%20Videos/6.%20Statics/6D.%20Frames%20and%20Trusses/Frames%20and%20Trusses.mp4",
+              "hasKaraoke": true,
               "subjectName": "6. Statics",
               "chapterName": "6D. Frames and Trusses",
               "order": 1
@@ -4389,6 +4591,7 @@
               "title": "Area Moment of Inertia",
               "fileName": "Area Moment of Inertia.mp4",
               "src": "Long%20Videos/6.%20Statics/6E.%20Centroids%20and%20Moment%20of%20Inertia/Area%20Moment%20of%20Inertia.mp4",
+              "hasKaraoke": true,
               "subjectName": "6. Statics",
               "chapterName": "6E. Centroids and Moment of Inertia",
               "order": 1
@@ -4398,6 +4601,7 @@
               "title": "Centroid",
               "fileName": "Centroid.mp4",
               "src": "Long%20Videos/6.%20Statics/6E.%20Centroids%20and%20Moment%20of%20Inertia/Centroid.mp4",
+              "hasKaraoke": true,
               "subjectName": "6. Statics",
               "chapterName": "6E. Centroids and Moment of Inertia",
               "order": 2
@@ -4426,6 +4630,7 @@
               "title": "Static Friction",
               "fileName": "Static Friction.mp4",
               "src": "Long%20Videos/6.%20Statics/6F.%20Static%20Friction/Static%20Friction.mp4",
+              "hasKaraoke": true,
               "subjectName": "6. Statics",
               "chapterName": "6F. Static Friction",
               "order": 1
@@ -4453,6 +4658,7 @@
               "title": "Instantaneous Velocity and Acceleration",
               "fileName": "Instantaneous Velocity and Acceleration.mp4",
               "src": "Long%20Videos/7.%20Dynamics%2C%20Kinematics%20and%20Vibrations/7A.%20Kinematics%20of%20Particles/Instantaneous%20Velocity%20and%20Acceleration.mp4",
+              "hasKaraoke": true,
               "subjectName": "7. Dynamics, Kinematics and Vibrations",
               "chapterName": "7A. Kinematics of Particles",
               "order": 1
@@ -4462,6 +4668,7 @@
               "title": "Projectile Motion",
               "fileName": "Projectile Motion.mp4",
               "src": "Long%20Videos/7.%20Dynamics%2C%20Kinematics%20and%20Vibrations/7A.%20Kinematics%20of%20Particles/Projectile%20Motion.mp4",
+              "hasKaraoke": true,
               "subjectName": "7. Dynamics, Kinematics and Vibrations",
               "chapterName": "7A. Kinematics of Particles",
               "order": 2
@@ -4471,6 +4678,7 @@
               "title": "Uniform Circular Motion",
               "fileName": "Uniform Circular Motion.mp4",
               "src": "Long%20Videos/7.%20Dynamics%2C%20Kinematics%20and%20Vibrations/7A.%20Kinematics%20of%20Particles/Uniform%20Circular%20Motion.mp4",
+              "hasKaraoke": true,
               "subjectName": "7. Dynamics, Kinematics and Vibrations",
               "chapterName": "7A. Kinematics of Particles",
               "order": 3
@@ -4536,6 +4744,7 @@
               "title": "Work Energy of Particles",
               "fileName": "Work Energy of Particles.mp4",
               "src": "Long%20Videos/7.%20Dynamics%2C%20Kinematics%20and%20Vibrations/7D.%20Work-Energy%20of%20Particles/Work%20Energy%20of%20Particles.mp4",
+              "hasKaraoke": true,
               "subjectName": "7. Dynamics, Kinematics and Vibrations",
               "chapterName": "7D. Work-Energy of Particles",
               "order": 1
@@ -4552,6 +4761,7 @@
               "title": "Impulse-Momentum of Particles",
               "fileName": "Impulse-Momentum of Particles.mp4",
               "src": "Long%20Videos/7.%20Dynamics%2C%20Kinematics%20and%20Vibrations/7E.%20Impulse-Momentum%20of%20Particles/Impulse-Momentum%20of%20Particles.mp4",
+              "hasKaraoke": true,
               "subjectName": "7. Dynamics, Kinematics and Vibrations",
               "chapterName": "7E. Impulse-Momentum of Particles",
               "order": 1
@@ -4574,6 +4784,7 @@
               "title": "Kinematics of Mechanisms",
               "fileName": "Kinematics of Mechanisms.mp4",
               "src": "Long%20Videos/7.%20Dynamics%2C%20Kinematics%20and%20Vibrations/7G.%20Kinematics%20of%20Mechanisms/Kinematics%20of%20Mechanisms.mp4",
+              "hasKaraoke": true,
               "subjectName": "7. Dynamics, Kinematics and Vibrations",
               "chapterName": "7G. Kinematics of Mechanisms",
               "order": 1
@@ -4590,6 +4801,7 @@
               "title": "Free Vibrations",
               "fileName": "Free Vibrations.mp4",
               "src": "Long%20Videos/7.%20Dynamics%2C%20Kinematics%20and%20Vibrations/7K.%20Free%20and%20Forced%20Vibrations/Free%20Vibrations.mp4",
+              "hasKaraoke": true,
               "subjectName": "7. Dynamics, Kinematics and Vibrations",
               "chapterName": "7K. Free and Forced Vibrations",
               "order": 1
@@ -4654,6 +4866,7 @@
               "title": "Stress and Strain by Axial Loads",
               "fileName": "Stress and Strain by Axial Loads.mp4",
               "src": "Long%20Videos/8.%20Mechanics%20of%20Materials/8C.%20Stress%20and%20Strain%20by%20Axial%20Loads/Stress%20and%20Strain%20by%20Axial%20Loads.mp4",
+              "hasKaraoke": true,
               "subjectName": "8. Mechanics of Materials",
               "chapterName": "8C. Stress and Strain by Axial Loads",
               "order": 1
@@ -4670,6 +4883,7 @@
               "title": "Bending of Beams",
               "fileName": "Bending of Beams.mp4",
               "src": "Long%20Videos/8.%20Mechanics%20of%20Materials/8D.%20Stress%20and%20Strain%20by%20Bending%20Loads/Bending%20of%20Beams.mp4",
+              "hasKaraoke": true,
               "subjectName": "8. Mechanics of Materials",
               "chapterName": "8D. Stress and Strain by Bending Loads",
               "order": 1
@@ -4686,6 +4900,7 @@
               "title": "Stress and Strain by Torsional Loads",
               "fileName": "Stress and Strain by Torsional Loads.mp4",
               "src": "Long%20Videos/8.%20Mechanics%20of%20Materials/8E.%20Stress%20and%20Strain%20by%20Torsional%20Loads/Stress%20and%20Strain%20by%20Torsional%20Loads.mp4",
+              "hasKaraoke": true,
               "subjectName": "8. Mechanics of Materials",
               "chapterName": "8E. Stress and Strain by Torsional Loads",
               "order": 1
@@ -4702,6 +4917,7 @@
               "title": "Stress and Strain by Shear Loads",
               "fileName": "Stress and Strain by Shear Loads.mp4",
               "src": "Long%20Videos/8.%20Mechanics%20of%20Materials/8F.%20Stress%20and%20Strain%20by%20Shear/Stress%20and%20Strain%20by%20Shear%20Loads.mp4",
+              "hasKaraoke": true,
               "subjectName": "8. Mechanics of Materials",
               "chapterName": "8F. Stress and Strain by Shear",
               "order": 1
@@ -4718,6 +4934,7 @@
               "title": "Stress and Strain by Temperature Changes",
               "fileName": "Stress and Strain by Temperature Changes.mp4",
               "src": "Long%20Videos/8.%20Mechanics%20of%20Materials/8G.%20Stress%20and%20Strain%20by%20Temperature%20Changes/Stress%20and%20Strain%20by%20Temperature%20Changes.mp4",
+              "hasKaraoke": true,
               "subjectName": "8. Mechanics of Materials",
               "chapterName": "8G. Stress and Strain by Temperature Changes",
               "order": 1
@@ -4746,6 +4963,7 @@
               "title": "Column Buckling",
               "fileName": "Column Buckling.mp4",
               "src": "Long%20Videos/8.%20Mechanics%20of%20Materials/8J.%20Column%20Buckling/Column%20Buckling.mp4",
+              "hasKaraoke": true,
               "subjectName": "8. Mechanics of Materials",
               "chapterName": "8J. Column Buckling",
               "order": 1
@@ -4779,6 +4997,7 @@
               "title": "Newtons law of Viscosity",
               "fileName": "Newtons law of Viscosity.mp4",
               "src": "Long%20Videos/10.%20Fluid%20Mechanics/10A.%20Fluid%20Properties/Newtons%20law%20of%20Viscosity.mp4",
+              "hasKaraoke": true,
               "subjectName": "10. Fluid Mechanics",
               "chapterName": "10A. Fluid Properties",
               "order": 1
@@ -4807,6 +5026,7 @@
               "title": "Archimedes Principle",
               "fileName": "Archimedes Principle.mp4",
               "src": "Long%20Videos/10.%20Fluid%20Mechanics/10B.%20Fluid%20Statics/Archimedes%20Principle.mp4",
+              "hasKaraoke": true,
               "subjectName": "10. Fluid Mechanics",
               "chapterName": "10B. Fluid Statics",
               "order": 1
@@ -4823,6 +5043,7 @@
               "title": "Energy, Impulse, and Momentum",
               "fileName": "Energy, Impulse, and Momentum.mp4",
               "src": "Long%20Videos/10.%20Fluid%20Mechanics/10C.%20Energy%2C%20impulse%2C%20and%20momentum/Energy%2C%20Impulse%2C%20and%20Momentum.mp4",
+              "hasKaraoke": true,
               "subjectName": "10. Fluid Mechanics",
               "chapterName": "10C. Energy, impulse, and momentum",
               "order": 1
@@ -4839,6 +5060,7 @@
               "title": "Reynolds Number",
               "fileName": "Reynolds Number.mp4",
               "src": "Long%20Videos/10.%20Fluid%20Mechanics/10D.%20Internal%20Flow/Reynolds%20Number.mp4",
+              "hasKaraoke": true,
               "subjectName": "10. Fluid Mechanics",
               "chapterName": "10D. Internal Flow",
               "order": 1
@@ -4855,6 +5077,7 @@
               "title": "External Flow",
               "fileName": "External Flow.mp4",
               "src": "Long%20Videos/10.%20Fluid%20Mechanics/10E.%20External%20Flow/External%20Flow.mp4",
+              "hasKaraoke": true,
               "subjectName": "10. Fluid Mechanics",
               "chapterName": "10E. External Flow",
               "order": 1
@@ -4871,6 +5094,7 @@
               "title": "Compressible Flow",
               "fileName": "Compressible Flow.mp4",
               "src": "Long%20Videos/10.%20Fluid%20Mechanics/10F.%20Compressible%20Flow/Compressible%20Flow.mp4",
+              "hasKaraoke": true,
               "subjectName": "10. Fluid Mechanics",
               "chapterName": "10F. Compressible Flow",
               "order": 1
@@ -4905,6 +5129,7 @@
               "title": "Pitot Tube",
               "fileName": "Pitot Tube.mp4",
               "src": "Long%20Videos/10.%20Fluid%20Mechanics/10J.%20Flow%20Measurement/Pitot%20Tube.mp4",
+              "hasKaraoke": true,
               "subjectName": "10. Fluid Mechanics",
               "chapterName": "10J. Flow Measurement",
               "order": 1
@@ -5029,6 +5254,7 @@
               "title": "Complex Numbers",
               "fileName": "Complex Numbers.mp4",
               "src": "Long%20Videos/1.%20Math/0.%20Math%20Basics/Complex%20Numbers.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "0. Math Basics",
               "order": 1
@@ -5038,6 +5264,7 @@
               "title": "Logarithms",
               "fileName": "Logarithms.mp4",
               "src": "Long%20Videos/1.%20Math/0.%20Math%20Basics/Logarithms.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "0. Math Basics",
               "order": 2
@@ -5047,6 +5274,7 @@
               "title": "Quadratic Equation",
               "fileName": "Quadratic Equation.mp4",
               "src": "Long%20Videos/1.%20Math/0.%20Math%20Basics/Quadratic%20Equation.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "0. Math Basics",
               "order": 3
@@ -5063,6 +5291,7 @@
               "title": "Distance Formula",
               "fileName": "Distance Formula.mp4",
               "src": "Long%20Videos/1.%20Math/A.%20Analytic%20Geometry/Distance%20Formula.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "A. Analytic Geometry",
               "order": 1
@@ -5072,6 +5301,7 @@
               "title": "Straight Line",
               "fileName": "Straight Line.mp4",
               "src": "Long%20Videos/1.%20Math/A.%20Analytic%20Geometry/Straight%20Line.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "A. Analytic Geometry",
               "order": 2
@@ -5100,6 +5330,7 @@
               "title": "Limits",
               "fileName": "Limits.mp4",
               "src": "Long%20Videos/1.%20Math/B.%20Calculus/Limits.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "B. Calculus",
               "order": 1
@@ -5140,6 +5371,7 @@
               "title": "Differential Equations",
               "fileName": "Differential Equations.mp4",
               "src": "Long%20Videos/1.%20Math/C.%20Differential%20Equations/Differential%20Equations.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "C. Differential Equations",
               "order": 1
@@ -5156,6 +5388,7 @@
               "title": "Dot Product",
               "fileName": "Dot Product.mp4",
               "src": "Long%20Videos/1.%20Math/D.%20Linear%20Algebra/Dot%20Product.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "D. Linear Algebra",
               "order": 1
@@ -5165,6 +5398,7 @@
               "title": "Gradient Divergence and Curl",
               "fileName": "Gradient Divergence and Curl.mp4",
               "src": "Long%20Videos/1.%20Math/D.%20Linear%20Algebra/Gradient%20Divergence%20and%20Curl.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "D. Linear Algebra",
               "order": 2
@@ -5174,6 +5408,7 @@
               "title": "Inverse of a Matrix",
               "fileName": "Inverse of a Matrix.mp4",
               "src": "Long%20Videos/1.%20Math/D.%20Linear%20Algebra/Inverse%20of%20a%20Matrix.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "D. Linear Algebra",
               "order": 3
@@ -5202,6 +5437,7 @@
               "title": "Forward Rectangular Method",
               "fileName": "Forward Rectangular Method.mp4",
               "src": "Long%20Videos/1.%20Math/E.%20Numerical%20Methods/Forward%20Rectangular%20Method.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "E. Numerical Methods",
               "order": 1
@@ -5211,6 +5447,7 @@
               "title": "Simpsons Rule",
               "fileName": "Simpsons Rule.mp4",
               "src": "Long%20Videos/1.%20Math/E.%20Numerical%20Methods/Simpsons%20Rule.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "E. Numerical Methods",
               "order": 2
@@ -5220,6 +5457,7 @@
               "title": "Trapezoidal Rule",
               "fileName": "Trapezoidal Rule.mp4",
               "src": "Long%20Videos/1.%20Math/E.%20Numerical%20Methods/Trapezoidal%20Rule.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "E. Numerical Methods",
               "order": 3
@@ -5248,6 +5486,7 @@
               "title": "Algorithm and Logic Development",
               "fileName": "Algorithm and Logic Development.mp4",
               "src": "Long%20Videos/1.%20Math/F.%20Algorithm%20and%20Logic%20Development/Algorithm%20and%20Logic%20Development.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "F. Algorithm and Logic Development",
               "order": 1
@@ -5275,6 +5514,7 @@
               "title": "Normal Distribution",
               "fileName": "Normal Distribution.mp4",
               "src": "Long%20Videos/2.%20Probability%20and%20Statistics/2A.%20Probability%20Distributions/Normal%20Distribution.mp4",
+              "hasKaraoke": true,
               "subjectName": "2. Probability and Statistics",
               "chapterName": "2A. Probability Distributions",
               "order": 1
@@ -5284,6 +5524,7 @@
               "title": "Probability",
               "fileName": "Probability.mp4",
               "src": "Long%20Videos/2.%20Probability%20and%20Statistics/2A.%20Probability%20Distributions/Probability.mp4",
+              "hasKaraoke": true,
               "subjectName": "2. Probability and Statistics",
               "chapterName": "2A. Probability Distributions",
               "order": 2
@@ -5324,6 +5565,7 @@
               "title": "Mean Median Mode",
               "fileName": "Mean Median Mode.mp4",
               "src": "Long%20Videos/2.%20Probability%20and%20Statistics/2B.%20Method%20of%20Central%20Tendancies%20and%20Dispersion/Mean%20Median%20Mode.mp4",
+              "hasKaraoke": true,
               "subjectName": "2. Probability and Statistics",
               "chapterName": "2B. Method of Central Tendancies and Dispersion",
               "order": 1
@@ -5352,6 +5594,7 @@
               "title": "Expected Value",
               "fileName": "Expected Value.mp4",
               "src": "Long%20Videos/2.%20Probability%20and%20Statistics/2C.%20Expected%20Value/Expected%20Value.mp4",
+              "hasKaraoke": true,
               "subjectName": "2. Probability and Statistics",
               "chapterName": "2C. Expected Value",
               "order": 1
@@ -5368,6 +5611,7 @@
               "title": "Linear Regression",
               "fileName": "Linear Regression.mp4",
               "src": "Long%20Videos/2.%20Probability%20and%20Statistics/2D.%20Regression%2C%20Curve%20Fitting%20and%20Goodness%20of%20Fit/Linear%20Regression.mp4",
+              "hasKaraoke": true,
               "subjectName": "2. Probability and Statistics",
               "chapterName": "2D. Regression, Curve Fitting and Goodness of Fit",
               "order": 1
@@ -5407,6 +5651,7 @@
               "title": "Obligations of a Licensed Professional Engineer",
               "fileName": "Obligations of a Licensed Professional Engineer.mp4",
               "src": "Long%20Videos/3.%20Ethics%20and%20Professional%20Practice/3A.%20Codes%20of%20Ethics/Obligations%20of%20a%20Licensed%20Professional%20Engineer.mp4",
+              "hasKaraoke": true,
               "subjectName": "3. Ethics and Professional Practice",
               "chapterName": "3A. Codes of Ethics",
               "order": 1
@@ -5423,6 +5668,7 @@
               "title": "NCEES Model Rules of Professional Conduct",
               "fileName": "NCEES Model Rules of Professional Conduct.mp4",
               "src": "Long%20Videos/3.%20Ethics%20and%20Professional%20Practice/3B.%20Public%20Health%20Safety%20and%20Welfare/NCEES%20Model%20Rules%20of%20Professional%20Conduct.mp4",
+              "hasKaraoke": true,
               "subjectName": "3. Ethics and Professional Practice",
               "chapterName": "3B. Public Health Safety and Welfare",
               "order": 1
@@ -5439,6 +5685,7 @@
               "title": "Intellectual Property",
               "fileName": "Intellectual Property.mp4",
               "src": "Long%20Videos/3.%20Ethics%20and%20Professional%20Practice/3C.%20Intellectual%20Property/Intellectual%20Property.mp4",
+              "hasKaraoke": true,
               "subjectName": "3. Ethics and Professional Practice",
               "chapterName": "3C. Intellectual Property",
               "order": 1
@@ -5455,6 +5702,7 @@
               "title": "Societal Considerations",
               "fileName": "Societal Considerations.mp4",
               "src": "Long%20Videos/3.%20Ethics%20and%20Professional%20Practice/3D.%20Societal%20Considerations/Societal%20Considerations.mp4",
+              "hasKaraoke": true,
               "subjectName": "3. Ethics and Professional Practice",
               "chapterName": "3D. Societal Considerations",
               "order": 1
@@ -5482,6 +5730,7 @@
               "title": "Types of Cash Flows",
               "fileName": "Types of Cash Flows.mp4",
               "src": "Long%20Videos/4.%20Engineering%20Economics/4A.%20Time%20Value%20of%20Money/Types%20of%20Cash%20Flows.mp4",
+              "hasKaraoke": true,
               "subjectName": "4. Engineering Economics",
               "chapterName": "4A. Time Value of Money",
               "order": 1
@@ -5510,6 +5759,7 @@
               "title": "Types of Costs",
               "fileName": "Types of Costs.mp4",
               "src": "Long%20Videos/4.%20Engineering%20Economics/4B%20Cost%20Types%20and%20Breakdowns/Types%20of%20Costs.mp4",
+              "hasKaraoke": true,
               "subjectName": "4. Engineering Economics",
               "chapterName": "4B Cost Types and Breakdowns",
               "order": 1
@@ -5526,6 +5776,7 @@
               "title": "Depreciation",
               "fileName": "Depreciation.mp4",
               "src": "Long%20Videos/4.%20Engineering%20Economics/4C.%20Economic%20Analyses/Depreciation.mp4",
+              "hasKaraoke": true,
               "subjectName": "4. Engineering Economics",
               "chapterName": "4C. Economic Analyses",
               "order": 1
@@ -5553,6 +5804,7 @@
               "title": "Properties of Ideal Gases and Pure Substances",
               "fileName": "Properties of Ideal Gases and Pure Substances.mp4",
               "src": "Long%20Videos/11.%20Thermodynamics/11A.%20Properties%20of%20Ideal%20Gases%20and%20Pure%20Substances/Properties%20of%20Ideal%20Gases%20and%20Pure%20Substances.mp4",
+              "hasKaraoke": true,
               "subjectName": "11. Thermodynamics",
               "chapterName": "11A. Properties of Ideal Gases and Pure Substances",
               "order": 1
@@ -5575,6 +5827,7 @@
               "title": "Laws of Thermodynamics",
               "fileName": "Laws of Thermodynamics.mp4",
               "src": "Long%20Videos/11.%20Thermodynamics/11C.%20Laws%20of%20Thermodynanics/Laws%20of%20Thermodynamics.mp4",
+              "hasKaraoke": true,
               "subjectName": "11. Thermodynamics",
               "chapterName": "11C. Laws of Thermodynanics",
               "order": 1
@@ -5591,6 +5844,7 @@
               "title": "Thermodynamic Processes",
               "fileName": "Thermodynamic Processes.mp4",
               "src": "Long%20Videos/11.%20Thermodynamics/11D.%20Thermodynanic%20Processes/Thermodynamic%20Processes.mp4",
+              "hasKaraoke": true,
               "subjectName": "11. Thermodynamics",
               "chapterName": "11D. Thermodynanic Processes",
               "order": 1
@@ -5625,6 +5879,7 @@
               "title": "Carnot Cycle",
               "fileName": "Carnot Cycle.mp4",
               "src": "Long%20Videos/11.%20Thermodynamics/11F.%20Power%20Cycles/Carnot%20Cycle.mp4",
+              "hasKaraoke": true,
               "subjectName": "11. Thermodynamics",
               "chapterName": "11F. Power Cycles",
               "order": 1
@@ -5634,6 +5889,7 @@
               "title": "Rankine Cycle",
               "fileName": "Rankine Cycle.mp4",
               "src": "Long%20Videos/11.%20Thermodynamics/11F.%20Power%20Cycles/Rankine%20Cycle.mp4",
+              "hasKaraoke": true,
               "subjectName": "11. Thermodynamics",
               "chapterName": "11F. Power Cycles",
               "order": 2
@@ -5650,6 +5906,7 @@
               "title": "Refrigeration Cycle",
               "fileName": "Refrigeration Cycle.mp4",
               "src": "Long%20Videos/11.%20Thermodynamics/11G.%20Refrigeration%20and%20Heat%20Pump%20Cycles/Refrigeration%20Cycle.mp4",
+              "hasKaraoke": true,
               "subjectName": "11. Thermodynamics",
               "chapterName": "11G. Refrigeration and Heat Pump Cycles",
               "order": 1
@@ -5666,6 +5923,7 @@
               "title": "Mole Fraction and Mass Fraction",
               "fileName": "Mole Fraction and Mass Fraction.mp4",
               "src": "Long%20Videos/11.%20Thermodynamics/11H.%20Non-Reacting%20Mixture%20of%20Gases/Mole%20Fraction%20and%20Mass%20Fraction.mp4",
+              "hasKaraoke": true,
               "subjectName": "11. Thermodynamics",
               "chapterName": "11H. Non-Reacting Mixture of Gases",
               "order": 1
@@ -5701,6 +5959,7 @@
               "title": "HVAC Processes",
               "fileName": "HVAC Processes.mp4",
               "src": "Long%20Videos/11.%20Thermodynamics/11J.%20HVAC%20Processes/HVAC%20Processes.mp4",
+              "hasKaraoke": true,
               "subjectName": "11. Thermodynamics",
               "chapterName": "11J. HVAC Processes",
               "order": 1
@@ -5717,6 +5976,7 @@
               "title": "Combustion and Combustion Products",
               "fileName": "Combustion and Combustion Products.mp4",
               "src": "Long%20Videos/11.%20Thermodynamics/11K.%20Combustion%20and%20Combustion%20Products/Combustion%20and%20Combustion%20Products.mp4",
+              "hasKaraoke": true,
               "subjectName": "11. Thermodynamics",
               "chapterName": "11K. Combustion and Combustion Products",
               "order": 1
@@ -5744,6 +6004,7 @@
               "title": "Conduction",
               "fileName": "Conduction.mp4",
               "src": "Long%20Videos/12.%20Heat%20Transfer/12A.%20Conduction/Conduction.mp4",
+              "hasKaraoke": true,
               "subjectName": "12. Heat Transfer",
               "chapterName": "12A. Conduction",
               "order": 1
@@ -5760,6 +6021,7 @@
               "title": "Convection",
               "fileName": "Convection.mp4",
               "src": "Long%20Videos/12.%20Heat%20Transfer/12B.%20Convection/Convection.mp4",
+              "hasKaraoke": true,
               "subjectName": "12. Heat Transfer",
               "chapterName": "12B. Convection",
               "order": 1
@@ -5776,6 +6038,7 @@
               "title": "Radiation",
               "fileName": "Radiation.mp4",
               "src": "Long%20Videos/12.%20Heat%20Transfer/12C.%20Radiation/Radiation.mp4",
+              "hasKaraoke": true,
               "subjectName": "12. Heat Transfer",
               "chapterName": "12C. Radiation",
               "order": 1
@@ -5792,6 +6055,7 @@
               "title": "Transient Processes",
               "fileName": "Transient Processes.mp4",
               "src": "Long%20Videos/12.%20Heat%20Transfer/12D.%20Transient%20Processes/Transient%20Processes.mp4",
+              "hasKaraoke": true,
               "subjectName": "12. Heat Transfer",
               "chapterName": "12D. Transient Processes",
               "order": 1
@@ -5808,6 +6072,7 @@
               "title": "Heat Exchangers",
               "fileName": "Heat Exchangers.mp4",
               "src": "Long%20Videos/12.%20Heat%20Transfer/12E.%20Heat%20Exchangers/Heat%20Exchangers.mp4",
+              "hasKaraoke": true,
               "subjectName": "12. Heat Transfer",
               "chapterName": "12E. Heat Exchangers",
               "order": 1
@@ -5835,6 +6100,7 @@
               "title": "Newtons law of Viscosity",
               "fileName": "Newtons law of Viscosity.mp4",
               "src": "Long%20Videos/10.%20Fluid%20Mechanics/10A.%20Fluid%20Properties/Newtons%20law%20of%20Viscosity.mp4",
+              "hasKaraoke": true,
               "subjectName": "10. Fluid Mechanics",
               "chapterName": "10A. Fluid Properties",
               "order": 1
@@ -5863,6 +6129,7 @@
               "title": "Archimedes Principle",
               "fileName": "Archimedes Principle.mp4",
               "src": "Long%20Videos/10.%20Fluid%20Mechanics/10B.%20Fluid%20Statics/Archimedes%20Principle.mp4",
+              "hasKaraoke": true,
               "subjectName": "10. Fluid Mechanics",
               "chapterName": "10B. Fluid Statics",
               "order": 1
@@ -5879,6 +6146,7 @@
               "title": "Energy, Impulse, and Momentum",
               "fileName": "Energy, Impulse, and Momentum.mp4",
               "src": "Long%20Videos/10.%20Fluid%20Mechanics/10C.%20Energy%2C%20impulse%2C%20and%20momentum/Energy%2C%20Impulse%2C%20and%20Momentum.mp4",
+              "hasKaraoke": true,
               "subjectName": "10. Fluid Mechanics",
               "chapterName": "10C. Energy, impulse, and momentum",
               "order": 1
@@ -5895,6 +6163,7 @@
               "title": "Reynolds Number",
               "fileName": "Reynolds Number.mp4",
               "src": "Long%20Videos/10.%20Fluid%20Mechanics/10D.%20Internal%20Flow/Reynolds%20Number.mp4",
+              "hasKaraoke": true,
               "subjectName": "10. Fluid Mechanics",
               "chapterName": "10D. Internal Flow",
               "order": 1
@@ -5911,6 +6180,7 @@
               "title": "External Flow",
               "fileName": "External Flow.mp4",
               "src": "Long%20Videos/10.%20Fluid%20Mechanics/10E.%20External%20Flow/External%20Flow.mp4",
+              "hasKaraoke": true,
               "subjectName": "10. Fluid Mechanics",
               "chapterName": "10E. External Flow",
               "order": 1
@@ -5927,6 +6197,7 @@
               "title": "Compressible Flow",
               "fileName": "Compressible Flow.mp4",
               "src": "Long%20Videos/10.%20Fluid%20Mechanics/10F.%20Compressible%20Flow/Compressible%20Flow.mp4",
+              "hasKaraoke": true,
               "subjectName": "10. Fluid Mechanics",
               "chapterName": "10F. Compressible Flow",
               "order": 1
@@ -5961,6 +6232,7 @@
               "title": "Pitot Tube",
               "fileName": "Pitot Tube.mp4",
               "src": "Long%20Videos/10.%20Fluid%20Mechanics/10J.%20Flow%20Measurement/Pitot%20Tube.mp4",
+              "hasKaraoke": true,
               "subjectName": "10. Fluid Mechanics",
               "chapterName": "10J. Flow Measurement",
               "order": 1
@@ -5990,6 +6262,7 @@
               "title": "Complex Numbers",
               "fileName": "Complex Numbers.mp4",
               "src": "Long%20Videos/1.%20Math/0.%20Math%20Basics/Complex%20Numbers.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "0. Math Basics",
               "order": 1
@@ -5999,6 +6272,7 @@
               "title": "Logarithms",
               "fileName": "Logarithms.mp4",
               "src": "Long%20Videos/1.%20Math/0.%20Math%20Basics/Logarithms.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "0. Math Basics",
               "order": 2
@@ -6008,6 +6282,7 @@
               "title": "Quadratic Equation",
               "fileName": "Quadratic Equation.mp4",
               "src": "Long%20Videos/1.%20Math/0.%20Math%20Basics/Quadratic%20Equation.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "0. Math Basics",
               "order": 3
@@ -6024,6 +6299,7 @@
               "title": "Distance Formula",
               "fileName": "Distance Formula.mp4",
               "src": "Long%20Videos/1.%20Math/A.%20Analytic%20Geometry/Distance%20Formula.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "A. Analytic Geometry",
               "order": 1
@@ -6033,6 +6309,7 @@
               "title": "Straight Line",
               "fileName": "Straight Line.mp4",
               "src": "Long%20Videos/1.%20Math/A.%20Analytic%20Geometry/Straight%20Line.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "A. Analytic Geometry",
               "order": 2
@@ -6061,6 +6338,7 @@
               "title": "Limits",
               "fileName": "Limits.mp4",
               "src": "Long%20Videos/1.%20Math/B.%20Calculus/Limits.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "B. Calculus",
               "order": 1
@@ -6101,6 +6379,7 @@
               "title": "Differential Equations",
               "fileName": "Differential Equations.mp4",
               "src": "Long%20Videos/1.%20Math/C.%20Differential%20Equations/Differential%20Equations.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "C. Differential Equations",
               "order": 1
@@ -6117,6 +6396,7 @@
               "title": "Dot Product",
               "fileName": "Dot Product.mp4",
               "src": "Long%20Videos/1.%20Math/D.%20Linear%20Algebra/Dot%20Product.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "D. Linear Algebra",
               "order": 1
@@ -6126,6 +6406,7 @@
               "title": "Gradient Divergence and Curl",
               "fileName": "Gradient Divergence and Curl.mp4",
               "src": "Long%20Videos/1.%20Math/D.%20Linear%20Algebra/Gradient%20Divergence%20and%20Curl.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "D. Linear Algebra",
               "order": 2
@@ -6135,6 +6416,7 @@
               "title": "Inverse of a Matrix",
               "fileName": "Inverse of a Matrix.mp4",
               "src": "Long%20Videos/1.%20Math/D.%20Linear%20Algebra/Inverse%20of%20a%20Matrix.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "D. Linear Algebra",
               "order": 3
@@ -6163,6 +6445,7 @@
               "title": "Forward Rectangular Method",
               "fileName": "Forward Rectangular Method.mp4",
               "src": "Long%20Videos/1.%20Math/E.%20Numerical%20Methods/Forward%20Rectangular%20Method.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "E. Numerical Methods",
               "order": 1
@@ -6172,6 +6455,7 @@
               "title": "Simpsons Rule",
               "fileName": "Simpsons Rule.mp4",
               "src": "Long%20Videos/1.%20Math/E.%20Numerical%20Methods/Simpsons%20Rule.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "E. Numerical Methods",
               "order": 2
@@ -6181,6 +6465,7 @@
               "title": "Trapezoidal Rule",
               "fileName": "Trapezoidal Rule.mp4",
               "src": "Long%20Videos/1.%20Math/E.%20Numerical%20Methods/Trapezoidal%20Rule.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "E. Numerical Methods",
               "order": 3
@@ -6209,6 +6494,7 @@
               "title": "Algorithm and Logic Development",
               "fileName": "Algorithm and Logic Development.mp4",
               "src": "Long%20Videos/1.%20Math/F.%20Algorithm%20and%20Logic%20Development/Algorithm%20and%20Logic%20Development.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "F. Algorithm and Logic Development",
               "order": 1
@@ -6236,6 +6522,7 @@
               "title": "Normal Distribution",
               "fileName": "Normal Distribution.mp4",
               "src": "Long%20Videos/2.%20Probability%20and%20Statistics/2A.%20Probability%20Distributions/Normal%20Distribution.mp4",
+              "hasKaraoke": true,
               "subjectName": "2. Probability and Statistics",
               "chapterName": "2A. Probability Distributions",
               "order": 1
@@ -6245,6 +6532,7 @@
               "title": "Probability",
               "fileName": "Probability.mp4",
               "src": "Long%20Videos/2.%20Probability%20and%20Statistics/2A.%20Probability%20Distributions/Probability.mp4",
+              "hasKaraoke": true,
               "subjectName": "2. Probability and Statistics",
               "chapterName": "2A. Probability Distributions",
               "order": 2
@@ -6285,6 +6573,7 @@
               "title": "Mean Median Mode",
               "fileName": "Mean Median Mode.mp4",
               "src": "Long%20Videos/2.%20Probability%20and%20Statistics/2B.%20Method%20of%20Central%20Tendancies%20and%20Dispersion/Mean%20Median%20Mode.mp4",
+              "hasKaraoke": true,
               "subjectName": "2. Probability and Statistics",
               "chapterName": "2B. Method of Central Tendancies and Dispersion",
               "order": 1
@@ -6313,6 +6602,7 @@
               "title": "Expected Value",
               "fileName": "Expected Value.mp4",
               "src": "Long%20Videos/2.%20Probability%20and%20Statistics/2C.%20Expected%20Value/Expected%20Value.mp4",
+              "hasKaraoke": true,
               "subjectName": "2. Probability and Statistics",
               "chapterName": "2C. Expected Value",
               "order": 1
@@ -6329,6 +6619,7 @@
               "title": "Linear Regression",
               "fileName": "Linear Regression.mp4",
               "src": "Long%20Videos/2.%20Probability%20and%20Statistics/2D.%20Regression%2C%20Curve%20Fitting%20and%20Goodness%20of%20Fit/Linear%20Regression.mp4",
+              "hasKaraoke": true,
               "subjectName": "2. Probability and Statistics",
               "chapterName": "2D. Regression, Curve Fitting and Goodness of Fit",
               "order": 1
@@ -6368,6 +6659,7 @@
               "title": "Obligations of a Licensed Professional Engineer",
               "fileName": "Obligations of a Licensed Professional Engineer.mp4",
               "src": "Long%20Videos/3.%20Ethics%20and%20Professional%20Practice/3A.%20Codes%20of%20Ethics/Obligations%20of%20a%20Licensed%20Professional%20Engineer.mp4",
+              "hasKaraoke": true,
               "subjectName": "3. Ethics and Professional Practice",
               "chapterName": "3A. Codes of Ethics",
               "order": 1
@@ -6384,6 +6676,7 @@
               "title": "NCEES Model Rules of Professional Conduct",
               "fileName": "NCEES Model Rules of Professional Conduct.mp4",
               "src": "Long%20Videos/3.%20Ethics%20and%20Professional%20Practice/3B.%20Public%20Health%20Safety%20and%20Welfare/NCEES%20Model%20Rules%20of%20Professional%20Conduct.mp4",
+              "hasKaraoke": true,
               "subjectName": "3. Ethics and Professional Practice",
               "chapterName": "3B. Public Health Safety and Welfare",
               "order": 1
@@ -6400,6 +6693,7 @@
               "title": "Intellectual Property",
               "fileName": "Intellectual Property.mp4",
               "src": "Long%20Videos/3.%20Ethics%20and%20Professional%20Practice/3C.%20Intellectual%20Property/Intellectual%20Property.mp4",
+              "hasKaraoke": true,
               "subjectName": "3. Ethics and Professional Practice",
               "chapterName": "3C. Intellectual Property",
               "order": 1
@@ -6416,6 +6710,7 @@
               "title": "Societal Considerations",
               "fileName": "Societal Considerations.mp4",
               "src": "Long%20Videos/3.%20Ethics%20and%20Professional%20Practice/3D.%20Societal%20Considerations/Societal%20Considerations.mp4",
+              "hasKaraoke": true,
               "subjectName": "3. Ethics and Professional Practice",
               "chapterName": "3D. Societal Considerations",
               "order": 1
@@ -6443,6 +6738,7 @@
               "title": "Types of Cash Flows",
               "fileName": "Types of Cash Flows.mp4",
               "src": "Long%20Videos/4.%20Engineering%20Economics/4A.%20Time%20Value%20of%20Money/Types%20of%20Cash%20Flows.mp4",
+              "hasKaraoke": true,
               "subjectName": "4. Engineering Economics",
               "chapterName": "4A. Time Value of Money",
               "order": 1
@@ -6471,6 +6767,7 @@
               "title": "Types of Costs",
               "fileName": "Types of Costs.mp4",
               "src": "Long%20Videos/4.%20Engineering%20Economics/4B%20Cost%20Types%20and%20Breakdowns/Types%20of%20Costs.mp4",
+              "hasKaraoke": true,
               "subjectName": "4. Engineering Economics",
               "chapterName": "4B Cost Types and Breakdowns",
               "order": 1
@@ -6487,6 +6784,7 @@
               "title": "Depreciation",
               "fileName": "Depreciation.mp4",
               "src": "Long%20Videos/4.%20Engineering%20Economics/4C.%20Economic%20Analyses/Depreciation.mp4",
+              "hasKaraoke": true,
               "subjectName": "4. Engineering Economics",
               "chapterName": "4C. Economic Analyses",
               "order": 1
@@ -6514,6 +6812,7 @@
               "title": "Coulombs Law",
               "fileName": "Coulombs Law.mp4",
               "src": "Long%20Videos/5.%20Electricity%20and%20Magnetism/5A.%20Electrical%20Fundamentals/Coulombs%20Law.mp4",
+              "hasKaraoke": true,
               "subjectName": "5. Electricity and Magnetism",
               "chapterName": "5A. Electrical Fundamentals",
               "order": 1
@@ -6530,6 +6829,7 @@
               "title": "Kirchhoffs Current and Voltage Laws",
               "fileName": "Kirchhoffs Current and Voltage Laws.mp4",
               "src": "Long%20Videos/5.%20Electricity%20and%20Magnetism/5B.%20DC%20Circuit%20Analysis/Kirchhoffs%20Current%20and%20Voltage%20Laws.mp4",
+              "hasKaraoke": true,
               "subjectName": "5. Electricity and Magnetism",
               "chapterName": "5B. DC Circuit Analysis",
               "order": 1
@@ -6558,6 +6858,7 @@
               "title": "Impedance in AC Circuits",
               "fileName": "Impedance in AC Circuits.mp4",
               "src": "Long%20Videos/5.%20Electricity%20and%20Magnetism/5C.%20AC%20Circuit%20Analysis/Impedance%20in%20AC%20Circuits.mp4",
+              "hasKaraoke": true,
               "subjectName": "5. Electricity and Magnetism",
               "chapterName": "5C. AC Circuit Analysis",
               "order": 1
@@ -6567,6 +6868,7 @@
               "title": "Transformer",
               "fileName": "Transformer.mp4",
               "src": "Long%20Videos/5.%20Electricity%20and%20Magnetism/5C.%20AC%20Circuit%20Analysis/Transformer.mp4",
+              "hasKaraoke": true,
               "subjectName": "5. Electricity and Magnetism",
               "chapterName": "5C. AC Circuit Analysis",
               "order": 2
@@ -6595,6 +6897,7 @@
               "title": "Motors and Generators",
               "fileName": "Motors and Generators.mp4",
               "src": "Long%20Videos/5.%20Electricity%20and%20Magnetism/5D.%20Motors%20and%20Generators/Motors%20and%20Generators.mp4",
+              "hasKaraoke": true,
               "subjectName": "5. Electricity and Magnetism",
               "chapterName": "5D. Motors and Generators",
               "order": 1
@@ -6672,6 +6975,7 @@
               "title": "Complex Numbers",
               "fileName": "Complex Numbers.mp4",
               "src": "Long%20Videos/1.%20Math/0.%20Math%20Basics/Complex%20Numbers.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "0. Math Basics",
               "order": 1
@@ -6681,6 +6985,7 @@
               "title": "Logarithms",
               "fileName": "Logarithms.mp4",
               "src": "Long%20Videos/1.%20Math/0.%20Math%20Basics/Logarithms.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "0. Math Basics",
               "order": 2
@@ -6690,6 +6995,7 @@
               "title": "Quadratic Equation",
               "fileName": "Quadratic Equation.mp4",
               "src": "Long%20Videos/1.%20Math/0.%20Math%20Basics/Quadratic%20Equation.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "0. Math Basics",
               "order": 3
@@ -6706,6 +7012,7 @@
               "title": "Distance Formula",
               "fileName": "Distance Formula.mp4",
               "src": "Long%20Videos/1.%20Math/A.%20Analytic%20Geometry/Distance%20Formula.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "A. Analytic Geometry",
               "order": 1
@@ -6715,6 +7022,7 @@
               "title": "Straight Line",
               "fileName": "Straight Line.mp4",
               "src": "Long%20Videos/1.%20Math/A.%20Analytic%20Geometry/Straight%20Line.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "A. Analytic Geometry",
               "order": 2
@@ -6743,6 +7051,7 @@
               "title": "Limits",
               "fileName": "Limits.mp4",
               "src": "Long%20Videos/1.%20Math/B.%20Calculus/Limits.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "B. Calculus",
               "order": 1
@@ -6783,6 +7092,7 @@
               "title": "Differential Equations",
               "fileName": "Differential Equations.mp4",
               "src": "Long%20Videos/1.%20Math/C.%20Differential%20Equations/Differential%20Equations.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "C. Differential Equations",
               "order": 1
@@ -6799,6 +7109,7 @@
               "title": "Dot Product",
               "fileName": "Dot Product.mp4",
               "src": "Long%20Videos/1.%20Math/D.%20Linear%20Algebra/Dot%20Product.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "D. Linear Algebra",
               "order": 1
@@ -6808,6 +7119,7 @@
               "title": "Gradient Divergence and Curl",
               "fileName": "Gradient Divergence and Curl.mp4",
               "src": "Long%20Videos/1.%20Math/D.%20Linear%20Algebra/Gradient%20Divergence%20and%20Curl.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "D. Linear Algebra",
               "order": 2
@@ -6817,6 +7129,7 @@
               "title": "Inverse of a Matrix",
               "fileName": "Inverse of a Matrix.mp4",
               "src": "Long%20Videos/1.%20Math/D.%20Linear%20Algebra/Inverse%20of%20a%20Matrix.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "D. Linear Algebra",
               "order": 3
@@ -6845,6 +7158,7 @@
               "title": "Forward Rectangular Method",
               "fileName": "Forward Rectangular Method.mp4",
               "src": "Long%20Videos/1.%20Math/E.%20Numerical%20Methods/Forward%20Rectangular%20Method.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "E. Numerical Methods",
               "order": 1
@@ -6854,6 +7168,7 @@
               "title": "Simpsons Rule",
               "fileName": "Simpsons Rule.mp4",
               "src": "Long%20Videos/1.%20Math/E.%20Numerical%20Methods/Simpsons%20Rule.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "E. Numerical Methods",
               "order": 2
@@ -6863,6 +7178,7 @@
               "title": "Trapezoidal Rule",
               "fileName": "Trapezoidal Rule.mp4",
               "src": "Long%20Videos/1.%20Math/E.%20Numerical%20Methods/Trapezoidal%20Rule.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "E. Numerical Methods",
               "order": 3
@@ -6891,6 +7207,7 @@
               "title": "Algorithm and Logic Development",
               "fileName": "Algorithm and Logic Development.mp4",
               "src": "Long%20Videos/1.%20Math/F.%20Algorithm%20and%20Logic%20Development/Algorithm%20and%20Logic%20Development.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "F. Algorithm and Logic Development",
               "order": 1
@@ -6918,6 +7235,7 @@
               "title": "Normal Distribution",
               "fileName": "Normal Distribution.mp4",
               "src": "Long%20Videos/2.%20Probability%20and%20Statistics/2A.%20Probability%20Distributions/Normal%20Distribution.mp4",
+              "hasKaraoke": true,
               "subjectName": "2. Probability and Statistics",
               "chapterName": "2A. Probability Distributions",
               "order": 1
@@ -6927,6 +7245,7 @@
               "title": "Probability",
               "fileName": "Probability.mp4",
               "src": "Long%20Videos/2.%20Probability%20and%20Statistics/2A.%20Probability%20Distributions/Probability.mp4",
+              "hasKaraoke": true,
               "subjectName": "2. Probability and Statistics",
               "chapterName": "2A. Probability Distributions",
               "order": 2
@@ -6967,6 +7286,7 @@
               "title": "Mean Median Mode",
               "fileName": "Mean Median Mode.mp4",
               "src": "Long%20Videos/2.%20Probability%20and%20Statistics/2B.%20Method%20of%20Central%20Tendancies%20and%20Dispersion/Mean%20Median%20Mode.mp4",
+              "hasKaraoke": true,
               "subjectName": "2. Probability and Statistics",
               "chapterName": "2B. Method of Central Tendancies and Dispersion",
               "order": 1
@@ -6995,6 +7315,7 @@
               "title": "Expected Value",
               "fileName": "Expected Value.mp4",
               "src": "Long%20Videos/2.%20Probability%20and%20Statistics/2C.%20Expected%20Value/Expected%20Value.mp4",
+              "hasKaraoke": true,
               "subjectName": "2. Probability and Statistics",
               "chapterName": "2C. Expected Value",
               "order": 1
@@ -7011,6 +7332,7 @@
               "title": "Linear Regression",
               "fileName": "Linear Regression.mp4",
               "src": "Long%20Videos/2.%20Probability%20and%20Statistics/2D.%20Regression%2C%20Curve%20Fitting%20and%20Goodness%20of%20Fit/Linear%20Regression.mp4",
+              "hasKaraoke": true,
               "subjectName": "2. Probability and Statistics",
               "chapterName": "2D. Regression, Curve Fitting and Goodness of Fit",
               "order": 1
@@ -7050,6 +7372,7 @@
               "title": "Obligations of a Licensed Professional Engineer",
               "fileName": "Obligations of a Licensed Professional Engineer.mp4",
               "src": "Long%20Videos/3.%20Ethics%20and%20Professional%20Practice/3A.%20Codes%20of%20Ethics/Obligations%20of%20a%20Licensed%20Professional%20Engineer.mp4",
+              "hasKaraoke": true,
               "subjectName": "3. Ethics and Professional Practice",
               "chapterName": "3A. Codes of Ethics",
               "order": 1
@@ -7066,6 +7389,7 @@
               "title": "NCEES Model Rules of Professional Conduct",
               "fileName": "NCEES Model Rules of Professional Conduct.mp4",
               "src": "Long%20Videos/3.%20Ethics%20and%20Professional%20Practice/3B.%20Public%20Health%20Safety%20and%20Welfare/NCEES%20Model%20Rules%20of%20Professional%20Conduct.mp4",
+              "hasKaraoke": true,
               "subjectName": "3. Ethics and Professional Practice",
               "chapterName": "3B. Public Health Safety and Welfare",
               "order": 1
@@ -7082,6 +7406,7 @@
               "title": "Intellectual Property",
               "fileName": "Intellectual Property.mp4",
               "src": "Long%20Videos/3.%20Ethics%20and%20Professional%20Practice/3C.%20Intellectual%20Property/Intellectual%20Property.mp4",
+              "hasKaraoke": true,
               "subjectName": "3. Ethics and Professional Practice",
               "chapterName": "3C. Intellectual Property",
               "order": 1
@@ -7098,6 +7423,7 @@
               "title": "Societal Considerations",
               "fileName": "Societal Considerations.mp4",
               "src": "Long%20Videos/3.%20Ethics%20and%20Professional%20Practice/3D.%20Societal%20Considerations/Societal%20Considerations.mp4",
+              "hasKaraoke": true,
               "subjectName": "3. Ethics and Professional Practice",
               "chapterName": "3D. Societal Considerations",
               "order": 1
@@ -7125,6 +7451,7 @@
               "title": "Types of Cash Flows",
               "fileName": "Types of Cash Flows.mp4",
               "src": "Long%20Videos/4.%20Engineering%20Economics/4A.%20Time%20Value%20of%20Money/Types%20of%20Cash%20Flows.mp4",
+              "hasKaraoke": true,
               "subjectName": "4. Engineering Economics",
               "chapterName": "4A. Time Value of Money",
               "order": 1
@@ -7153,6 +7480,7 @@
               "title": "Types of Costs",
               "fileName": "Types of Costs.mp4",
               "src": "Long%20Videos/4.%20Engineering%20Economics/4B%20Cost%20Types%20and%20Breakdowns/Types%20of%20Costs.mp4",
+              "hasKaraoke": true,
               "subjectName": "4. Engineering Economics",
               "chapterName": "4B Cost Types and Breakdowns",
               "order": 1
@@ -7169,6 +7497,7 @@
               "title": "Depreciation",
               "fileName": "Depreciation.mp4",
               "src": "Long%20Videos/4.%20Engineering%20Economics/4C.%20Economic%20Analyses/Depreciation.mp4",
+              "hasKaraoke": true,
               "subjectName": "4. Engineering Economics",
               "chapterName": "4C. Economic Analyses",
               "order": 1
@@ -7196,6 +7525,7 @@
               "title": "Newtons law of Viscosity",
               "fileName": "Newtons law of Viscosity.mp4",
               "src": "Long%20Videos/10.%20Fluid%20Mechanics/10A.%20Fluid%20Properties/Newtons%20law%20of%20Viscosity.mp4",
+              "hasKaraoke": true,
               "subjectName": "10. Fluid Mechanics",
               "chapterName": "10A. Fluid Properties",
               "order": 1
@@ -7224,6 +7554,7 @@
               "title": "Archimedes Principle",
               "fileName": "Archimedes Principle.mp4",
               "src": "Long%20Videos/10.%20Fluid%20Mechanics/10B.%20Fluid%20Statics/Archimedes%20Principle.mp4",
+              "hasKaraoke": true,
               "subjectName": "10. Fluid Mechanics",
               "chapterName": "10B. Fluid Statics",
               "order": 1
@@ -7240,6 +7571,7 @@
               "title": "Energy, Impulse, and Momentum",
               "fileName": "Energy, Impulse, and Momentum.mp4",
               "src": "Long%20Videos/10.%20Fluid%20Mechanics/10C.%20Energy%2C%20impulse%2C%20and%20momentum/Energy%2C%20Impulse%2C%20and%20Momentum.mp4",
+              "hasKaraoke": true,
               "subjectName": "10. Fluid Mechanics",
               "chapterName": "10C. Energy, impulse, and momentum",
               "order": 1
@@ -7256,6 +7588,7 @@
               "title": "Reynolds Number",
               "fileName": "Reynolds Number.mp4",
               "src": "Long%20Videos/10.%20Fluid%20Mechanics/10D.%20Internal%20Flow/Reynolds%20Number.mp4",
+              "hasKaraoke": true,
               "subjectName": "10. Fluid Mechanics",
               "chapterName": "10D. Internal Flow",
               "order": 1
@@ -7272,6 +7605,7 @@
               "title": "External Flow",
               "fileName": "External Flow.mp4",
               "src": "Long%20Videos/10.%20Fluid%20Mechanics/10E.%20External%20Flow/External%20Flow.mp4",
+              "hasKaraoke": true,
               "subjectName": "10. Fluid Mechanics",
               "chapterName": "10E. External Flow",
               "order": 1
@@ -7288,6 +7622,7 @@
               "title": "Compressible Flow",
               "fileName": "Compressible Flow.mp4",
               "src": "Long%20Videos/10.%20Fluid%20Mechanics/10F.%20Compressible%20Flow/Compressible%20Flow.mp4",
+              "hasKaraoke": true,
               "subjectName": "10. Fluid Mechanics",
               "chapterName": "10F. Compressible Flow",
               "order": 1
@@ -7322,6 +7657,7 @@
               "title": "Pitot Tube",
               "fileName": "Pitot Tube.mp4",
               "src": "Long%20Videos/10.%20Fluid%20Mechanics/10J.%20Flow%20Measurement/Pitot%20Tube.mp4",
+              "hasKaraoke": true,
               "subjectName": "10. Fluid Mechanics",
               "chapterName": "10J. Flow Measurement",
               "order": 1
@@ -7349,6 +7685,7 @@
               "title": "Properties of Ideal Gases and Pure Substances",
               "fileName": "Properties of Ideal Gases and Pure Substances.mp4",
               "src": "Long%20Videos/11.%20Thermodynamics/11A.%20Properties%20of%20Ideal%20Gases%20and%20Pure%20Substances/Properties%20of%20Ideal%20Gases%20and%20Pure%20Substances.mp4",
+              "hasKaraoke": true,
               "subjectName": "11. Thermodynamics",
               "chapterName": "11A. Properties of Ideal Gases and Pure Substances",
               "order": 1
@@ -7371,6 +7708,7 @@
               "title": "Laws of Thermodynamics",
               "fileName": "Laws of Thermodynamics.mp4",
               "src": "Long%20Videos/11.%20Thermodynamics/11C.%20Laws%20of%20Thermodynanics/Laws%20of%20Thermodynamics.mp4",
+              "hasKaraoke": true,
               "subjectName": "11. Thermodynamics",
               "chapterName": "11C. Laws of Thermodynanics",
               "order": 1
@@ -7387,6 +7725,7 @@
               "title": "Thermodynamic Processes",
               "fileName": "Thermodynamic Processes.mp4",
               "src": "Long%20Videos/11.%20Thermodynamics/11D.%20Thermodynanic%20Processes/Thermodynamic%20Processes.mp4",
+              "hasKaraoke": true,
               "subjectName": "11. Thermodynamics",
               "chapterName": "11D. Thermodynanic Processes",
               "order": 1
@@ -7421,6 +7760,7 @@
               "title": "Carnot Cycle",
               "fileName": "Carnot Cycle.mp4",
               "src": "Long%20Videos/11.%20Thermodynamics/11F.%20Power%20Cycles/Carnot%20Cycle.mp4",
+              "hasKaraoke": true,
               "subjectName": "11. Thermodynamics",
               "chapterName": "11F. Power Cycles",
               "order": 1
@@ -7430,6 +7770,7 @@
               "title": "Rankine Cycle",
               "fileName": "Rankine Cycle.mp4",
               "src": "Long%20Videos/11.%20Thermodynamics/11F.%20Power%20Cycles/Rankine%20Cycle.mp4",
+              "hasKaraoke": true,
               "subjectName": "11. Thermodynamics",
               "chapterName": "11F. Power Cycles",
               "order": 2
@@ -7446,6 +7787,7 @@
               "title": "Refrigeration Cycle",
               "fileName": "Refrigeration Cycle.mp4",
               "src": "Long%20Videos/11.%20Thermodynamics/11G.%20Refrigeration%20and%20Heat%20Pump%20Cycles/Refrigeration%20Cycle.mp4",
+              "hasKaraoke": true,
               "subjectName": "11. Thermodynamics",
               "chapterName": "11G. Refrigeration and Heat Pump Cycles",
               "order": 1
@@ -7462,6 +7804,7 @@
               "title": "Mole Fraction and Mass Fraction",
               "fileName": "Mole Fraction and Mass Fraction.mp4",
               "src": "Long%20Videos/11.%20Thermodynamics/11H.%20Non-Reacting%20Mixture%20of%20Gases/Mole%20Fraction%20and%20Mass%20Fraction.mp4",
+              "hasKaraoke": true,
               "subjectName": "11. Thermodynamics",
               "chapterName": "11H. Non-Reacting Mixture of Gases",
               "order": 1
@@ -7497,6 +7840,7 @@
               "title": "HVAC Processes",
               "fileName": "HVAC Processes.mp4",
               "src": "Long%20Videos/11.%20Thermodynamics/11J.%20HVAC%20Processes/HVAC%20Processes.mp4",
+              "hasKaraoke": true,
               "subjectName": "11. Thermodynamics",
               "chapterName": "11J. HVAC Processes",
               "order": 1
@@ -7513,6 +7857,7 @@
               "title": "Combustion and Combustion Products",
               "fileName": "Combustion and Combustion Products.mp4",
               "src": "Long%20Videos/11.%20Thermodynamics/11K.%20Combustion%20and%20Combustion%20Products/Combustion%20and%20Combustion%20Products.mp4",
+              "hasKaraoke": true,
               "subjectName": "11. Thermodynamics",
               "chapterName": "11K. Combustion and Combustion Products",
               "order": 1
@@ -7542,6 +7887,7 @@
               "title": "Complex Numbers",
               "fileName": "Complex Numbers.mp4",
               "src": "Long%20Videos/1.%20Math/0.%20Math%20Basics/Complex%20Numbers.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "0. Math Basics",
               "order": 1
@@ -7551,6 +7897,7 @@
               "title": "Logarithms",
               "fileName": "Logarithms.mp4",
               "src": "Long%20Videos/1.%20Math/0.%20Math%20Basics/Logarithms.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "0. Math Basics",
               "order": 2
@@ -7560,6 +7907,7 @@
               "title": "Quadratic Equation",
               "fileName": "Quadratic Equation.mp4",
               "src": "Long%20Videos/1.%20Math/0.%20Math%20Basics/Quadratic%20Equation.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "0. Math Basics",
               "order": 3
@@ -7576,6 +7924,7 @@
               "title": "Distance Formula",
               "fileName": "Distance Formula.mp4",
               "src": "Long%20Videos/1.%20Math/A.%20Analytic%20Geometry/Distance%20Formula.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "A. Analytic Geometry",
               "order": 1
@@ -7585,6 +7934,7 @@
               "title": "Straight Line",
               "fileName": "Straight Line.mp4",
               "src": "Long%20Videos/1.%20Math/A.%20Analytic%20Geometry/Straight%20Line.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "A. Analytic Geometry",
               "order": 2
@@ -7613,6 +7963,7 @@
               "title": "Limits",
               "fileName": "Limits.mp4",
               "src": "Long%20Videos/1.%20Math/B.%20Calculus/Limits.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "B. Calculus",
               "order": 1
@@ -7653,6 +8004,7 @@
               "title": "Differential Equations",
               "fileName": "Differential Equations.mp4",
               "src": "Long%20Videos/1.%20Math/C.%20Differential%20Equations/Differential%20Equations.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "C. Differential Equations",
               "order": 1
@@ -7669,6 +8021,7 @@
               "title": "Dot Product",
               "fileName": "Dot Product.mp4",
               "src": "Long%20Videos/1.%20Math/D.%20Linear%20Algebra/Dot%20Product.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "D. Linear Algebra",
               "order": 1
@@ -7678,6 +8031,7 @@
               "title": "Gradient Divergence and Curl",
               "fileName": "Gradient Divergence and Curl.mp4",
               "src": "Long%20Videos/1.%20Math/D.%20Linear%20Algebra/Gradient%20Divergence%20and%20Curl.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "D. Linear Algebra",
               "order": 2
@@ -7687,6 +8041,7 @@
               "title": "Inverse of a Matrix",
               "fileName": "Inverse of a Matrix.mp4",
               "src": "Long%20Videos/1.%20Math/D.%20Linear%20Algebra/Inverse%20of%20a%20Matrix.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "D. Linear Algebra",
               "order": 3
@@ -7715,6 +8070,7 @@
               "title": "Forward Rectangular Method",
               "fileName": "Forward Rectangular Method.mp4",
               "src": "Long%20Videos/1.%20Math/E.%20Numerical%20Methods/Forward%20Rectangular%20Method.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "E. Numerical Methods",
               "order": 1
@@ -7724,6 +8080,7 @@
               "title": "Simpsons Rule",
               "fileName": "Simpsons Rule.mp4",
               "src": "Long%20Videos/1.%20Math/E.%20Numerical%20Methods/Simpsons%20Rule.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "E. Numerical Methods",
               "order": 2
@@ -7733,6 +8090,7 @@
               "title": "Trapezoidal Rule",
               "fileName": "Trapezoidal Rule.mp4",
               "src": "Long%20Videos/1.%20Math/E.%20Numerical%20Methods/Trapezoidal%20Rule.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "E. Numerical Methods",
               "order": 3
@@ -7761,6 +8119,7 @@
               "title": "Algorithm and Logic Development",
               "fileName": "Algorithm and Logic Development.mp4",
               "src": "Long%20Videos/1.%20Math/F.%20Algorithm%20and%20Logic%20Development/Algorithm%20and%20Logic%20Development.mp4",
+              "hasKaraoke": true,
               "subjectName": "1. Math",
               "chapterName": "F. Algorithm and Logic Development",
               "order": 1
@@ -7788,6 +8147,7 @@
               "title": "Normal Distribution",
               "fileName": "Normal Distribution.mp4",
               "src": "Long%20Videos/2.%20Probability%20and%20Statistics/2A.%20Probability%20Distributions/Normal%20Distribution.mp4",
+              "hasKaraoke": true,
               "subjectName": "2. Probability and Statistics",
               "chapterName": "2A. Probability Distributions",
               "order": 1
@@ -7797,6 +8157,7 @@
               "title": "Probability",
               "fileName": "Probability.mp4",
               "src": "Long%20Videos/2.%20Probability%20and%20Statistics/2A.%20Probability%20Distributions/Probability.mp4",
+              "hasKaraoke": true,
               "subjectName": "2. Probability and Statistics",
               "chapterName": "2A. Probability Distributions",
               "order": 2
@@ -7837,6 +8198,7 @@
               "title": "Mean Median Mode",
               "fileName": "Mean Median Mode.mp4",
               "src": "Long%20Videos/2.%20Probability%20and%20Statistics/2B.%20Method%20of%20Central%20Tendancies%20and%20Dispersion/Mean%20Median%20Mode.mp4",
+              "hasKaraoke": true,
               "subjectName": "2. Probability and Statistics",
               "chapterName": "2B. Method of Central Tendancies and Dispersion",
               "order": 1
@@ -7865,6 +8227,7 @@
               "title": "Expected Value",
               "fileName": "Expected Value.mp4",
               "src": "Long%20Videos/2.%20Probability%20and%20Statistics/2C.%20Expected%20Value/Expected%20Value.mp4",
+              "hasKaraoke": true,
               "subjectName": "2. Probability and Statistics",
               "chapterName": "2C. Expected Value",
               "order": 1
@@ -7881,6 +8244,7 @@
               "title": "Linear Regression",
               "fileName": "Linear Regression.mp4",
               "src": "Long%20Videos/2.%20Probability%20and%20Statistics/2D.%20Regression%2C%20Curve%20Fitting%20and%20Goodness%20of%20Fit/Linear%20Regression.mp4",
+              "hasKaraoke": true,
               "subjectName": "2. Probability and Statistics",
               "chapterName": "2D. Regression, Curve Fitting and Goodness of Fit",
               "order": 1
@@ -7920,6 +8284,7 @@
               "title": "Obligations of a Licensed Professional Engineer",
               "fileName": "Obligations of a Licensed Professional Engineer.mp4",
               "src": "Long%20Videos/3.%20Ethics%20and%20Professional%20Practice/3A.%20Codes%20of%20Ethics/Obligations%20of%20a%20Licensed%20Professional%20Engineer.mp4",
+              "hasKaraoke": true,
               "subjectName": "3. Ethics and Professional Practice",
               "chapterName": "3A. Codes of Ethics",
               "order": 1
@@ -7936,6 +8301,7 @@
               "title": "NCEES Model Rules of Professional Conduct",
               "fileName": "NCEES Model Rules of Professional Conduct.mp4",
               "src": "Long%20Videos/3.%20Ethics%20and%20Professional%20Practice/3B.%20Public%20Health%20Safety%20and%20Welfare/NCEES%20Model%20Rules%20of%20Professional%20Conduct.mp4",
+              "hasKaraoke": true,
               "subjectName": "3. Ethics and Professional Practice",
               "chapterName": "3B. Public Health Safety and Welfare",
               "order": 1
@@ -7952,6 +8318,7 @@
               "title": "Intellectual Property",
               "fileName": "Intellectual Property.mp4",
               "src": "Long%20Videos/3.%20Ethics%20and%20Professional%20Practice/3C.%20Intellectual%20Property/Intellectual%20Property.mp4",
+              "hasKaraoke": true,
               "subjectName": "3. Ethics and Professional Practice",
               "chapterName": "3C. Intellectual Property",
               "order": 1
@@ -7968,6 +8335,7 @@
               "title": "Societal Considerations",
               "fileName": "Societal Considerations.mp4",
               "src": "Long%20Videos/3.%20Ethics%20and%20Professional%20Practice/3D.%20Societal%20Considerations/Societal%20Considerations.mp4",
+              "hasKaraoke": true,
               "subjectName": "3. Ethics and Professional Practice",
               "chapterName": "3D. Societal Considerations",
               "order": 1
@@ -7995,6 +8363,7 @@
               "title": "Types of Cash Flows",
               "fileName": "Types of Cash Flows.mp4",
               "src": "Long%20Videos/4.%20Engineering%20Economics/4A.%20Time%20Value%20of%20Money/Types%20of%20Cash%20Flows.mp4",
+              "hasKaraoke": true,
               "subjectName": "4. Engineering Economics",
               "chapterName": "4A. Time Value of Money",
               "order": 1
@@ -8023,6 +8392,7 @@
               "title": "Types of Costs",
               "fileName": "Types of Costs.mp4",
               "src": "Long%20Videos/4.%20Engineering%20Economics/4B%20Cost%20Types%20and%20Breakdowns/Types%20of%20Costs.mp4",
+              "hasKaraoke": true,
               "subjectName": "4. Engineering Economics",
               "chapterName": "4B Cost Types and Breakdowns",
               "order": 1
@@ -8039,6 +8409,7 @@
               "title": "Depreciation",
               "fileName": "Depreciation.mp4",
               "src": "Long%20Videos/4.%20Engineering%20Economics/4C.%20Economic%20Analyses/Depreciation.mp4",
+              "hasKaraoke": true,
               "subjectName": "4. Engineering Economics",
               "chapterName": "4C. Economic Analyses",
               "order": 1

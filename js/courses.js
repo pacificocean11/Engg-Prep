@@ -204,7 +204,7 @@
         const originParam = (typeof window !== 'undefined' && window.location && /^https?:/.test(window.location.origin))
             ? `&origin=${encodeURIComponent(window.location.origin)}`
             : '';
-        return `https://www.youtube.com/embed/${ytId}?rel=0&modestbranding=1&enablejsapi=1${originParam}${autoPlay ? '&autoplay=1' : ''}`;
+        return `https://www.youtube.com/embed/${ytId}?rel=0&modestbranding=1&enablejsapi=1&cc_load_policy=1${originParam}${autoPlay ? '&autoplay=1' : ''}`;
     }
 
     window.pauseCourseVideo = function() {
@@ -649,6 +649,7 @@
                     playerEl.src = activeVideo.src || '';
                     playerEl.load();
                 }
+                if (typeof window.__loadKaraokeForVideo === 'function') window.__loadKaraokeForVideo(activeVideo);
                 if (autoPlay) {
                     const playPromise = playerEl.play();
                     if (playPromise && typeof playPromise.catch === 'function') {
@@ -656,6 +657,7 @@
                     }
                 }
             } else {
+                if (typeof window.__loadKaraokeForVideo === 'function') window.__loadKaraokeForVideo(null);
                 playerEl.pause();
                 playerEl.removeAttribute('src');
                 playerEl.removeAttribute('data-video-id');
@@ -911,11 +913,143 @@
             });
         }
 
+        // Karaoke subtitles engine
+        const KARAOKE_CC_KEY = 'enggtv_karaoke_cc';
+        const karaokeState = {
+            enabled: (() => { try { return localStorage.getItem(KARAOKE_CC_KEY) !== '0'; } catch (e) { return true; } })(),
+            cache: {},
+            segments: null,
+            activeVideoId: null,
+            lastSegIdx: -1,
+            lastWordIdx: -1,
+            rafId: null
+        };
+
+        function updateCcButtonUi() {
+            const ccBtn = document.getElementById('course-cc-toggle-btn');
+            if (!ccBtn) return;
+            const hasSubs = Array.isArray(karaokeState.segments) && karaokeState.segments.length > 0;
+            ccBtn.classList.toggle('hidden', !hasSubs);
+            ccBtn.setAttribute('aria-pressed', karaokeState.enabled ? 'true' : 'false');
+            ccBtn.classList.toggle('bg-primary', karaokeState.enabled);
+            ccBtn.classList.toggle('text-white', karaokeState.enabled);
+            ccBtn.classList.toggle('bg-primary/15', !karaokeState.enabled);
+            ccBtn.classList.toggle('text-primary', !karaokeState.enabled);
+        }
+
+        function renderKaraokeAtTime(t) {
+            const overlay = document.getElementById('course-karaoke-overlay');
+            if (!overlay) return;
+            if (!karaokeState.enabled || !karaokeState.segments || karaokeState.segments.length === 0) {
+                overlay.classList.add('hidden');
+                return;
+            }
+
+            const segIdx = karaokeState.segments.findIndex(s => t >= s.start && t <= s.end);
+            if (segIdx === -1) {
+                overlay.classList.add('hidden');
+                karaokeState.lastSegIdx = -1;
+                karaokeState.lastWordIdx = -1;
+                return;
+            }
+
+            const seg = karaokeState.segments[segIdx];
+            let wordIdx = -1;
+            for (let i = 0; i < seg.words.length; i++) {
+                const w = seg.words[i];
+                if (t >= w.t && t < w.t + w.d) {
+                    wordIdx = i;
+                    break;
+                }
+                if (t >= w.t) wordIdx = i;
+            }
+
+            overlay.classList.remove('hidden');
+            if (segIdx === karaokeState.lastSegIdx && wordIdx === karaokeState.lastWordIdx) return;
+
+            karaokeState.lastSegIdx = segIdx;
+            karaokeState.lastWordIdx = wordIdx;
+
+            overlay.innerHTML = seg.words.map((w, idx) => {
+                let cls = 'text-slate-300/75';
+                if (idx < wordIdx) cls = 'text-white';
+                else if (idx === wordIdx) cls = 'text-amber-300 font-extrabold bg-primary/45 px-1 rounded-md';
+                return `<span data-seek="${w.t}" class="inline-block text-xs sm:text-sm md:text-base leading-relaxed transition-colors duration-75 cursor-pointer hover:text-amber-200 ${cls}">${escapeHtml(w.w)}</span>`;
+            }).join(' ');
+        }
+
+        function startKaraokeLoop() {
+            stopKaraokeLoop();
+            const playerEl = document.getElementById('course-video-player');
+            if (!playerEl) return;
+            const tick = () => {
+                renderKaraokeAtTime(playerEl.currentTime || 0);
+                if (!playerEl.paused && !playerEl.ended) {
+                    karaokeState.rafId = requestAnimationFrame(tick);
+                }
+            };
+            karaokeState.rafId = requestAnimationFrame(tick);
+        }
+
+        function stopKaraokeLoop() {
+            if (karaokeState.rafId) {
+                cancelAnimationFrame(karaokeState.rafId);
+                karaokeState.rafId = null;
+            }
+        }
+
+        window.__loadKaraokeForVideo = function(video) {
+            karaokeState.lastSegIdx = -1;
+            karaokeState.lastWordIdx = -1;
+            if (!video || video.isYouTube || !video.src || !video.hasKaraoke || !/\.mp4(\?|$)/i.test(video.src)) {
+                karaokeState.segments = null;
+                karaokeState.activeVideoId = null;
+                updateCcButtonUi();
+                renderKaraokeAtTime(0);
+                return;
+            }
+
+            const targetId = video.id;
+            karaokeState.activeVideoId = targetId;
+            const jsonUrl = video.src.replace(/\.mp4(\?.*)?$/i, '.karaoke.json');
+
+            if (Object.prototype.hasOwnProperty.call(karaokeState.cache, jsonUrl)) {
+                karaokeState.segments = karaokeState.cache[jsonUrl];
+                updateCcButtonUi();
+                const playerEl = document.getElementById('course-video-player');
+                renderKaraokeAtTime(playerEl ? playerEl.currentTime : 0);
+                return;
+            }
+
+            karaokeState.segments = null;
+            updateCcButtonUi();
+            renderKaraokeAtTime(0);
+
+            fetch(jsonUrl)
+                .then(res => (res.ok ? res.json() : null))
+                .catch(() => null)
+                .then(data => {
+                    karaokeState.cache[jsonUrl] = Array.isArray(data) ? data : null;
+                    if (karaokeState.activeVideoId !== targetId) return;
+                    karaokeState.segments = karaokeState.cache[jsonUrl];
+                    updateCcButtonUi();
+                    const playerEl = document.getElementById('course-video-player');
+                    renderKaraokeAtTime(playerEl ? playerEl.currentTime : 0);
+                });
+        };
+
+        function loadKaraokeForVideo(video) {
+            if (typeof window.__loadKaraokeForVideo === 'function') {
+                window.__loadKaraokeForVideo(video);
+            }
+        }
+
         // Video player events
         const playerEl = document.getElementById('course-video-player');
         if (playerEl && !playerEl.dataset.wired) {
             playerEl.dataset.wired = 'true';
             playerEl.addEventListener('timeupdate', () => {
+                renderKaraokeAtTime(playerEl.currentTime || 0);
                 if (!playerEl.duration || !state.selectedVideoId) return;
                 if ((playerEl.currentTime / playerEl.duration) >= 0.85 && !state.watchedMap[state.selectedVideoId]) {
                     state.watchedMap[state.selectedVideoId] = true;
@@ -924,7 +1058,10 @@
                     renderCourseDetail(false);
                 }
             });
+            playerEl.addEventListener('seeked', () => renderKaraokeAtTime(playerEl.currentTime || 0));
             playerEl.addEventListener('ended', () => {
+                stopKaraokeLoop();
+                renderKaraokeAtTime(playerEl.currentTime || 0);
                 if (state.selectedVideoId && !state.watchedMap[state.selectedVideoId]) {
                     state.watchedMap[state.selectedVideoId] = true;
                     saveWatchedMap();
@@ -934,13 +1071,42 @@
             });
             let userPaused = false;
             playerEl.addEventListener('pause', () => {
+                stopKaraokeLoop();
                 if (!playerEl.ended && playerEl.readyState >= 3) userPaused = true;
             });
-            playerEl.addEventListener('play', () => { userPaused = false; });
+            playerEl.addEventListener('play', () => {
+                userPaused = false;
+                startKaraokeLoop();
+            });
             playerEl.addEventListener('stalled', () => {
                 if (!userPaused && !playerEl.ended && playerEl.paused) {
                     playerEl.play().catch(() => {});
                 }
+            });
+        }
+
+        const karaokeOverlay = document.getElementById('course-karaoke-overlay');
+        if (karaokeOverlay && !karaokeOverlay.dataset.wired) {
+            karaokeOverlay.dataset.wired = 'true';
+            karaokeOverlay.addEventListener('click', (e) => {
+                const wordEl = e.target.closest('[data-seek]');
+                if (!wordEl || !playerEl) return;
+                const seekTo = parseFloat(wordEl.getAttribute('data-seek'));
+                if (!Number.isNaN(seekTo)) {
+                    playerEl.currentTime = seekTo;
+                    renderKaraokeAtTime(seekTo);
+                }
+            });
+        }
+
+        const ccToggleBtn = document.getElementById('course-cc-toggle-btn');
+        if (ccToggleBtn && !ccToggleBtn.dataset.wired) {
+            ccToggleBtn.dataset.wired = 'true';
+            ccToggleBtn.addEventListener('click', () => {
+                karaokeState.enabled = !karaokeState.enabled;
+                try { localStorage.setItem(KARAOKE_CC_KEY, karaokeState.enabled ? '1' : '0'); } catch (e) {}
+                updateCcButtonUi();
+                renderKaraokeAtTime(playerEl ? playerEl.currentTime : 0);
             });
         }
 
