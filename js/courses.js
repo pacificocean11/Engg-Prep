@@ -480,10 +480,28 @@
             }).join('');
 
             const drawerPanel = document.getElementById('courses-drawer-panel');
+            const coursesSection = document.getElementById('courses');
             topbarTabsEl.querySelectorAll('.courses-topbar-tab').forEach(tab => {
-                tab.addEventListener('click', () => {
+                tab.addEventListener('click', (e) => {
+                    e.stopPropagation();
                     clearTimeout(hoverPreviewTimer);
                     const cid = tab.getAttribute('data-course-id');
+                    const isPinned = coursesSection && coursesSection.classList.contains('is-drawer-pinned');
+                    const isAlreadyOpen = drawerPanel && drawerPanel.classList.contains('is-open');
+
+                    if (!desktopHoverMq.matches) {
+                        // Touch devices at >= 1024px (e.g. iPad): tap opens & previews subject, tapping same tab again closes
+                        if (isAlreadyOpen && !isPinned && (state.previewCourseId || state.selectedCourseId) === cid) {
+                            drawerPanel.classList.remove('is-open');
+                            tab.blur();
+                        } else {
+                            if (drawerPanel) drawerPanel.classList.add('is-open');
+                            previewCourseContent(cid);
+                        }
+                        return;
+                    }
+
+                    if (drawerPanel) drawerPanel.classList.add('is-open');
                     selectCourse(cid);
                 });
 
@@ -1272,6 +1290,16 @@
                     }
                 });
             }
+
+            document.addEventListener('click', (e) => {
+                if (!desktopMq.matches || coursesSection.classList.contains('is-drawer-pinned')) return;
+                if (drawerPanel.classList.contains('is-open') && !drawerPanel.contains(e.target)) {
+                    setDrawerOpen(false);
+                    if (drawerPanel.contains(document.activeElement)) {
+                        document.activeElement.blur();
+                    }
+                }
+            });
 
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape' && desktopMq.matches && !coursesSection.classList.contains('is-drawer-pinned')) {
