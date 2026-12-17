@@ -19,7 +19,8 @@
     <title>ENGG.tv | FE Exam Study</title>
     <meta name="description"
         content="A premium study application for the Fundamentals of Engineering (FE) Mechanical Exam. Practice questions, mock exams, and progress tracking.">
-    <link rel="stylesheet" href="style.css?v=125">
+    <link rel="stylesheet" href="tailwind.min.css?v=1">
+    <link rel="stylesheet" href="style.min.css?v=127">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="manifest" href="manifest.json">
@@ -86,38 +87,8 @@
         });
     </script>
 
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Lexend:wght@300..700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            primary: "#be0055",
-            "background-light": "#f8f9fa",
-            "background-dark": "#0f172a",
-            secondary: "#f59e0b",
-            "on-surface": "#0f172a",
-            "outline": "#64748b",
-            "surface-container-lowest": "#ffffff"
-          },
-          fontFamily: {
-            "display-lg": ["Lexend", "sans-serif"],
-            "body-sm": ["Lexend", "sans-serif"],
-            "label-caps": ["Lexend", "sans-serif"],
-            "body-base": ["Lexend", "sans-serif"],
-            "headline-md": ["Lexend", "sans-serif"],
-            "title-sm": ["Lexend", "sans-serif"]
-          },
-          borderRadius: {
-            DEFAULT: "1rem",
-          }
-        }
-      }
-    }
-</script>
 <style>
     .material-symbols-outlined {
       font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
@@ -162,7 +133,7 @@
             <img id="header-avatar-img" class="w-full h-full object-cover" data-alt="Portrait of a young male engineering student with a friendly expression in a modern bright setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCe2S82u2sZJ3xmW3cB9zBfpog-Qu3ypJ-ZTjq6ymCTfI96k-XIcFqQH3_f-tnsCfhMQ8xlR31x9mShYD9i8-wV6691uWOysJOwRmYJOT1Ri-FqPpcoLhpq1mI6oavBfjrHajem7t3UOUFVx768eyERSx9s7OsNOezurrmnjosEF6xlDNMD4mV6KEGawwDBhd8IsqV63tn97lLQ5B0aCocCRUAL3iKJJLR_byQT4Dg_BIwq5vtnwpwp3QJNAE0FMVnXpM1IfkQKccq4"/>
         </div>
         <div class="h-7 sm:h-9 w-20 sm:w-36 flex items-center justify-start shrink-0">
-            <img class="h-full w-full object-contain" src="engg_tv_logo.png" alt="Engg.tv Logo"/>
+            <img class="h-full w-full object-contain" src="engg_tv_logo.webp" alt="Engg.tv Logo" decoding="async"/>
         </div>
         <h1 id="page-title" class="hidden font-headline-md text-headline-md text-on-surface">Dashboard</h1>
     </div>
@@ -1394,7 +1365,7 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
                         <!-- Instructor / Course Source Row -->
                         <div class="flex items-center gap-3 pt-3 border-t border-slate-200/70 dark:border-slate-800/80">
                             <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-primary to-amber-500 p-0.5 shrink-0">
-                                <img src="engg_tv_logo.png" alt="ENGG.tv" class="w-full h-full rounded-full object-cover bg-white">
+                                <img src="engg_tv_logo.webp" alt="ENGG.tv" class="w-full h-full rounded-full object-cover bg-white" loading="lazy" decoding="async">
                             </div>
                             <div class="min-w-0">
                                 <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">ENGG.tv Faculty</p>
@@ -1804,15 +1775,15 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
     </li>
 </nav>
 
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
-    <script src="firebase-config.js?v=4"></script>
-    <script src="js/data-manager.js?v=6"></script>
-    <script src="questions_common.js?v=4"></script>
-    <script src="js/questions-loader.js?v=4"></script>
-    <script src="js/ingest-solved-problems.js?v=1"></script>
-    <script src="js/notes-loader.js?v=2"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js" defer></script>
+    <script src="firebase-config.js?v=4" defer></script>
+    <script src="js/data-manager.js?v=6" defer></script>
+    <script src="questions_common.js?v=4" defer></script>
+    <script src="js/questions-loader.js?v=5" defer></script>
+    <script src="js/ingest-solved-problems.js?v=1" defer></script>
+    <script src="js/notes-loader.js?v=2" defer></script>
 
     <script src="exam_questions.js?v=3" defer></script>
     <script>
@@ -1833,14 +1804,14 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
             document.head.appendChild(s);
         };
     </script>
-    <script src="js/particles.js"></script>
-    <script src="js/fe-theorems-data.js?v=6"></script>
-    <script src="js/courses-data.js?v=12"></script>
-    <script src="js/courses.js?v=15"></script>
-    <script src="app.js?v=186"></script>
-    <script src="js/global-search.js"></script>
-    <script src="js/onboarding.js"></script>
-    <script src="js/achievements.js"></script>
+    <script src="js/particles.js" defer></script>
+    <script src="js/theorems-loader.js?v=1" defer></script>
+    <script src="js/courses-data.min.js?v=12" defer></script>
+    <script src="js/courses.min.js?v=15" defer></script>
+    <script src="app.min.js?v=188" defer></script>
+    <script src="js/global-search.js" defer></script>
+    <script src="js/onboarding.js" defer></script>
+    <script src="js/achievements.js" defer></script>
 
 
 
@@ -2703,8 +2674,8 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
         });
     </script>
 
-    <script src="js/fe-simulator.js?v=5"></script>
-    <script src="js/tv-hub.js?v=8"></script>
+    <script src="js/fe-simulator.js?v=5" defer></script>
+    <script src="js/tv-hub.js?v=9" defer></script>
 
 </body>
 
