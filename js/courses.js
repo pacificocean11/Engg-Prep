@@ -985,33 +985,51 @@
             overlay.classList.remove('hidden');
             if (segIdx === karaokeState.lastSegIdx && wordIdx === karaokeState.lastWordIdx) return;
 
-            karaokeState.lastSegIdx = segIdx;
-            karaokeState.lastWordIdx = wordIdx;
+            if (segIdx !== karaokeState.lastSegIdx) {
+                karaokeState.lastSegIdx = segIdx;
+                karaokeState.lastWordIdx = wordIdx;
+                overlay.innerHTML = seg.words.map((w, idx) => {
+                    let cls = 'text-slate-300/75';
+                    if (idx < wordIdx) cls = 'text-white';
+                    else if (idx === wordIdx) cls = 'text-amber-300 font-extrabold bg-primary/45 px-1 rounded-md';
+                    return `<span data-seek="${w.t}" class="inline-block text-xs sm:text-sm md:text-base leading-relaxed cursor-pointer hover:text-amber-200 ${cls}">${escapeHtml(w.w)}</span>`;
+                }).join(' ');
+                return;
+            }
 
-            overlay.innerHTML = seg.words.map((w, idx) => {
-                let cls = 'text-slate-300/75';
-                if (idx < wordIdx) cls = 'text-white';
-                else if (idx === wordIdx) cls = 'text-amber-300 font-extrabold bg-primary/45 px-1 rounded-md';
-                return `<span data-seek="${w.t}" class="inline-block text-xs sm:text-sm md:text-base leading-relaxed transition-colors duration-75 cursor-pointer hover:text-amber-200 ${cls}">${escapeHtml(w.w)}</span>`;
-            }).join(' ');
+            // Only update classes on existing spans when the word changes within the same segment
+            karaokeState.lastWordIdx = wordIdx;
+            const spans = overlay.children;
+            for (let idx = 0; idx < spans.length; idx++) {
+                const sp = spans[idx];
+                sp.classList.remove('text-slate-300/75', 'text-white', 'text-amber-300', 'font-extrabold', 'bg-primary/45', 'px-1', 'rounded-md');
+                if (idx < wordIdx) {
+                    sp.classList.add('text-white');
+                } else if (idx === wordIdx) {
+                    sp.classList.add('text-amber-300', 'font-extrabold', 'bg-primary/45', 'px-1', 'rounded-md');
+                } else {
+                    sp.classList.add('text-slate-300/75');
+                }
+            }
         }
 
         function startKaraokeLoop() {
             stopKaraokeLoop();
             const playerEl = document.getElementById('course-video-player');
             if (!playerEl) return;
-            const tick = () => {
-                renderKaraokeAtTime(playerEl.currentTime || 0);
-                if (!playerEl.paused && !playerEl.ended) {
-                    karaokeState.rafId = requestAnimationFrame(tick);
+            renderKaraokeAtTime(playerEl.currentTime || 0);
+            karaokeState.rafId = setInterval(() => {
+                if (playerEl.paused || playerEl.ended) {
+                    stopKaraokeLoop();
+                    return;
                 }
-            };
-            karaokeState.rafId = requestAnimationFrame(tick);
+                renderKaraokeAtTime(playerEl.currentTime || 0);
+            }, 90);
         }
 
         function stopKaraokeLoop() {
             if (karaokeState.rafId) {
-                cancelAnimationFrame(karaokeState.rafId);
+                clearInterval(karaokeState.rafId);
                 karaokeState.rafId = null;
             }
         }
