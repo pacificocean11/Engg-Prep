@@ -2374,6 +2374,14 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
             requestAnimationFrame(updateArrows);
         }
 
+        document.addEventListener('click', (e) => {
+            if (!desktopMq.matches || shell.classList.contains('is-drawer-pinned')) return;
+            if (shell.classList.contains('is-open') && !shell.contains(e.target)) {
+                shell.classList.remove('is-open');
+                if (shell.contains(document.activeElement)) document.activeElement.blur();
+            }
+        });
+
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && desktopMq.matches && !shell.classList.contains('is-drawer-pinned')) {
                 shell.classList.remove('is-open');
