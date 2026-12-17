@@ -4177,7 +4177,7 @@ html.dark .formula-display {
     border-radius: 9999px;
     animation: diagnosticShimmer 2.2s infinite;
     animation-delay: calc(var(--row-idx, 0) * 45ms + 1000ms);
-    pointer-events-none;
+    pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
