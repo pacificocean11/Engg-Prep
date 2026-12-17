@@ -164,10 +164,28 @@ function normalizeAndOffsetSegments(segments, offsetSec) {
                 w: w.w.trim()
             }));
         if (words.length === 0) continue;
-        const start = Number.isFinite(seg.start) ? Number((seg.start + offsetSec).toFixed(2)) : words[0].t;
-        const lastW = words[words.length - 1];
-        const end = Number.isFinite(seg.end) ? Number((seg.end + offsetSec).toFixed(2)) : Number((lastW.t + lastW.d).toFixed(2));
-        clean.push({ start, end: Math.max(end, lastW.t + lastW.d), words });
+        // Split any long segment into <= 10-word subtitle chunks
+        let idx = 0;
+        while (idx < words.length) {
+            let endIdx = Math.min(idx + 10, words.length);
+            if (endIdx < words.length) {
+                let bestBreak = -1;
+                for (let j = idx + 4; j < endIdx; j++) {
+                    if (/[.!?]$/.test(words[j].w)) { bestBreak = j + 1; break; }
+                    if (/[,;:]$/.test(words[j].w)) bestBreak = j + 1;
+                }
+                if (bestBreak !== -1) endIdx = bestBreak;
+            }
+            const chunk = words.slice(idx, endIdx);
+            const first = chunk[0];
+            const last = chunk[chunk.length - 1];
+            clean.push({
+                start: first.t,
+                end: Number((last.t + last.d).toFixed(2)),
+                words: chunk
+            });
+            idx = endIdx;
+        }
     }
     return clean;
 }
