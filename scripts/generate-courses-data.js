@@ -129,11 +129,13 @@ function scanLongVideos() {
                 totalVideos++;
                 const title = stripExtension(fileName);
                 const id = ensureUniqueId(usedVideoIds, slugify(`${subjectName}-${chapterName}-${title}`));
+                const hasKaraoke = fs.existsSync(path.join(chapterPath, `${title}.karaoke.json`));
                 return {
                     id,
                     title,
                     fileName,
                     src: encodeRelativePath(['Long Videos', subjectName, chapterName, fileName]),
+                    ...(hasKaraoke ? { hasKaraoke: true } : {}),
                     ...(isInstructorEntry(instructorSet, { id, title, fileName }) ? { source: 'instructor' } : {}),
                     subjectName,
                     chapterName,
