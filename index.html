@@ -19,8 +19,8 @@
     <title>ENGG.tv | FE Exam Study</title>
     <meta name="description"
         content="A premium study application for the Fundamentals of Engineering (FE) Mechanical Exam. Practice questions, mock exams, and progress tracking.">
-    <link rel="stylesheet" href="tailwind.min.css?v=2">
-    <link rel="stylesheet" href="style.min.css?v=127">
+    <link rel="stylesheet" href="tailwind.min.css?v=3">
+    <link rel="stylesheet" href="style.min.css?v=128">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="manifest" href="manifest.json">
@@ -444,7 +444,7 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
 
 
 <!-- Announcements Card (Active Broadcast) -->
-<div id="announcement-section" onclick="navigateTo('announcements-view')" class="col-span-1 md:col-span-12 lg:col-span-6 glass-card rounded-3xl p-6 cursor-pointer transition-all duration-300 hidden">
+<div id="announcement-section" onclick="navigateTo('announcements-view')" class="col-span-1 md:col-span-12 lg:col-span-6 glass-card surface-card rounded-3xl p-5 sm:p-6 cursor-pointer transition-all duration-300 hidden">
   <div class="flex justify-between items-center">
     <div class="flex items-center gap-2">
       <span class="material-symbols-outlined text-secondary" data-icon="campaign">campaign</span>
@@ -459,7 +459,7 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
 </div>
 
 <!-- Locked Announcements Card -->
-<div id="announcement-locked" class="col-span-1 md:col-span-12 lg:col-span-6 bg-surface-container-lowest dark:bg-slate-900 rounded-xl p-card-padding shadow-[0_4px_20px_rgba(0,0,0,0.05)] flex flex-col gap-stack-md hidden">
+<div id="announcement-locked" class="col-span-1 md:col-span-12 lg:col-span-6 glass-card surface-card rounded-3xl p-5 sm:p-6 flex flex-col gap-stack-md hidden">
   <div class="flex justify-between items-start">
     <span class="font-label-caps text-label-caps text-outline uppercase">Announcements</span>
     <span class="material-symbols-outlined text-slate-300" data-icon="lock">lock</span>
@@ -482,7 +482,7 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
 </div>
 
 <!-- ===== ACCOUNT INFORMATION & SETTINGS COCKPIT ===== -->
-  <div class="col-span-1 md:col-span-12 glass-card rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm bg-gradient-to-br from-white/95 via-slate-50/50 to-indigo-50/30 dark:from-slate-900/90 dark:via-slate-900/60 dark:to-indigo-950/20 mt-2">
+  <div class="col-span-1 md:col-span-12 glass-card surface-card rounded-3xl p-5 sm:p-6 mt-2">
       <div class="flex flex-col md:flex-row items-center md:items-start justify-between gap-6 pb-6 border-b border-slate-200/60 dark:border-slate-800">
           <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
               <div class="relative">
@@ -514,15 +514,15 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
 
       <!-- Account Info & Preferences Inline -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
-          <div class="p-4 rounded-2xl bg-white/70 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-between shadow-sm">
+          <div class="surface-inset p-4 rounded-2xl flex items-center justify-between shadow-sm">
               <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Discipline</span>
               <span class="text-xs font-bold text-slate-800 dark:text-slate-100" id="user-discipline-display">Mechanical</span>
           </div>
-          <div class="p-4 rounded-2xl bg-white/70 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-between shadow-sm">
+          <div class="surface-inset p-4 rounded-2xl flex items-center justify-between shadow-sm">
               <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Date Joined</span>
               <span class="text-xs font-bold text-slate-800 dark:text-slate-100" id="date-joined-display">April 26, 2026</span>
           </div>
-          <div class="p-4 rounded-2xl bg-white/70 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-between shadow-sm">
+          <div class="surface-inset p-4 rounded-2xl flex items-center justify-between shadow-sm">
               <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Account Tier</span>
               <div class="flex items-center gap-1.5 bg-gradient-to-r from-amber-100 to-pink-100 dark:from-amber-900/30 dark:to-pink-900/30 px-2.5 py-1 rounded-xl border border-amber-200 dark:border-amber-800/50 shadow-sm">
                   <span class="material-symbols-outlined text-[#FF006E] text-[14px]">stars</span>
@@ -534,7 +534,7 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
       <!-- Settings & Preferences Row -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
           <!-- Change Name -->
-          <div id="name-editor-section" class="p-4 rounded-2xl bg-white/70 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 shadow-sm">
+          <div id="name-editor-section" class="surface-inset p-4 rounded-2xl shadow-sm">
               <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Change Name</label>
               <div class="flex gap-2">
                   <input type="text" id="input-change-name" placeholder="Enter your name" class="flex-1 min-w-0 px-3 py-2 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-primary outline-none transition-all font-bold text-slate-800 dark:text-slate-100">
@@ -543,7 +543,7 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
           </div>
 
           <!-- Change Discipline -->
-          <div id="admin-discipline-selector" class="p-4 rounded-2xl bg-white/70 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 shadow-sm">
+          <div id="admin-discipline-selector" class="surface-inset p-4 rounded-2xl shadow-sm">
               <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">Change Discipline</label>
               <select id="select-discipline" class="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-accent-yellow outline-none transition-all font-bold text-slate-800 dark:text-slate-100">
                   <option value="Mechanical">Mechanical</option>
@@ -557,7 +557,7 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
           </div>
 
           <!-- Dark Mode Card -->
-          <div class="p-4 rounded-2xl bg-white/70 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 flex items-center justify-between shadow-sm">
+          <div class="surface-inset p-4 rounded-2xl flex items-center justify-between shadow-sm">
               <div class="flex items-center gap-3">
                   <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 flex items-center justify-center">
                       <span class="material-symbols-outlined text-[20px]">dark_mode</span>
@@ -1272,7 +1272,7 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
                     <!-- Mega-Menu Dropdown Body (Full-Width Multi-Column on Desktop, Stacked on Mobile) -->
                     <div id="courses-megamenu-body" class="courses-megamenu-body flex flex-col gap-4 w-full">
                         <!-- Mobile/Tablet Subjects List (Hidden on Desktop where Topbar Tabs are used) -->
-                        <div id="courses-subjects-pane" class="courses-subjects-pane lg:hidden glass-card rounded-3xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex flex-col gap-3.5 w-full">
+                        <div id="courses-subjects-pane" class="courses-subjects-pane lg:hidden glass-card surface-card rounded-3xl p-5 sm:p-6 flex flex-col gap-3.5 w-full">
                             <div>
                                 <h1 class="font-display-lg text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Courses</h1>
                                 <p id="courses-library-subtitle" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">FE Mechanical Video Library</p>
@@ -1299,7 +1299,7 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
                         </div>
 
                         <!-- Mega-Menu Content Panel (Multi-Column Chapters & Lectures) -->
-                        <div id="courses-content-panel" class="courses-content-panel glass-card rounded-3xl p-4 sm:p-6 border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex flex-col gap-4 w-full">
+                        <div id="courses-content-panel" class="courses-content-panel glass-card surface-card surface-float rounded-3xl p-5 sm:p-6 flex flex-col gap-4 w-full">
                             <!-- Expandable Search Input (Shared Desktop & Mobile) -->
                             <div id="courses-search-bar" class="hidden relative">
                                 <span class="material-symbols-outlined text-[18px] text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2">search</span>
@@ -1326,7 +1326,7 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
                 <!-- Right Column: Video Player + Details + Course Content -->
                 <div id="courses-main-column" class="courses-main-column lg:col-span-12 flex flex-col gap-5">
                     <!-- Video Player Card -->
-                    <div class="glass-card rounded-3xl p-4 sm:p-6 border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex flex-col gap-5">
+                    <div class="glass-card surface-card rounded-3xl p-5 sm:p-6 flex flex-col gap-5">
                         <div class="w-full aspect-video rounded-2xl overflow-hidden bg-slate-950 relative shadow-lg border border-slate-200/20 dark:border-slate-800">
                             <video id="course-video-player" controls controlsList="nodownload" disablePictureInPicture oncontextmenu="return false;" playsinline preload="auto" class="w-full h-full object-contain bg-black">
                                 Your browser does not support HTML5 video.
@@ -1403,7 +1403,7 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
             <div class="grid grid-cols-1 md:grid-cols-12 gap-6 w-full">
                 
                 <!-- Overall Progress Card (Mastery Overview - Moved from Settings) -->
-                <div id="overall-progress-card" class="col-span-1 md:col-span-12 lg:col-span-12 glass-card warm-glass-card rounded-3xl p-6 sm:p-7 relative overflow-hidden group flex flex-col justify-between border border-[#FF006E]/30 shadow-sm">
+                <div id="overall-progress-card" class="col-span-1 md:col-span-12 lg:col-span-12 glass-card warm-glass-card surface-card rounded-3xl p-5 sm:p-6 relative overflow-hidden group flex flex-col justify-between border border-[#FF006E]/30 shadow-sm">
                     <div class="absolute -top-24 -right-24 w-48 h-48 bg-amber-500/20 blur-[100px] group-hover:bg-amber-500/35 transition-all duration-700"></div>
                     <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-orange-500/15 blur-[100px] group-hover:bg-orange-500/25 transition-all duration-700"></div>
                     
@@ -1452,7 +1452,7 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
 
                 <!-- 2. Gamification & Peer Benchmark Row: Global Standings -->
                 <!-- Global Standings Card -->
-                <div onclick="window.leaderboardPreviousPage = 'feedback'; navigateTo('leaderboard');" class="col-span-1 md:col-span-12 glass-card rounded-3xl p-6 flex items-center justify-between cursor-pointer hover:border-indigo-400/50 transition-all shadow-sm hover:shadow-md group bg-gradient-to-br from-indigo-50/40 via-white to-slate-50/30 dark:from-indigo-950/20 dark:via-slate-900/50 dark:to-slate-900/30">
+                <div onclick="window.leaderboardPreviousPage = 'feedback'; navigateTo('leaderboard');" class="col-span-1 md:col-span-12 glass-card surface-card rounded-3xl p-5 sm:p-6 flex items-center justify-between cursor-pointer hover:border-indigo-400/50 transition-all shadow-sm hover:shadow-md group">
                     <div class="flex items-center gap-5 min-w-0">
                         <div class="w-14 h-14 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-2xl flex items-center justify-center shrink-0 border border-indigo-500/20 group-hover:scale-105 transition-transform shadow-sm">
                             <span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">leaderboard</span>
@@ -1467,7 +1467,7 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
                 </div>
 
                 <!-- Study Intensity Analytics Card (Moved from Home) -->
-                <div id="feedback-study-intensity" class="col-span-1 md:col-span-12 glass-card rounded-3xl p-6 sm:p-7 flex flex-col border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden">
+                <div id="feedback-study-intensity" class="col-span-1 md:col-span-12 glass-card surface-card rounded-3xl p-5 sm:p-6 flex flex-col relative overflow-hidden">
                     <div class="flex justify-between items-center mb-4 pb-3 border-b border-slate-200/60 dark:border-slate-800">
                         <div class="flex items-center gap-2">
                             <span class="material-symbols-outlined text-secondary text-2xl" style="font-variation-settings:'FILL' 1;">monitoring</span>
@@ -1487,7 +1487,7 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
                 </div>
 
                 <!-- 4. Diagnostic Performance Report (NCEES Style) -->
-                <div id="diagnostic-report-card" class="col-span-1 md:col-span-12 min-w-0 w-full glass-card rounded-3xl p-4 sm:p-7 overflow-hidden relative border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                <div id="diagnostic-report-card" class="col-span-1 md:col-span-12 min-w-0 w-full glass-card surface-card rounded-3xl p-5 sm:p-6 overflow-hidden relative">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-200/60 dark:border-slate-800">
                         <div>
                             <span class="font-label-caps text-label-caps text-outline uppercase tracking-widest flex items-center gap-2 font-bold text-[#FF006E]">
@@ -1564,7 +1564,7 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
                         <div id="quiz-timer">00:00</div>
                     </div>
                     <div class="quiz-layout">
-                        <div class="quiz-container card">
+                        <div class="quiz-container card glass-card surface-card rounded-3xl p-5 sm:p-6">
                             <div class="question-header-row">
                                 <div id="question-meta">Question 1 of 10 • Thermodynamics</div>
                             </div>
@@ -1591,7 +1591,7 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
                             </div>
                         </div>
 
-                        <div class="quiz-sidebar card">
+                        <div class="quiz-sidebar card glass-card surface-card rounded-3xl p-5 sm:p-6">
                             <h3>Question Map</h3>
                             <div id="question-map" class="question-map">
                                 <!-- Loaded by JS -->
@@ -1610,7 +1610,7 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
                     </div>
                 </section>
             <section id="results-view" class="page">
-                    <div class="results-container card text-center">
+                    <div class="results-container card glass-card surface-card rounded-3xl p-5 sm:p-6 text-center">
                         <div class="results-header">
                             <span class="results-icon">🏆</span>
                             <h2>Session Summary</h2>
@@ -2392,7 +2392,7 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
 
         <!-- Mega-Menu Dropdown Body -->
         <div id="study-megamenu-body" class="courses-megamenu-body flex flex-col gap-4 w-full">
-            <div id="study-content-panel" class="courses-content-panel glass-card rounded-3xl p-4 sm:p-6 border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex flex-col gap-4 w-full">
+            <div id="study-content-panel" class="courses-content-panel glass-card surface-card surface-float rounded-3xl p-5 sm:p-6 flex flex-col gap-4 w-full">
                 <!-- Expandable Search Input -->
                 <div id="study-search-bar" class="hidden relative">
                     <span class="material-symbols-outlined text-[18px] text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2">search</span>
@@ -2423,7 +2423,7 @@ window.switchDashboardTab = window.switchDashboardTab || function(tabId) {
 
     <!-- FE Study Notes Subject & Chapter Megamenu Flyout -->
     <div id="notes-megamenu-backdrop" class="hidden opacity-0 fixed inset-0 z-[10055] bg-black/50 backdrop-blur-[2px] transition-opacity duration-200"></div>
-    <div id="notes-megamenu-dropdown" onclick="event.stopPropagation()" class="hidden opacity-0 scale-95 fixed z-[10080] w-[96vw] max-w-[1240px] bg-white/95 dark:bg-[#0c1222]/95 backdrop-blur-2xl border border-pink-500/30 rounded-2xl shadow-[0_25px_70px_rgba(0,0,0,0.6)] overflow-hidden flex flex-col transition-all duration-200">
+    <div id="notes-megamenu-dropdown" onclick="event.stopPropagation()" class="hidden opacity-0 scale-95 fixed z-[10080] w-[96vw] max-w-[1240px] surface-float border border-pink-500/30 rounded-3xl shadow-[0_25px_70px_rgba(0,0,0,0.6)] overflow-hidden flex flex-col transition-all duration-200">
         <!-- Top Header -->
         <div class="px-4 py-3 border-b border-slate-200/80 dark:border-slate-800/80 bg-slate-50/80 dark:bg-slate-900/80 flex items-center justify-between gap-3 shrink-0">
             <div class="flex items-center gap-2.5 min-w-0">
