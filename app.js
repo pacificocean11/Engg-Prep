@@ -930,6 +930,9 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
                 renderLeaderboard();
             }
             if (pageId === 'study') {
+                if (typeof window.triggerDisciplineQuestionsLoad === 'function') {
+                    window.triggerDisciplineQuestionsLoad();
+                }
                 renderSubjects();
             }
             if (pageId === 'tv') {
@@ -6675,7 +6678,7 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
             './js/questions-loader.js',
             './js/data-manager.js',
             './js/dashboard-tabs.js',
-            './js/fe-theorems-data.js',
+            './js/theorems-loader.js',
             './js/fe-flashcards.js',
             './js/daily-motivation.js',
             './js/featured-video.js',
@@ -10351,6 +10354,22 @@ const DISCIPLINE_SUBJECT_CONFIG = {
             : currentDiscipline;
         if (actualDisc === 'all' || !DISCIPLINE_SUBJECT_CONFIG[actualDisc]) {
             currentSubjectFilter = 'all';
+        }
+
+        const datasetsReady = window.THEOREMS_BY_DISCIPLINE || {};
+        const needsLoad = actualDisc === 'all'
+            ? Object.keys(DISCIPLINE_SUBJECT_CONFIG).some(d => !Array.isArray(datasetsReady[d]))
+            : !Array.isArray(datasetsReady[actualDisc]);
+        if (needsLoad && typeof window.loadDisciplineTheorems === 'function' && !openFlashcardStudio._retrying) {
+            window.loadDisciplineTheorems(actualDisc).then(() => {
+                openFlashcardStudio._retrying = true;
+                try {
+                    openFlashcardStudio(disc, mode, subjectFilter, targetCardTitle);
+                } finally {
+                    openFlashcardStudio._retrying = false;
+                }
+            }).catch(() => {});
+            return;
         }
 
         currentDeck = buildSessionQueue(currentDiscipline, currentMode, currentSubjectFilter);
