@@ -533,6 +533,15 @@
         showTvGrid();
 
         if (allVideos.length === 0) {
+            if (typeof window.loadDisciplineTheorems === 'function') {
+                window.loadDisciplineTheorems(getActiveDiscipline()).then(() => {
+                    if (allVideos.length === 0) {
+                        loadVideosForDiscipline();
+                        renderFilterChips();
+                        showTvGrid();
+                    }
+                }).catch(() => {});
+            }
             [200, 500, 1000, 2000, 4000].forEach(delay => {
                 setTimeout(() => {
                     if (allVideos.length === 0 && window.THEOREMS_BY_DISCIPLINE) {

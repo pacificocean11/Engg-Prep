@@ -89,10 +89,37 @@
         return !!(window.QUESTIONS && window.QUESTIONS[subjectId]);
     };
 
-    // Immediately load the active user's discipline
+    // Defer loading active discipline questions until Evaluate is opened or browser is idle after load
     const initialDiscipline = localStorage.getItem('enggtv_discipline') || 'Mechanical';
-    window.currentDisciplinePromise = loadDisciplineQuestions(initialDiscipline);
-    if (window.ensureSolvedProblemsIngested) {
-        window.ensureSolvedProblemsIngested();
+    let resolveInitialPromise;
+    let initialLoadStarted = false;
+    window.currentDisciplinePromise = new Promise((resolve) => {
+        resolveInitialPromise = resolve;
+    });
+
+    window.triggerDisciplineQuestionsLoad = function() {
+        if (initialLoadStarted) return window.currentDisciplinePromise;
+        initialLoadStarted = true;
+        const p = loadDisciplineQuestions(initialDiscipline).then(() => {
+            if (window.ensureSolvedProblemsIngested) {
+                return window.ensureSolvedProblemsIngested();
+            }
+        }).catch(() => {});
+        p.then(resolveInitialPromise, resolveInitialPromise);
+        return window.currentDisciplinePromise;
+    };
+
+    const scheduleIdleQuestionsLoad = () => {
+        if ('requestIdleCallback' in window) {
+            window.requestIdleCallback(() => window.triggerDisciplineQuestionsLoad(), { timeout: 4500 });
+        } else {
+            setTimeout(() => window.triggerDisciplineQuestionsLoad(), 3000);
+        }
+    };
+
+    if (document.readyState === 'complete') {
+        scheduleIdleQuestionsLoad();
+    } else {
+        window.addEventListener('load', scheduleIdleQuestionsLoad, { once: true });
     }
 })();
