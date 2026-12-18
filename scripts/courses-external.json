@@ -231,5 +231,37 @@
     "videoId": "nWgyuNYKFV4",
     "src": "https://youtu.be/nWgyuNYKFV4",
     "avatar": "assets/avatars/chemistry_instructor.jpg"
+  },
+  {
+    "subjectName": "8. Mechanics of Materials",
+    "chapterName": "8A. Shear and Moment Diagrams",
+    "title": "Shear and Moment Diagrams",
+    "type": "youtube",
+    "videoId": "xbapBo6RQUc",
+    "src": "https://youtu.be/xbapBo6RQUc"
+  },
+  {
+    "subjectName": "6. Statics",
+    "chapterName": "6E. Centroids and Moment of Inertia",
+    "title": "Centroids and Moment of Inertia",
+    "type": "youtube",
+    "videoId": "Sqz74ajXsDk",
+    "src": "https://youtu.be/Sqz74ajXsDk"
+  },
+  {
+    "subjectName": "10. Fluid Mechanics",
+    "chapterName": "10J. Flow Measurement",
+    "title": "Flow Measurement",
+    "type": "youtube",
+    "videoId": "RS3CwJRxf4U",
+    "src": "https://youtu.be/RS3CwJRxf4U"
+  },
+  {
+    "subjectName": "4. Engineering Economics",
+    "chapterName": "4C. Economic Analyses",
+    "title": "Capitalized Cost",
+    "type": "youtube",
+    "videoId": "Sk3PJX-y8IM",
+    "src": "https://youtu.be/Sk3PJX-y8IM"
   }
 ]
