@@ -98,7 +98,7 @@ function scanLongVideos() {
     const instructorSet = loadInstructorVideoSet();
 
     const subjectDirs = fs.readdirSync(LONG_VIDEOS_DIR, { withFileTypes: true })
-        .filter(d => d.isDirectory() && d.name !== 'Civil')
+        .filter(d => d.isDirectory() && d.name !== 'Civil' && d.name !== 'Other')
         .map(d => d.name)
         .sort(naturalNumberSort);
 
@@ -284,23 +284,56 @@ function buildCoursesFromMap(disciplineKey, mapEntries, mechanicalCourses, exter
             };
         }
 
-        // Check if any external videos target this discipline-specific subject
-        const matchingExternals = externalVideos.filter(
-            ext => ext.subjectName === cleanTitle || ext.subjectName === title
-        );
+        // Check if any local videos exist under Long Videos/<disciplineKey>/<title>
         const chaptersMap = new Map();
         if (Array.isArray(entry.chapters)) {
             entry.chapters.forEach(chName => {
                 if (!chaptersMap.has(chName)) chaptersMap.set(chName, []);
             });
         }
-        const usedExternalIds = new Set();
+        const usedIds = new Set();
+        const localSubjectDir = path.join(LONG_VIDEOS_DIR, disciplineKey, title);
+        if (fs.existsSync(localSubjectDir) && fs.statSync(localSubjectDir).isDirectory()) {
+            const localChapters = fs.readdirSync(localSubjectDir, { withFileTypes: true })
+                .filter(d => d.isDirectory())
+                .map(d => d.name)
+                .sort(naturalNumberSort);
+            localChapters.forEach(chName => {
+                const chPath = path.join(localSubjectDir, chName);
+                const videoFiles = fs.readdirSync(chPath, { withFileTypes: true })
+                    .filter(f => f.isFile() && VIDEO_EXTS.has(path.extname(f.name).toLowerCase()))
+                    .map(f => f.name)
+                    .sort(naturalNumberSort);
+                if (!chaptersMap.has(chName)) chaptersMap.set(chName, []);
+                videoFiles.forEach(fileName => {
+                    const vidTitle = stripExtension(fileName);
+                    const id = ensureUniqueId(usedIds, slugify(`${title}-${chName}-${vidTitle}`));
+                    const hasKaraoke = fs.existsSync(path.join(chPath, `${vidTitle}.karaoke.json`));
+                    chaptersMap.get(chName).push({
+                        id,
+                        title: vidTitle,
+                        fileName,
+                        src: encodeRelativePath(['Long Videos', disciplineKey, title, chName, fileName]),
+                        ...(hasKaraoke ? { hasKaraoke: true } : {}),
+                        ...(isInstructorEntry(instructorSet, { id, title: vidTitle, fileName }) ? { source: 'instructor' } : {}),
+                        subjectName: title,
+                        chapterName: chName,
+                        order: chaptersMap.get(chName).length + 1
+                    });
+                });
+            });
+        }
+
+        // Check if any external videos target this discipline-specific subject
+        const matchingExternals = externalVideos.filter(
+            ext => ext.subjectName === cleanTitle || ext.subjectName === title
+        );
         matchingExternals.forEach(ext => {
             const chName = ext.chapterName || 'General';
             if (!chaptersMap.has(chName)) chaptersMap.set(chName, []);
             const type = ext.type || 'external';
             const id = ensureUniqueId(
-                usedExternalIds,
+                usedIds,
                 slugify(`${title}-${chName}-${ext.title}`),
                 ext.videoId || type
             );
