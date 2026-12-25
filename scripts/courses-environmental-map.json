@@ -1,0 +1,53 @@
+[
+  {
+    "number": 1,
+    "cleanTitle": "Mathematics",
+    "sourceFolder": "1. Math"
+  },
+  {
+    "number": 2,
+    "cleanTitle": "Probability and Statistics",
+    "sourceFolder": "2. Probability and Statistics"
+  },
+  {
+    "number": 3,
+    "cleanTitle": "Ethics and Professional Practice",
+    "sourceFolder": "3. Ethics and Professional Practice"
+  },
+  {
+    "number": 4,
+    "cleanTitle": "Engineering Economics",
+    "sourceFolder": "4. Engineering Economics"
+  },
+  {
+    "number": 5,
+    "cleanTitle": "Fluid Mechanics",
+    "sourceFolder": "10. Fluid Mechanics"
+  },
+  {
+    "number": 6,
+    "cleanTitle": "Thermodynamics",
+    "sourceFolder": "11. Thermodynamics"
+  },
+  {
+    "number": 7,
+    "cleanTitle": "Surface Water Resources and Hydrology",
+    "sources": [
+      {
+        "sourceDiscipline": "Civil",
+        "folder": "11. Water Resources and Environmental Engineering",
+        "includeChapters": [
+          "Basic Hydrology"
+        ]
+      },
+      {
+        "sourceDiscipline": "Civil",
+        "folder": "11. Water Resources and Environmental Engineering",
+        "includeChapters": [
+          "Water Quality"
+        ],
+        "chapterTitle": "Water Quality and Modeling"
+      }
+    ]
+  }
+]
