@@ -167,6 +167,24 @@ async function syncToFirebase() {
             const srsRaw = localStorage.getItem(`enggtv_srs_${window.state.user.username}`);
             if (srsRaw) payload.srsData = JSON.parse(srsRaw);
         } catch (e) {}
+        try {
+            const watchedRaw = localStorage.getItem('enggtv_courses_watched_v1');
+            if (watchedRaw) {
+                const parsedWatched = JSON.parse(watchedRaw);
+                if (parsedWatched && typeof parsedWatched === 'object' && Object.keys(parsedWatched).length > 0) {
+                    payload.watchedVideos = parsedWatched;
+                }
+            }
+        } catch (e) {}
+        try {
+            const tvActRaw = localStorage.getItem('enggtv_tv_activity_v1');
+            if (tvActRaw) {
+                const parsedTvAct = JSON.parse(tvActRaw);
+                if (Array.isArray(parsedTvAct) && parsedTvAct.length > 0) {
+                    payload.tvActivity = parsedTvAct.slice(0, 100);
+                }
+            }
+        } catch (e) {}
         if (avatar) payload.avatar = avatar; else payload.avatar = null;
         if (profilePic) payload.profilePic = profilePic; else payload.profilePic = null;
         if (examDate) payload.examDate = examDate;

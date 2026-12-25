@@ -86,10 +86,52 @@
         }
     }
 
+    const TV_ACTIVITY_STORAGE_KEY = 'enggtv_tv_activity_v1';
+    let _tvSyncTimer = null;
+
+    function scheduleTvCloudSync() {
+        if (_tvSyncTimer) clearTimeout(_tvSyncTimer);
+        _tvSyncTimer = setTimeout(() => {
+            _tvSyncTimer = null;
+            if (typeof window.syncToFirebase === 'function' && window.state && window.state.user && window.state.user.username && window.state.user.username !== 'guest') {
+                window.syncToFirebase();
+            }
+        }, 3000);
+    }
+
+    function logTvActivity(course, video, action) {
+        if (!video || !video.id) return;
+        try {
+            const raw = localStorage.getItem(TV_ACTIVITY_STORAGE_KEY);
+            const list = raw ? JSON.parse(raw) : [];
+            const now = Date.now();
+            // Deduplicate repeated 'play' events for the same video within 5 minutes
+            if (action === 'play' && list.length > 0) {
+                const recentPlay = list.find(item => item && item.videoId === video.id && item.action === 'play' && (now - (item.timestamp || 0)) < 5 * 60 * 1000);
+                if (recentPlay) return;
+            }
+            const entry = {
+                id: String(now),
+                action: action || 'play',
+                videoId: video.id,
+                title: video.title || video.id,
+                courseId: course ? course.id : '',
+                subject: course ? (course.cleanTitle || course.title || '') : (video.subjectName || ''),
+                chapter: video.chapterName || '',
+                source: video.type === 'youtube' ? 'youtube' : 'local',
+                timestamp: now
+            };
+            list.unshift(entry);
+            localStorage.setItem(TV_ACTIVITY_STORAGE_KEY, JSON.stringify(list.slice(0, 100)));
+            scheduleTvCloudSync();
+        } catch (e) {}
+    }
+
     function saveWatchedMap() {
         try {
             localStorage.setItem(WATCHED_STORAGE_KEY, JSON.stringify(state.watchedMap));
         } catch (e) {}
+        scheduleTvCloudSync();
     }
 
     function loadLastPlayed() {
@@ -611,6 +653,7 @@
         state.selectedVideoId = found.video.id;
         state.expandedChapters.add(found.chapter.id);
         saveLastPlayed(course.id, found.video.id);
+        if (autoPlay) logTvActivity(course, found.video, 'play');
 
         if (courseChanged) renderCourseList();
         renderCourseDetail(autoPlay);
@@ -1089,6 +1132,9 @@
                 if (!playerEl.duration || !state.selectedVideoId) return;
                 if ((playerEl.currentTime / playerEl.duration) >= 0.85 && !state.watchedMap[state.selectedVideoId]) {
                     state.watchedMap[state.selectedVideoId] = true;
+                    const activeCourse = getAllCourses().find(c => c.id === state.selectedCourseId);
+                    const activeFound = activeCourse ? findVideoById(activeCourse, state.selectedVideoId) : null;
+                    if (activeFound) logTvActivity(activeCourse, activeFound.video, 'complete');
                     saveWatchedMap();
                     renderCourseList();
                     renderCourseDetail(false);
@@ -1100,6 +1146,9 @@
                 renderKaraokeAtTime(playerEl.currentTime || 0);
                 if (state.selectedVideoId && !state.watchedMap[state.selectedVideoId]) {
                     state.watchedMap[state.selectedVideoId] = true;
+                    const activeCourse = getAllCourses().find(c => c.id === state.selectedCourseId);
+                    const activeFound = activeCourse ? findVideoById(activeCourse, state.selectedVideoId) : null;
+                    if (activeFound) logTvActivity(activeCourse, activeFound.video, 'complete');
                     saveWatchedMap();
                     renderCourseList();
                     renderCourseDetail(false);
