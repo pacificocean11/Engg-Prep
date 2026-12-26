@@ -686,6 +686,7 @@
         const emptyPlayerEl = document.getElementById('course-player-empty');
         if (playerEl && emptyPlayerEl) {
             if (activeVideo && isYouTubeVideo(activeVideo) && ytEl) {
+                if (typeof window.__loadKaraokeForVideo === 'function') window.__loadKaraokeForVideo(null);
                 emptyPlayerEl.classList.add('hidden');
                 playerEl.pause();
                 playerEl.removeAttribute('src');
@@ -704,13 +705,17 @@
                     ytEl.classList.add('hidden');
                 }
                 playerEl.classList.remove('hidden');
-                if (playerEl.getAttribute('data-video-id') !== activeVideo.id) {
+                const videoChanged = playerEl.getAttribute('data-video-id') !== activeVideo.id;
+                if (videoChanged) {
+                    if (typeof window.__loadKaraokeForVideo === 'function') window.__loadKaraokeForVideo(null);
                     playerEl.setAttribute('data-video-id', activeVideo.id);
                     playerEl.preload = 'auto';
                     playerEl.src = activeVideo.src || '';
                     playerEl.load();
+                    if (typeof window.__loadKaraokeForVideo === 'function') window.__loadKaraokeForVideo(activeVideo);
+                } else if (typeof window.__loadKaraokeForVideo === 'function') {
+                    window.__loadKaraokeForVideo(activeVideo);
                 }
-                if (typeof window.__loadKaraokeForVideo === 'function') window.__loadKaraokeForVideo(activeVideo);
                 if (autoPlay) {
                     const playPromise = playerEl.play();
                     if (playPromise && typeof playPromise.catch === 'function') {
@@ -998,19 +1003,35 @@
             ccBtn.classList.toggle('text-primary', !karaokeState.enabled);
         }
 
+        function clearKaraokeOverlay() {
+            const overlay = document.getElementById('course-karaoke-overlay');
+            if (overlay) {
+                overlay.classList.add('hidden');
+                overlay.innerHTML = '';
+            }
+            karaokeState.lastSegIdx = -1;
+            karaokeState.lastWordIdx = -1;
+        }
+
         function renderKaraokeAtTime(t) {
             const overlay = document.getElementById('course-karaoke-overlay');
             if (!overlay) return;
-            if (!karaokeState.enabled || !karaokeState.segments || karaokeState.segments.length === 0) {
-                overlay.classList.add('hidden');
+            const playerEl = document.getElementById('course-video-player');
+            const currentPlayerVideoId = playerEl ? playerEl.getAttribute('data-video-id') : null;
+            if (
+                !karaokeState.enabled ||
+                !karaokeState.segments ||
+                karaokeState.segments.length === 0 ||
+                !karaokeState.activeVideoId ||
+                (currentPlayerVideoId && currentPlayerVideoId !== karaokeState.activeVideoId)
+            ) {
+                clearKaraokeOverlay();
                 return;
             }
 
             const segIdx = karaokeState.segments.findIndex(s => t >= s.start && t <= s.end);
             if (segIdx === -1) {
-                overlay.classList.add('hidden');
-                karaokeState.lastSegIdx = -1;
-                karaokeState.lastWordIdx = -1;
+                clearKaraokeOverlay();
                 return;
             }
 
@@ -1078,31 +1099,41 @@
         }
 
         window.__loadKaraokeForVideo = function(video) {
-            karaokeState.lastSegIdx = -1;
-            karaokeState.lastWordIdx = -1;
+            stopKaraokeLoop();
             if (!video || video.isYouTube || !video.src || !video.hasKaraoke || !/\.mp4(\?|$)/i.test(video.src)) {
                 karaokeState.segments = null;
                 karaokeState.activeVideoId = null;
+                clearKaraokeOverlay();
                 updateCcButtonUi();
-                renderKaraokeAtTime(0);
                 return;
             }
 
             const targetId = video.id;
-            karaokeState.activeVideoId = targetId;
             const jsonUrl = video.src.replace(/\.mp4(\?.*)?$/i, '.karaoke.json');
+            const playerEl = document.getElementById('course-video-player');
+            const safeTime = (playerEl && playerEl.readyState >= 1) ? (playerEl.currentTime || 0) : 0;
+
+            // Avoid wiping/flickering if the exact same video's captions are already loaded
+            if (karaokeState.activeVideoId === targetId && karaokeState.segments) {
+                updateCcButtonUi();
+                renderKaraokeAtTime(safeTime);
+                if (playerEl && !playerEl.paused && !playerEl.ended) startKaraokeLoop();
+                return;
+            }
+
+            clearKaraokeOverlay();
+            karaokeState.activeVideoId = targetId;
 
             if (Object.prototype.hasOwnProperty.call(karaokeState.cache, jsonUrl)) {
                 karaokeState.segments = karaokeState.cache[jsonUrl];
                 updateCcButtonUi();
-                const playerEl = document.getElementById('course-video-player');
-                renderKaraokeAtTime(playerEl ? playerEl.currentTime : 0);
+                renderKaraokeAtTime(safeTime);
+                if (playerEl && !playerEl.paused && !playerEl.ended) startKaraokeLoop();
                 return;
             }
 
             karaokeState.segments = null;
             updateCcButtonUi();
-            renderKaraokeAtTime(0);
 
             fetch(jsonUrl)
                 .then(res => (res.ok ? res.json() : null))
@@ -1112,8 +1143,10 @@
                     if (karaokeState.activeVideoId !== targetId) return;
                     karaokeState.segments = karaokeState.cache[jsonUrl];
                     updateCcButtonUi();
-                    const playerEl = document.getElementById('course-video-player');
-                    renderKaraokeAtTime(playerEl ? playerEl.currentTime : 0);
+                    const pEl = document.getElementById('course-video-player');
+                    const t = (pEl && pEl.readyState >= 1) ? (pEl.currentTime || 0) : 0;
+                    renderKaraokeAtTime(t);
+                    if (pEl && !pEl.paused && !pEl.ended) startKaraokeLoop();
                 });
         };
 
