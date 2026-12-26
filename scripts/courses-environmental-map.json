@@ -35,18 +35,31 @@
     "sources": [
       {
         "sourceDiscipline": "Civil",
-        "folder": "11. Water Resources and Environmental Engineering",
+        "folder": "10. Water Resources and Environmental Engineering",
         "includeChapters": [
           "Basic Hydrology"
         ]
       },
       {
         "sourceDiscipline": "Civil",
-        "folder": "11. Water Resources and Environmental Engineering",
+        "folder": "10. Water Resources and Environmental Engineering",
         "includeChapters": [
           "Water Quality"
         ],
         "chapterTitle": "Water Quality and Modeling"
+      }
+    ]
+  },
+  {
+    "number": 8,
+    "cleanTitle": "Water and Wastewater Treatment",
+    "sources": [
+      {
+        "sourceDiscipline": "Civil",
+        "folder": "10. Water Resources and Environmental Engineering",
+        "includeChapters": [
+          "Water and Wastewater Treatment"
+        ]
       }
     ]
   }

@@ -52,6 +52,22 @@
   },
   {
     "number": 10,
+    "cleanTitle": "Water Resources and Environmental Engineering"
+  },
+  {
+    "number": 11,
+    "cleanTitle": "Structural Engineering"
+  },
+  {
+    "number": 12,
+    "cleanTitle": "Geotechnical Engineering"
+  },
+  {
+    "number": 13,
+    "cleanTitle": "Transportation Engineering"
+  },
+  {
+    "number": 14,
     "cleanTitle": "Construction Engineering"
   }
 ]
