@@ -10,6 +10,7 @@ module.exports = {
     "./js/global-search.js",
     "./js/onboarding.js",
     "./js/achievements.js",
+    "./js/quota.js",
     "./js/theorems_data/*.js"
   ],
   theme: {

@@ -39,8 +39,7 @@ function startApp() {
     const loggedInUser = (() => {
         try {
             const user = JSON.parse(localStorage.getItem('enggtv_user')) || { tier: 'premium', username: 'guest' };
-            // Ensure the user is always premium
-            user.tier = 'premium';
+            if (!user.tier) user.tier = 'premium'; // Temporary: default new users to 'premium' until further notice
             
             // Sync user's discipline with localStorage or default to user.discipline / Mechanical
             const storedDiscipline = localStorage.getItem('enggtv_discipline') || user.discipline || 'Mechanical';
@@ -570,7 +569,7 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
                         state.user = {
                             uid: user.uid,
                             username: email === 'admin@engg.tv' ? 'admin' : (email === 'demo@engg.tv' ? 'demo' : (email ? email.split('@')[0] : 'FE Candidate')),
-                            tier: 'premium',
+                            tier: 'premium', // Temporary: default new users to 'premium' until further notice
                             discipline: 'Mechanical'
                         };
                         localStorage.setItem('enggtv_user', JSON.stringify(state.user));
@@ -681,8 +680,9 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
     }
 
     function updateUIForTier() {
-        // Tier badges removed as per user request (all users are premium)
-
+        if (window.EnggQuota && typeof window.EnggQuota.refreshUI === 'function') {
+            window.EnggQuota.refreshUI();
+        }
         // Update Subscription Plan labels
         const subStatuses = [
             document.getElementById('subscription-status'),
@@ -3935,6 +3935,10 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
     window.isTheoryQuestion = isTheoryQuestion;
 
     async function startQuiz(subjectId, topicName) {
+        if (window.EnggQuota && !window.EnggQuota.canStartQuiz()) {
+            return;
+        }
+
         // Update background theme for the subject (A-1)
         if (window.updateBackgroundTheme) window.updateBackgroundTheme(subjectId);
 
@@ -3956,6 +3960,10 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
         if (questions.length === 0) {
             alert("No questions available for this topic yet.");
             return;
+        }
+
+        if (window.EnggQuota) {
+            window.EnggQuota.recordQuizStart(`${subjectId}_${topicName || 'all'}_${Date.now()}`);
         }
 
         state.currentSubject = subject;
@@ -4716,6 +4724,10 @@ if (typeof toDriveImgUrl === 'function') window.toDriveImgUrl = toDriveImgUrl;
     }
 
     async function startMockExam() {
+        if (window.EnggQuota && !window.EnggQuota.canStartMockExam()) {
+            return;
+        }
+
         if (window.currentDisciplinePromise) {
             await window.currentDisciplinePromise;
         }

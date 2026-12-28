@@ -28,6 +28,56 @@ try {
     console.warn('⚠️ Notice: Could not read .env file:', e.message);
 }
 
+function streamDriveVideo(driveId, req, res) {
+    const driveUrl = `https://drive.usercontent.google.com/download?id=${driveId}&export=download`;
+    const headers = {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
+    };
+    if (req.headers.range) {
+        headers['Range'] = req.headers.range;
+    }
+
+    const driveReq = https.get(driveUrl, { headers }, driveRes => {
+        if (driveRes.statusCode === 302 || driveRes.statusCode === 303 || driveRes.statusCode === 307) {
+            const redirectUrl = driveRes.headers.location;
+            https.get(redirectUrl, { headers }, redRes => {
+                res.writeHead(redRes.statusCode, {
+                    'Content-Type': 'video/mp4',
+                    'Content-Length': redRes.headers['content-length'] || '',
+                    'Content-Range': redRes.headers['content-range'] || '',
+                    'Accept-Ranges': 'bytes',
+                    'Access-Control-Allow-Origin': '*',
+                    'Cache-Control': 'public, max-age=86400'
+                });
+                redRes.pipe(res);
+            }).on('error', err => {
+                if (!res.headersSent) res.writeHead(500);
+                res.end(err.message);
+            });
+            return;
+        }
+
+        res.writeHead(driveRes.statusCode, {
+            'Content-Type': 'video/mp4',
+            'Content-Length': driveRes.headers['content-length'] || '',
+            'Content-Range': driveRes.headers['content-range'] || '',
+            'Accept-Ranges': 'bytes',
+            'Access-Control-Allow-Origin': '*',
+            'Cache-Control': 'public, max-age=86400'
+        });
+        driveRes.pipe(res);
+    });
+
+    driveReq.on('error', err => {
+        if (!res.headersSent) res.writeHead(500);
+        res.end(err.message);
+    });
+
+    req.on('close', () => {
+        driveReq.destroy();
+    });
+}
+
 /**
  * Intelligent rule-based evaluation engine.
  * Acts as an instant, zero-latency diagnostic engine or fallback when Gemini key is not configured.
@@ -529,11 +579,295 @@ const MIME_TYPES = {
     '.webm': 'video/webm'
 };
 
+// ── Server-Side Firebase Admin & Hidden-Email Upgrade Request API ──
+const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || 'admin@engg.tv').toLowerCase();
+let _firebaseAdminReady = false;
+let _adminDb = null;
+let _adminAuth = null;
+
+function getFirebaseAdmin() {
+    if (_firebaseAdminReady) return { db: _adminDb, auth: _adminAuth };
+    _firebaseAdminReady = true;
+    try {
+        const saPath = path.join(ROOT, 'scripts', 'service-account.json');
+        if (!fs.existsSync(saPath)) {
+            console.warn('⚠️ service-account.json not found; admin API/Firestore persistence disabled.');
+            return { db: null, auth: null };
+        }
+        const { initializeApp, cert, getApps } = require('firebase-admin/app');
+        const { getFirestore } = require('firebase-admin/firestore');
+        const { getAuth } = require('firebase-admin/auth');
+        if (!getApps().length) {
+            initializeApp({ credential: cert(require(saPath)) });
+        }
+        _adminDb = getFirestore();
+        _adminAuth = getAuth();
+    } catch (err) {
+        console.warn('⚠️ Could not initialize firebase-admin:', err.message);
+    }
+    return { db: _adminDb, auth: _adminAuth };
+}
+
+function sendJson(res, status, data) {
+    res.writeHead(status, {
+        'Content-Type': 'application/json',
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type, Authorization'
+    });
+    res.end(JSON.stringify(data));
+}
+
+function readJsonBody(req) {
+    return new Promise((resolve, reject) => {
+        let body = '';
+        req.on('data', chunk => {
+            body += chunk;
+            if (body.length > 1e6) req.destroy();
+        });
+        req.on('end', () => {
+            try { resolve(JSON.parse(body || '{}')); }
+            catch (e) { reject(e); }
+        });
+        req.on('error', reject);
+    });
+}
+
+async function sendAdminNotificationEmail({ username, userEmail, discipline, examPlan, attempts, timezoneAndTime, requestId }) {
+    const subject = `[Engg.tv Upgrade + 1-Hr Demo] ${username || 'Candidate'} (${discipline || 'FE'})`;
+    const text = [
+        `New Upgrade / Bonus 1-Hour Demo Lecture Request`,
+        `--------------------------------------------------`,
+        `Request ID: ${requestId || 'N/A'}`,
+        `Username:   ${username || 'N/A'}`,
+        `User Email: ${userEmail || 'N/A'}`,
+        `Discipline: ${discipline || 'N/A'}`,
+        `Exam Plan:  ${examPlan || 'N/A'}`,
+        `Attempts:   ${attempts || 'N/A'}`,
+        ``,
+        `Timezone & Preferred Demo Lecture Time:`,
+        timezoneAndTime || 'N/A',
+        ``,
+        `Bonus Granted: Yes (1-hour demo lecture)`,
+        `Action: Open Admin Panel in Engg.tv to review and upgrade tier after payment.`
+    ].join('\n');
+
+    // Option 1: Resend API (set RESEND_API_KEY in .env)
+    if (process.env.RESEND_API_KEY) {
+        try {
+            const r = await fetch('https://api.resend.com/emails', {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${process.env.RESEND_API_KEY}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    from: process.env.MAIL_FROM || 'Engg.tv Prep <onboarding@resend.dev>',
+                    to: [ADMIN_EMAIL],
+                    reply_to: userEmail || undefined,
+                    subject,
+                    text
+                })
+            });
+            if (r.ok) return true;
+            console.warn('⚠️ Resend email failed:', r.status, await r.text());
+        } catch (err) {
+            console.warn('⚠️ Resend error:', err.message);
+        }
+    }
+
+    // Option 2: SendGrid API (set SENDGRID_API_KEY in .env)
+    if (process.env.SENDGRID_API_KEY) {
+        try {
+            const r = await fetch('https://api.sendgrid.com/v3/mail/send', {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${process.env.SENDGRID_API_KEY}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    personalizations: [{ to: [{ email: ADMIN_EMAIL }] }],
+                    from: { email: process.env.MAIL_FROM || 'noreply@engg.tv', name: 'Engg.tv Prep' },
+                    reply_to: userEmail ? { email: userEmail } : undefined,
+                    subject,
+                    content: [{ type: 'text/plain', value: text }]
+                })
+            });
+            if (r.ok) return true;
+            console.warn('⚠️ SendGrid email failed:', r.status, await r.text());
+        } catch (err) {
+            console.warn('⚠️ SendGrid error:', err.message);
+        }
+    }
+
+    // Fallback: log cleanly server-side (persisted in Firestore upgradeRequests)
+    console.log(`\n📨 [UPGRADE REQUEST LOG — configure RESEND_API_KEY or SENDGRID_API_KEY in .env for email delivery]\n${text}\n`);
+    return false;
+}
+
+async function verifyAdminRequest(req) {
+    const authHeader = req.headers.authorization || '';
+    const match = authHeader.match(/^Bearer\s+(.+)$/i);
+    const { auth } = getFirebaseAdmin();
+    if (!auth || !match) return null;
+    try {
+        const decoded = await auth.verifyIdToken(match[1]);
+        if ((decoded.email || '').toLowerCase() === ADMIN_EMAIL) {
+            return decoded;
+        }
+    } catch (err) {
+        console.warn('⚠️ Admin token verify failed:', err.message);
+    }
+    return null;
+}
+
 const COMPRESSIBLE = new Set(['.html', '.css', '.js', '.json', '.svg', '.txt']);
 
 const server = http.createServer((req, res) => {
     let rawUrl = (req.url || '/').split('?')[0];
     let decodedUrl = decodeURIComponent(rawUrl);
+
+    // CORS preflight for API endpoints
+    if (decodedUrl.startsWith('/api/') && req.method === 'OPTIONS') {
+        res.writeHead(204, {
+            'Access-Control-Allow-Origin': '*',
+            'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+            'Access-Control-Allow-Headers': 'Content-Type, Authorization, x-gemini-api-key'
+        });
+        res.end();
+        return;
+    }
+
+    // Hidden-email Upgrade / Bonus Demo Lecture Request endpoint
+    if (decodedUrl === '/api/upgrade-request' && req.method === 'POST') {
+        readJsonBody(req).then(async (payload) => {
+            const examPlan = String(payload.examPlan || '').trim();
+            const attempts = String(payload.attempts || '').trim();
+            const timezoneAndTime = String(payload.timezoneAndTime || '').trim();
+            const userEmail = String(payload.userEmail || '').trim();
+
+            if (!examPlan || !attempts || !timezoneAndTime || !userEmail) {
+                sendJson(res, 400, { ok: false, error: 'Please complete all required fields.' });
+                return;
+            }
+
+            const record = {
+                uid: payload.uid || null,
+                username: String(payload.username || 'guest').trim(),
+                userEmail,
+                discipline: String(payload.discipline || 'Mechanical').trim(),
+                examPlan,
+                attempts,
+                timezoneAndTime,
+                weeklyUsage: payload.weeklyUsage || null,
+                status: 'pending',
+                bonusDemoGranted: true,
+                submittedAt: new Date().toISOString()
+            };
+
+            let requestId = `req_${Date.now()}`;
+            const { db } = getFirebaseAdmin();
+            if (db) {
+                const ref = await db.collection('upgradeRequests').add(record);
+                requestId = ref.id;
+                if (record.uid) {
+                    await db.collection('users').doc(record.uid).set({
+                        demoLectureBonus: {
+                            granted: true,
+                            grantedAt: record.submittedAt,
+                            requestId
+                        }
+                    }, { merge: true });
+                }
+            }
+
+            const emailSent = payload.emailSentViaClient
+                ? true
+                : await sendAdminNotificationEmail({ ...record, requestId });
+            // Never return ADMIN_EMAIL in client response!
+            sendJson(res, 200, {
+                ok: true,
+                requestId,
+                emailSent,
+                bonusGranted: true,
+                message: 'Your request has been sent to our admin team.'
+            });
+        }).catch(err => {
+            sendJson(res, 400, { ok: false, error: 'Invalid request payload: ' + err.message });
+        });
+        return;
+    }
+
+    // Admin API: list users & upgrade requests
+    if (decodedUrl === '/api/admin/overview' && req.method === 'GET') {
+        verifyAdminRequest(req).then(async (adminUser) => {
+            if (!adminUser) {
+                sendJson(res, 403, { ok: false, error: 'Admin authorization required.' });
+                return;
+            }
+            const { db } = getFirebaseAdmin();
+            if (!db) {
+                sendJson(res, 500, { ok: false, error: 'Firestore Admin not initialized.' });
+                return;
+            }
+            const [reqSnap, userSnap] = await Promise.all([
+                db.collection('upgradeRequests').get(),
+                db.collection('users').get()
+            ]);
+            const requests = reqSnap.docs.map(d => ({ id: d.id, ...d.data() }))
+                .sort((a, b) => String(b.submittedAt || '').localeCompare(String(a.submittedAt || '')));
+            const users = userSnap.docs.map(d => {
+                const data = d.data() || {};
+                return {
+                    uid: d.id,
+                    username: data.username || d.id,
+                    email: data.email || '',
+                    discipline: data.discipline || '',
+                    tier: data.tier || 'free',
+                    userPoints: data.userPoints || 0,
+                    weeklyUsage: data.weeklyUsage || null,
+                    demoLectureBonus: data.demoLectureBonus || null
+                };
+            });
+            sendJson(res, 200, { ok: true, requests, users });
+        }).catch(err => sendJson(res, 500, { ok: false, error: err.message }));
+        return;
+    }
+
+    // Admin API: upgrade / revert user tier
+    if (decodedUrl === '/api/admin/set-tier' && req.method === 'POST') {
+        verifyAdminRequest(req).then(async (adminUser) => {
+            if (!adminUser) {
+                sendJson(res, 403, { ok: false, error: 'Admin authorization required.' });
+                return;
+            }
+            const payload = await readJsonBody(req);
+            const uid = String(payload.uid || '').trim();
+            const tier = payload.tier === 'premium' ? 'premium' : 'free';
+            if (!uid) {
+                sendJson(res, 400, { ok: false, error: 'Missing uid.' });
+                return;
+            }
+            const { db } = getFirebaseAdmin();
+            if (!db) {
+                sendJson(res, 500, { ok: false, error: 'Firestore Admin not initialized.' });
+                return;
+            }
+            await db.collection('users').doc(uid).set({
+                tier,
+                tierUpdatedAt: new Date().toISOString(),
+                tierUpdatedBy: 'admin'
+            }, { merge: true });
+            if (payload.requestId) {
+                await db.collection('upgradeRequests').doc(String(payload.requestId)).set({
+                    status: tier === 'premium' ? 'upgraded' : 'pending',
+                    updatedAt: new Date().toISOString()
+                }, { merge: true });
+            }
+            sendJson(res, 200, { ok: true, uid, tier });
+        }).catch(err => sendJson(res, 500, { ok: false, error: err.message }));
+        return;
+    }
 
     // Google Drive video stream proxy endpoint
     if (decodedUrl.startsWith('/api/drive-stream/')) {
