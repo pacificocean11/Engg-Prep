@@ -98,8 +98,11 @@ function setupFirestoreSyncListener(docId) {
                     updateSyncStatus('synced');
                 }
 
-                // Check for new admin messages in real-time
+                // Check for new admin messages & real-time tier/quota updates
                 const data = docSnap.data();
+                if (data && window.EnggQuota && typeof window.EnggQuota.hydrateFromCloud === 'function') {
+                    window.EnggQuota.hydrateFromCloud(data);
+                }
                 if (data && data.adminMessages) {
                     const hasUnread = data.adminMessages.some(m => !m.notified && !m.read);
                     if (hasUnread && window.checkAdminMessages) {
@@ -189,6 +192,9 @@ async function syncToFirebase() {
         if (profilePic) payload.profilePic = profilePic; else payload.profilePic = null;
         if (examDate) payload.examDate = examDate;
         if (window.state.user.uid) payload.uid = window.state.user.uid;
+        if (window.EnggQuota && typeof window.EnggQuota.getUsage === 'function') {
+            payload.weeklyUsage = window.EnggQuota.getUsage();
+        }
 
         const docId = window.state.user.uid || window.state.user.username;
         await window.saveUserProgress(docId, payload);
@@ -393,6 +399,9 @@ async function loadFromFirebase() {
         }
 
         if (data) {
+            if (window.EnggQuota && typeof window.EnggQuota.hydrateFromCloud === 'function') {
+                window.EnggQuota.hydrateFromCloud(data);
+            }
             // Restore username from cloud if there's a mismatch or it was missing
             if (data.username && window.state.user.username !== data.username) {
                 console.log(`🔄 Restored username from Firestore: ${data.username}`);

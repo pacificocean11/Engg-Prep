@@ -647,13 +647,20 @@
         }
         if (!course || !found) return;
 
+        if (autoPlay && window.EnggQuota && !window.EnggQuota.canWatchVideo(found.video.id)) {
+            return;
+        }
+
         const courseChanged = state.selectedCourseId !== course.id;
         state.selectedCourseId = course.id;
         state.previewCourseId = course.id;
         state.selectedVideoId = found.video.id;
         state.expandedChapters.add(found.chapter.id);
         saveLastPlayed(course.id, found.video.id);
-        if (autoPlay) logTvActivity(course, found.video, 'play');
+        if (autoPlay) {
+            if (window.EnggQuota) window.EnggQuota.recordVideoWatch(found.video.id);
+            logTvActivity(course, found.video, 'play');
+        }
 
         if (courseChanged) renderCourseList();
         renderCourseDetail(autoPlay);
