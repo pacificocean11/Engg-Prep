@@ -666,6 +666,93 @@
         renderCourseDetail(autoPlay);
     }
 
+    // ── Dynamic Pre-Roll Intro Animation (Engg.tv) ─────────────────────
+    const INTRO_VIDEO_SRC = 'engg%20tv%20intro%20animation.mp4';
+    let _activeIntroCleanup = null;
+
+    function cancelIntroPreRoll() {
+        if (typeof _activeIntroCleanup === 'function') {
+            const fn = _activeIntroCleanup;
+            _activeIntroCleanup = null;
+            fn();
+        }
+    }
+
+    function playIntroPreRoll(containerEl, onDone) {
+        cancelIntroPreRoll();
+        if (!containerEl) {
+            onDone();
+            return;
+        }
+
+        // Ensure container can position the absolute overlay
+        if (getComputedStyle(containerEl).position === 'static') {
+            containerEl.style.position = 'relative';
+        }
+
+        let overlay = document.getElementById('course-intro-overlay');
+        if (!overlay) {
+            overlay = document.createElement('div');
+            overlay.id = 'course-intro-overlay';
+            overlay.style.cssText = 'position:absolute;inset:0;z-index:40;background:#000;display:flex;align-items:center;justify-content:center;';
+            overlay.innerHTML = `
+                <video id="course-intro-video" src="${INTRO_VIDEO_SRC}" muted playsinline preload="auto" style="width:100%;height:100%;object-fit:contain;background:#000;"></video>
+                <button type="button" id="course-intro-skip-btn" style="position:absolute;bottom:16px;right:16px;z-index:41;padding:8px 16px;border-radius:9999px;background:rgba(15,23,42,0.82);color:#fff;border:1px solid rgba(255,255,255,0.28);font-size:12px;font-weight:700;cursor:pointer;backdrop-filter:blur(6px);letter-spacing:0.02em;transition:background 0.2s;">
+                    Skip Intro →
+                </button>
+            `;
+            containerEl.appendChild(overlay);
+        }
+
+        const introVid = overlay.querySelector('#course-intro-video');
+        const skipBtn = overlay.querySelector('#course-intro-skip-btn');
+        overlay.style.display = 'flex';
+
+        let finished = false;
+        let safetyTimer = null;
+
+        const finish = (shouldInvoke) => {
+            if (finished) return;
+            finished = true;
+            if (safetyTimer) clearTimeout(safetyTimer);
+            introVid.removeEventListener('ended', handleEnd);
+            introVid.removeEventListener('error', handleError);
+            if (skipBtn) skipBtn.removeEventListener('click', handleSkip);
+            try { introVid.pause(); } catch (e) {}
+            overlay.style.display = 'none';
+            if (_activeIntroCleanup === cancelOnly) _activeIntroCleanup = null;
+            if (shouldInvoke && typeof onDone === 'function') onDone();
+        };
+
+        const cancelOnly = () => finish(false);
+        const handleEnd = () => finish(true);
+        const handleError = () => finish(true);
+        const handleSkip = (e) => {
+            if (e) e.stopPropagation();
+            finish(true);
+        };
+
+        _activeIntroCleanup = cancelOnly;
+        introVid.addEventListener('ended', handleEnd);
+        introVid.addEventListener('error', handleError);
+        if (skipBtn) skipBtn.addEventListener('click', handleSkip);
+
+        // Safety timeout so users are never stuck if playback stalls
+        safetyTimer = setTimeout(() => finish(true), 7500);
+
+        try {
+            introVid.currentTime = 0;
+            introVid.defaultPlaybackRate = 2.0;
+            introVid.playbackRate = 2.0;
+            const p = introVid.play();
+            if (p && typeof p.catch === 'function') {
+                p.catch(() => finish(true));
+            }
+        } catch (e) {
+            finish(true);
+        }
+    }
+
     function renderCourseDetail(autoPlay = false) {
         const courses = getAllCourses();
         const course = courses.find(c => c.id === state.selectedCourseId);
@@ -702,7 +789,18 @@
                 ytEl.classList.remove('hidden');
                 if (ytEl.getAttribute('data-video-id') !== activeVideo.id) {
                     ytEl.setAttribute('data-video-id', activeVideo.id);
-                    ytEl.src = getYouTubeEmbedUrl(activeVideo, autoPlay);
+                    const startYt = () => {
+                        ytEl.src = getYouTubeEmbedUrl(activeVideo, autoPlay);
+                    };
+                    if (autoPlay) {
+                        ytEl.removeAttribute('src');
+                        playIntroPreRoll(playerEl.parentElement, startYt);
+                    } else {
+                        cancelIntroPreRoll();
+                        startYt();
+                    }
+                } else if (!autoPlay) {
+                    cancelIntroPreRoll();
                 }
             } else if (activeVideo) {
                 emptyPlayerEl.classList.add('hidden');
@@ -724,12 +822,19 @@
                     window.__loadKaraokeForVideo(activeVideo);
                 }
                 if (autoPlay) {
-                    const playPromise = playerEl.play();
-                    if (playPromise && typeof playPromise.catch === 'function') {
-                        playPromise.catch(() => {});
-                    }
+                    // Preload happens above while the 5s intro animation plays
+                    playerEl.pause();
+                    playIntroPreRoll(playerEl.parentElement, () => {
+                        const playPromise = playerEl.play();
+                        if (playPromise && typeof playPromise.catch === 'function') {
+                            playPromise.catch(() => {});
+                        }
+                    });
+                } else {
+                    cancelIntroPreRoll();
                 }
             } else {
+                cancelIntroPreRoll();
                 if (typeof window.__loadKaraokeForVideo === 'function') window.__loadKaraokeForVideo(null);
                 playerEl.pause();
                 playerEl.removeAttribute('src');
