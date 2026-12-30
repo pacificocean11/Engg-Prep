@@ -47,6 +47,13 @@
           "Water Quality"
         ],
         "chapterTitle": "Water Quality and Modeling"
+      },
+      {
+        "sourceDiscipline": "Civil",
+        "folder": "10. Water Resources and Environmental Engineering",
+        "includeChapters": [
+          "Stormwater"
+        ]
       }
     ]
   },
