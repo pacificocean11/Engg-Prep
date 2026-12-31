@@ -869,6 +869,30 @@ const server = http.createServer((req, res) => {
         return;
     }
 
+    // Admin API: delete an upgrade request
+    if (decodedUrl === '/api/admin/delete-request' && req.method === 'POST') {
+        verifyAdminRequest(req).then(async (adminUser) => {
+            if (!adminUser) {
+                sendJson(res, 403, { ok: false, error: 'Admin authorization required.' });
+                return;
+            }
+            const payload = await readJsonBody(req);
+            const requestId = String(payload.requestId || '').trim();
+            if (!requestId) {
+                sendJson(res, 400, { ok: false, error: 'Missing requestId.' });
+                return;
+            }
+            const { db } = getFirebaseAdmin();
+            if (!db) {
+                sendJson(res, 500, { ok: false, error: 'Firestore Admin not initialized.' });
+                return;
+            }
+            await db.collection('upgradeRequests').doc(requestId).delete();
+            sendJson(res, 200, { ok: true, requestId });
+        }).catch(err => sendJson(res, 500, { ok: false, error: err.message }));
+        return;
+    }
+
     // Google Drive video stream proxy endpoint
     if (decodedUrl.startsWith('/api/drive-stream/')) {
         const driveId = decodedUrl.replace('/api/drive-stream/', '').trim();
