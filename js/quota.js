@@ -722,6 +722,42 @@
         }
     }
 
+    async function deleteUpgradeRequest(requestId) {
+        if (!requestId) return;
+        const modal = document.getElementById('admin-upgrade-modal');
+        const reqItem = modal && modal._data && Array.isArray(modal._data.requests)
+            ? modal._data.requests.find(r => r.id === requestId)
+            : null;
+        const label = reqItem && (reqItem.username || reqItem.userEmail)
+            ? `${reqItem.username || 'User'}${reqItem.userEmail ? ` (${reqItem.userEmail})` : ''}`
+            : 'this user';
+        if (!confirm(`Delete the upgrade request from ${label}? This cannot be undone.`)) {
+            return;
+        }
+
+        try {
+            const headers = { 'Content-Type': 'application/json', ...(await getAdminAuthHeader()) };
+            const resp = await fetch('/api/admin/delete-request', {
+                method: 'POST',
+                headers,
+                body: JSON.stringify({ requestId })
+            });
+            let ok = false;
+            if (resp.ok) {
+                const json = await resp.json();
+                ok = !!(json && json.ok);
+            }
+            if (!ok && global.firebaseDb) {
+                await global.firebaseDb.collection('upgradeRequests').doc(requestId).delete();
+                ok = true;
+            }
+            if (!ok) throw new Error('Failed to delete upgrade request.');
+            if (modal) await loadAdminData(modal);
+        } catch (err) {
+            alert('Error deleting request: ' + err.message);
+        }
+    }
+
     function renderAdminBody(modal) {
         const tabReq = modal.querySelector('#adm-tab-requests');
         const tabUsr = modal.querySelector('#adm-tab-users');
@@ -771,6 +807,7 @@
                     </div>
                     <div class="shrink-0 flex flex-col gap-2">
                         ${r.uid ? `<button type="button" onclick="window.EnggQuota._setUserTier('${escapeHtml(r.uid)}', '${upgraded ? 'free' : 'premium'}', '${escapeHtml(r.id)}')" class="px-4 py-2 rounded-xl font-bold text-xs cursor-pointer ${upgraded ? 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200' : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm'}">${upgraded ? 'Revert to Free' : 'Upgrade to Premium'}</button>` : '<span class="text-[10px] text-slate-400">No UID</span>'}
+                        <button type="button" onclick="window.EnggQuota._deleteUpgradeRequest('${escapeHtml(r.id)}')" class="px-4 py-2 rounded-xl font-bold text-xs cursor-pointer bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 dark:border-rose-800 dark:bg-rose-950/30 dark:text-rose-300 dark:hover:bg-rose-600 dark:hover:text-white transition-colors">Delete Request</button>
                     </div>
                 </div>`;
             }).join('')}</div>`;
@@ -863,6 +900,7 @@
         refreshUI: init,
         openUpgradeModal,
         openAdminPanel,
-        _setUserTier: setUserTier
+        _setUserTier: setUserTier,
+        _deleteUpgradeRequest: deleteUpgradeRequest
     };
 })(typeof window !== 'undefined' ? window : globalThis);
