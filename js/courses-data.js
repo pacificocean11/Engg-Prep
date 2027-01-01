@@ -6275,6 +6275,7 @@
               "title": "Construction Estimating",
               "fileName": "Construction Estimating.mp4",
               "src": "Long%20Videos/Civil/14.%20Construction%20Engineering/Construction%20Estimating/Construction%20Estimating.mp4",
+              "hasKaraoke": true,
               "subjectName": "14. Construction Engineering",
               "chapterName": "Construction Estimating",
               "order": 1
